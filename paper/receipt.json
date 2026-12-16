@@ -1,0 +1,42 @@
+{
+  "source_sha256": "0bf741c6d2c9869bb4a7bcf0eed75ccb97aa2d3446ef70b36732cd18b833e87d",
+  "formal_blocks": {
+    "prop:precedent-revision-purchase": "Proposition 1",
+    "def:historical-statistic": "Definition 1",
+    "prop:precedent-visibility": "Proposition 2",
+    "prop:precedent-idf-ranking": "Proposition 3",
+    "ex:precedent-delayed-edge": "Example 1"
+  },
+  "extension_sha256": "f07de96cc4c34345b59e59d818d7292b1d2a82befbe70dca44ab1aaab2a91b75",
+  "generative_sha256": "25c68db282f2977a8a386ad1b37ea29dc74c76025229eea477e9ba9d7089bda7",
+  "domain_check_sha256": "68b84e843abed6a4af94f7c8a458ac80f2f5da7c460e466c830208aa479133eb",
+  "domain_proof_sha256": "341eea8a60839084782ad026f691e2ab0874c3986e287d55cc49d464f925e3cc",
+  "market_sha256": "1bdac547a981f850b41cb37997f7d3829fe95a3e1d1819c6d992843101677135",
+  "integration_sha256": "59f8c78bfca7f24f882b580879b497ab5825b97b559aee532f0c3a2fdb1bab1a",
+  "offline_sha256": "d2c4fc26c3a06d74cc996636dcb786bf6dbfe219aa14fd678c54d6bc9bf362ae",
+  "figures": 9,
+  "mathml": 78,
+  "numbered_equations": {
+    "precedent-purchase-reward": "1",
+    "mdcaa6660f036": "2",
+    "m17e0a3bb4c06": "3",
+    "m2d3afb4f1fe6": "4",
+    "m8f4953e2faf6": "5",
+    "precedent-bm25": "6",
+    "m5e24285ad9e2": "7",
+    "m0b53ae6223d9": "8",
+    "m23aa3c6f2012": "9",
+    "md0883ca386be": "10",
+    "pairedrestore": "11"
+  },
+  "contact": "daniel@activeinference.institute",
+  "doi_status": "10.5281/zenodo.25247936 (reserved)",
+  "reserved_doi": "10.5281/zenodo.25247936",
+  "model_study_sha256": "f7cb32ee56966faac320ad5276bf83a826b78023f146877256de78c3f7e472d1",
+  "acquisition_sha256": "df9ba11c5050abea1b90e1e2671f599fc5af37553533eb701eb37488ae386793",
+  "internal_links": 71,
+  "commit": "bfd8dfde7ffeab6a484c73dc522b835bd873e15c",
+  "pdf_sha256": "93d9194cc9b8927fd00283e8a2de33564cc92e8d4c50465d6e7bfa8ef75e7d42",
+  "pilot_sha256": "39babfcf1273566c081eb592829e9beceeb2ee3947b7101776c57f3b15831883",
+  "robustness_sha256": "0e9b89e4de3e2d8b9f85832de6109532fc417ea2c82e57af6290144d9b411d9f"
+}
