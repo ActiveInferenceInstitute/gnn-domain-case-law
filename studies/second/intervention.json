@@ -1,0 +1,4 @@
+{
+  "factor": "lag",
+  "question": "How much temporal error persists after removing reporting delay while some updates remain withheld?"
+}
