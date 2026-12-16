@@ -147,3 +147,53 @@ A retrospective retrieval benchmark should reconstruct separate publication and 
 Stress changed the mean gain by 0.2305 (paired SE 0.06234). The complete policy outputs differed in 0 mechanism worlds and 481 stress worlds. The recovery endpoint was indicator that the selected rule differs from the operative rule. Its proposed-minus-comparator contrast was 0 under the mechanism and -0.1152 under stress.
 
 Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.3123 to 0.312.
+
+# Prospective replication and sensitivity
+
+We committed each protocol and the executable scoring rules to the public repository before drawing any labels for this replication. We used 512 fresh labels per study. Each label defines a matched comparison under the mechanism and stress settings. A diagnostic run restores one factor in the stress setting to its mechanism value. It shares that label and contributes no extra independent observation.
+
+The primary estimate is the mean gain under stress. A positive gain favors the proposed policy in the study’s own units. Write $g_i(s)$ for the signed gain on label $i$ in setting $s$. If $r$ restores a single factor of the stress setting $s$, the paired sensitivity estimate and its Monte Carlo standard error are
+
+$$
+d_i = g_i(r)-g_i(s), \qquad
+\bar d=\frac{1}{n}\sum_i d_i, \qquad
+\mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+$$ {#eq:pairedrestore}
+
+The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses below give paired standard errors. A tie means equal utility on one label. The last column counts ties on which the full reference outputs differ, including differences in reported probabilities.
+
+## Time-locked retrieval across query families
+
+Can better opened clues compensate for an expanded vocabulary of competing query families? The diagnostic changes `clue_accuracy` from 0.64 to 0.84. We measure gain in net fictional citation credits per query.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 2.959 (0.1459) | 306 | 191 | 15 | 74 |
+| Stress | 1.465 (0.1439) | 214 | 245 | 53 | 110 |
+| Restored | 2.361 (0.1402) | 269 | 222 | 21 | 92 |
+
+Stress minus mechanism was −1.494 (0.152). Restoration minus stress was 0.8965 (0.08403). The recovery endpoint was eligible authored citations that were left unread. Its stress difference, proposed minus baseline, was −0.4883 (0.04797).
+
+Restoring clue accuracy recovered some of the advantage lost under lexical ambiguity. Distinct reading sequences often recovered the same amount of relevant material. A path difference alone overstates how often the score changed.
+
+**Decision boundary.** Within the remaining read budget, additional eligible reads raise utility exactly when the reward for newly discovered relevant records exceeds the number of added reads. At equality, recall can improve while utility stays fixed.
+
+## Historical validity under supersession
+
+How much temporal error persists after removing reporting delay while some updates remain withheld? The diagnostic changes `lag` from 4 to 0. We measure gain in retrieval error with invalid-authority penalty.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 0 (0) | 0 | 512 | 0 | 0 |
+| Stress | 0.1523 (0.06377) | 154 | 243 | 115 | 203 |
+| Restored | −1.512 (0.03801) | 0 | 125 | 387 | 0 |
+
+Stress minus mechanism was 0.1523 (0.06377). Restoration minus stress was −1.664 (0.0566). The recovery endpoint was indicator that the selected rule differs from the operative rule. Its stress difference, proposed minus baseline, was −0.07617 (0.03189).
+
+Removing lag while leaving some updates withheld reversed the ranking. A rule that respects the visible graph can be confidently wrong when the graph omits an effective successor. These claims concern the fictional archive only.
+
+**Decision boundary.** For one visible successor of the active rule with no later change, the latest publication incurs the wrong-rule penalty whenever its effective date is at or beyond the cutoff. An effective but withheld notice can instead make the disclosed chain select the obsolete rule.
+
+## Limits of the comparison
+
+The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
