@@ -1,7 +1,7 @@
 [project]
 name = "gnn-domain-case-law"
 description = "Time-locked retrieval of legal precedent with partial evidence"
-version = "2026.12.16.dev10"
+version = "2026.12.16"
 requires-python = ">=3.14"
 dependencies = []
 license = "Apache-2.0"

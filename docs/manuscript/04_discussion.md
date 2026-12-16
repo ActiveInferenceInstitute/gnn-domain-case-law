@@ -197,3 +197,99 @@ Removing lag while leaving some updates withheld reversed the ranking. A rule th
 ## Limits of the comparison
 
 The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
+
+
+# Exploratory sensitivity of the comparisons
+
+We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication.
+
+## Changing two assumptions together
+
+Write $g_i(a,b)$ for the oriented gain on label $i$. The registered parameter moves from the stressed value $a_0$ to the restored value $a_1$. We repeat that comparison after changing a second parameter from $b_0$ to $b_1$. For each label we calculate
+
+$$
+I_i = [g_i(a_1,b_1)-g_i(a_0,b_1)]-[g_i(a_1,b_0)-g_i(a_0,b_0)].
+$$ {#eq:twofactors}
+
+The interaction in [@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
+
+## Citation credits
+
+Does a less confident retrieval rule still exploit more accurate clues?
+
+The proposal `clue_replan` competes with `family_term_rank`. Gain is measured in net fictional citation credits per query. The two gain columns vary `assumed_accuracy`.
+
+| Clue accuracy | Original 0.82, gain (SE) | Alternate 0.64, gain (SE) |
+| --- | --- | --- |
+| 0.64 | 1.4648 (0.1439) | 1.793 (0.15058) |
+| 0.69 | 1.7754 (0.14315) | 2.0156 (0.14801) |
+| 0.74 | 2.0098 (0.14381) | 2.1445 (0.14819) |
+| 0.79 | 2.1855 (0.14501) | 2.2969 (0.14696) |
+| 0.84 | 2.3613 (0.14025) | 2.4141 (0.14106) |
+
+The original endpoint change was 0.89648 (0.084033). The alternative change was 0.62109 (0.068412). Their paired interaction was **-0.27539 (0.055233)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 398 labels, the pair of policy outputs for 162 and the pair of scores for 119. The gain changed for 119 labels. The winning policy switched strictly for 7. A policy output can include a probability even when the terminal action stays the same.
+
+More accurate clues favor replanning across the grid. Smaller assumed accuracy starts with a larger advantage but captures less incremental value from improving the clues. Count which records were opened as well as final retrieval credits before interpreting this response.
+
+## Authority loss avoided
+
+Does eliminating delay suffice when every notice is released?
+
+The proposal `effective_supersession` competes with `latest_publication`. Gain is measured in retrieval error with invalid-authority penalty. The two gain columns vary `withheld_rate`.
+
+| Lag | Original 0.35, gain (SE) | Alternate 0.0, gain (SE) |
+| --- | --- | --- |
+| 4 | 0.15234 (0.063775) | 1.3945 (0.040649) |
+| 3 | -0.17188 (0.064275) | 1.1719 (0.043579) |
+| 2 | -0.52734 (0.062243) | 0.87109 (0.043868) |
+| 1 | -1 (0.05502) | 0.48047 (0.037799) |
+| 0 | -1.5117 (0.038007) | 0 (0) |
+
+The original endpoint change was -1.6641 (0.056602). The alternative change was -1.3945 (0.040649). Their paired interaction was **0.26953 (0.030212)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 512 labels, the pair of policy outputs for 106 and the pair of scores for 357. The gain changed for 357 labels. The winning policy switched strictly for 69. A policy output can include a probability even when the terminal action stays the same.
+
+With withholding, one less period of delay already reverses the mean ranking. With every notice released, removing delay brings the rules to identical outputs. Publication speed and the availability of supersession notices are separate conditions for temporal retrieval in this fictional archive.
+
+The two cover panels show these gains in their respective units. Bars represent one paired standard error within a cell. A line joins evaluated settings to guide the eye. It does not specify an interpolation law.
+
+## What is recovery worth?
+
+Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For this hypothetical tradeoff,
+
+$$
+U(t)=g-tr,\qquad
+(\forall t\geq 0,\ U(t)>0)\ \Longleftrightarrow\ (g>0\ \land\ r\leq 0).
+$$ {#eq:recoverysign}
+
+The equivalence in [@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score. The weight measures an additional preference and needs a separate justification before practical use.
+
+## How concentrated is a strict lead?
+
+Orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded by
+
+$$
+\sum_{i\in D} x_i\ \leq\ kz+\sum_i\max(0,x_i-z).
+$$ {#eq:omitpairs}
+
+Each term is at most its capped part plus the positive excess. Sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie. If every pair favors one policy, no such prefix exists. The bound in [@eq:omitpairs] holds regardless of the probability that a particular pair goes missing.
+
+| Setting | Study I omissions | Study II omissions |
+|:---|---:|---:|
+| Mechanism | 287 | 0 |
+| Stress | 138 | 39 |
+| Restored | 238 | 387 |
+
+The stress advantage for citation retrieval survives any 137 omissions, whereas the authority selection advantage survives any 38. After restoration the baseline leads on authority selection and 387 targeted omissions are needed to erase that lead. The calculation holds the synthetic case distribution fixed apart from the removed pairs.
+
+The accompanying Lean development proves the conditional inequalities and checks recorded comparisons. The proofs do not establish field validity or the appropriateness of any recovery weight.
+
+## Finding a document and establishing its temporal status
+
+LegisSearch evaluates retrieval in an interconnected collection of Italian legislation [@colombo2025legissearch]. That task provides a useful comparison for following links between texts. A retrieval gain on legislation leaves a separate question for a case archive. Was a document available to the reader at the time of the query, and did its later treatment apply within the specified scope? The fictional notices here make both answers observable to the evaluator.
+
+The two simulations suggest different failure modes. An opened clue can direct attention to a useful document, but it can also repeat vocabulary already favored by the ranking function. In a prospective replay, match the reading budget and randomly exchange clues between opinions with similar lexical scores within each query family. Hold out complete families. If the improvement survives the exchange, the interpretation based on information specific to a newly opened opinion would be doubtful.
+
+For temporal retrieval, freeze historical snapshots before annotating outcomes. Record the date an update took effect separately from its first appearance in the archive. Have two readers independently label the scope of each link and retain a separate unresolved category. Compare the system on independently verified chains, deliberately delayed notices and missing notices. Faster delivery can expose an incomplete chain sooner. A reversal confined to incomplete chains would support that mechanism. A reversal on complete, correctly dated chains would instead direct attention to the traversal rule. No fictional score establishes the current legal status of an actual opinion.
