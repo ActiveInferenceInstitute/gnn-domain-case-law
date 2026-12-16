@@ -1,0 +1,168 @@
+{
+  "primary": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 287,
+          "excess": "654",
+          "removed": "1515",
+          "status": "erasable",
+          "survives": 286,
+          "threshold": "3",
+          "total": "1515",
+          "witness_sha256": "f12ef862f70b5e1b4e0d07660613cc2da08f4b8a1e4a4324a57b5db2a87c4a68"
+        },
+        "gain": "1515/512",
+        "recovery": "-505/512",
+        "recovery_deletion": {
+          "count": 287,
+          "excess": "218",
+          "removed": "505",
+          "status": "erasable",
+          "survives": 286,
+          "threshold": "1",
+          "total": "505",
+          "witness_sha256": "f12ef862f70b5e1b4e0d07660613cc2da08f4b8a1e4a4324a57b5db2a87c4a68"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.case_law_primary_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 238,
+          "excess": "495",
+          "removed": "1209",
+          "status": "erasable",
+          "survives": 237,
+          "threshold": "3",
+          "total": "1209",
+          "witness_sha256": "9f9efbd03da62732b72a6154d80bfd0b78f0716b681eab64380bd33ae6fc8941"
+        },
+        "gain": "1209/512",
+        "recovery": "-403/512",
+        "recovery_deletion": {
+          "count": 238,
+          "excess": "165",
+          "removed": "403",
+          "status": "erasable",
+          "survives": 237,
+          "threshold": "1",
+          "total": "403",
+          "witness_sha256": "9f9efbd03da62732b72a6154d80bfd0b78f0716b681eab64380bd33ae6fc8941"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.case_law_primary_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 138,
+          "excess": "336",
+          "removed": "750",
+          "status": "erasable",
+          "survives": 137,
+          "threshold": "3",
+          "total": "750",
+          "witness_sha256": "bb1a5516da7d09753bc7fad213b2207a6ccdbefa1f77d29022e64845f91cb726"
+        },
+        "gain": "375/256",
+        "recovery": "-125/256",
+        "recovery_deletion": {
+          "count": 138,
+          "excess": "112",
+          "removed": "250",
+          "status": "erasable",
+          "survives": 137,
+          "threshold": "1",
+          "total": "250",
+          "witness_sha256": "bb1a5516da7d09753bc7fad213b2207a6ccdbefa1f77d29022e64845f91cb726"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.case_law_primary_stress"
+      }
+    },
+    "question": "Does query-family transfer from opened clues improve retrieval under ambiguous fictional vocabularies?",
+    "recovery": "Eligible authored citations that were left unread.",
+    "study": "10.primary",
+    "unit": "net fictional citation credits per query"
+  },
+  "second": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "gain": "0",
+        "recovery": "0",
+        "recovery_deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "regime": "tie",
+        "theorem": "StudyMargins.case_law_second_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 387,
+          "excess": "0",
+          "removed": "774",
+          "status": "erasable",
+          "survives": 386,
+          "threshold": "2",
+          "total": "774",
+          "witness_sha256": "adac2bc3b7c69a05525c455548444e72dfc47301f843545d0a049d241f14d7d2"
+        },
+        "gain": "-387/256",
+        "recovery": "387/512",
+        "recovery_deletion": {
+          "count": 387,
+          "excess": "0",
+          "removed": "387",
+          "status": "erasable",
+          "survives": 386,
+          "threshold": "1",
+          "total": "387",
+          "witness_sha256": "adac2bc3b7c69a05525c455548444e72dfc47301f843545d0a049d241f14d7d2"
+        },
+        "regime": "baseline",
+        "theorem": "StudyMargins.case_law_second_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 39,
+          "excess": "0",
+          "removed": "78",
+          "status": "erasable",
+          "survives": 38,
+          "threshold": "2",
+          "total": "78",
+          "witness_sha256": "eaf6800c5fad90c4b90b5408cd5ca324b7fffe2ace17165b9eb25b8002982fed"
+        },
+        "gain": "39/256",
+        "recovery": "-39/512",
+        "recovery_deletion": {
+          "count": 39,
+          "excess": "0",
+          "removed": "39",
+          "status": "erasable",
+          "survives": 38,
+          "threshold": "1",
+          "total": "39",
+          "witness_sha256": "eaf6800c5fad90c4b90b5408cd5ca324b7fffe2ace17165b9eb25b8002982fed"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.case_law_second_stress"
+      }
+    },
+    "question": "Can a time-aware supersession graph recover the operative fictional rule more reliably than recency?",
+    "recovery": "Indicator that the selected rule differs from the operative rule.",
+    "study": "10.second",
+    "unit": "retrieval error with invalid-authority penalty"
+  }
+}

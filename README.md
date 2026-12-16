@@ -4,7 +4,7 @@
 
 Daniel Ari Friedman · Active Inference Institute · [daniel@activeinference.institute](mailto:daniel@activeinference.institute)
 
-**Public research draft.** The manuscript DOI `10.5281/zenodo.25247936` is reserved. The identifier may remain inactive until publication on Zenodo. Cite the software revision separately using [CITATION.cff](CITATION.cff).
+**Preprint** · [DOI 10.5281/zenodo.25247936](https://doi.org/10.5281/zenodo.25247936) · [Source release v2026.12.16](https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/tree/v2026.12.16) · [Exploratory analysis](exploratory/) · [Offline HTML](paper/gnn-domain-case-law.html)
 
 ## Time-locked retrieval across query families
 

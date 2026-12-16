@@ -1,30 +1,23 @@
 cff-version: 1.2.0
-message: Cite the software commit used for the calculation. The working manuscript
-  is a separate draft.
-title: gnn-domain-case-law — Retrieval and temporal validity in a synthetic case-law
-  archive
+message: Cite the DOI below for the preprint. Cite the exact software version for computational reuse.
+title: gnn-domain-case-law — Retrieval and temporal validity in a synthetic case-law archive
 type: software
 authors:
 - name: Active Inference Institute
 license: Apache-2.0
-version: 2026.12.16.dev10
-abstract: Two related questions motivate the simulations. Does query-family transfer
-  from opened clues improve retrieval under ambiguous fictional vocabularies? Can
-  a time-aware supersession graph recover the operative fictional rule more reliably
-  than recency? Historical retrieval depends on which opinion versions, citation links
-  and statistics existed at the cutoff. We compare historical BM25 with a purchasing
-  policy that opens an opinion, follows an already disclosed link at lower cost, or
-  stops. A read can update the inferred issue in a fictional query, while authored
-  target citations remain private. On 64 development query–archive worlds, adaptive
-  purchasing earned 5.47 more net retrieval credits than historical BM25 on average
-  (paired standard error 0.78). On 128 held-out query–archive worlds with larger archives
-  and less reliable clues, the gain was 3.60 credits (0.54). Compared with a purchasing
-  rule that held its belief fixed, the respective gains were 1.09 and 0.60 credits.
-  An earlier matched text control demonstrated that even a fixed historical candidate
-  pool can leak future word frequencies. These results concern authored citations
-  under a stated access cost and provide no estimate of legal authority or relevance.
-  In the second experiment, the proposed rule changes the mean stress score by -0.2969
-  retrieval error with invalid-authority penalty relative to the comparator (paired
-  standard error 0.1237).
-
-repository-code: "https://github.com/ActiveInferenceInstitute/gnn-domain-case-law"
+version: 2026.12.16
+abstract: Following a clue in an opened opinion may improve retrieval, yet following a visible chain of updates can lead to an obsolete rule. We separated these questions in a fictional case archive. A preregistered replication used 512 fresh paired worlds per study. Under stress, clue-guided search gained 1.465 citation credits per query (paired standard error 0.1439), and temporal traversal reduced penalized retrieval loss by 0.1523 (0.06377). Better clues recovered part of the search advantage lost to ambiguous vocabulary. When updates could still be withheld, clearing reporting delays reversed the estimated ranking of the temporal policies. These findings concern the archive’s explicit rules for observability and validity. A real evaluation would require independent dates of availability, legal effect and scope.
+repository-code: https://github.com/ActiveInferenceInstitute/gnn-domain-case-law
+date-released: '2026-12-16'
+preferred-citation:
+  type: unpublished
+  title: Retrieval and temporal validity in a synthetic case-law archive
+  authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    affiliation: Active Inference Institute
+    orcid: https://orcid.org/0000-0001-6232-9096
+  doi: 10.5281/zenodo.25247936
+  year: 2026
+  version: 2026.12.16
+  url: https://doi.org/10.5281/zenodo.25247936

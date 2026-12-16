@@ -1,0 +1,406 @@
+{
+  "arms": [
+    "latest_publication",
+    "effective_supersession"
+  ],
+  "cells": [
+    {
+      "arms_differ": 472,
+      "between_contexts": null,
+      "context": 0.35,
+      "decisive": 269,
+      "gain": [
+        0.15234375,
+        0.06377482835396091
+      ],
+      "rows_sha256": "dbc0b35218d15ad23faa37229cbcdbf083a12bf37ee9a852a889acd9c960149c",
+      "value": 4,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 459,
+      "between_contexts": null,
+      "context": 0.35,
+      "decisive": 274,
+      "gain": [
+        -0.171875,
+        0.06427503257771969
+      ],
+      "rows_sha256": "80725afcfbd886aa594d17bb608bcfbb310ef1805b18ca00acc9f6c4a7354617",
+      "value": 3,
+      "within_context": {
+        "changed": {
+          "gain": 69,
+          "observation": 504,
+          "output": 36,
+          "output_without_score": 17,
+          "score": 69,
+          "score_without_gain": 0,
+          "score_without_output": 50,
+          "strict_rank_flip": 14,
+          "world": 512
+        },
+        "delta": [
+          -0.32421875,
+          0.03861774386458484
+        ]
+      }
+    },
+    {
+      "arms_differ": 435,
+      "between_contexts": null,
+      "context": 0.35,
+      "decisive": 289,
+      "gain": [
+        -0.52734375,
+        0.062243148450517385
+      ],
+      "rows_sha256": "92b0ebdc481522c2c9b7a74bad3550272c0c672401f6ed275386ad9273763cea",
+      "value": 2,
+      "within_context": {
+        "changed": {
+          "gain": 149,
+          "observation": 511,
+          "output": 70,
+          "output_without_score": 26,
+          "score": 149,
+          "score_without_gain": 0,
+          "score_without_output": 105,
+          "strict_rank_flip": 25,
+          "world": 512
+        },
+        "delta": [
+          -0.6796875,
+          0.05020554429319951
+        ]
+      }
+    },
+    {
+      "arms_differ": 414,
+      "between_contexts": null,
+      "context": 0.35,
+      "decisive": 326,
+      "gain": [
+        -1.0,
+        0.05501956599136955
+      ],
+      "rows_sha256": "38b9951083e3825d81a38bab2afeeb8c272ba3fcc556ad62faad241391653a27",
+      "value": 1,
+      "within_context": {
+        "changed": {
+          "gain": 248,
+          "observation": 512,
+          "output": 99,
+          "output_without_score": 25,
+          "score": 248,
+          "score_without_gain": 0,
+          "score_without_output": 174,
+          "strict_rank_flip": 47,
+          "world": 512
+        },
+        "delta": [
+          -1.15234375,
+          0.057867626488163945
+        ]
+      }
+    },
+    {
+      "arms_differ": 387,
+      "between_contexts": null,
+      "context": 0.35,
+      "decisive": 387,
+      "gain": [
+        -1.51171875,
+        0.03800669219314741
+      ],
+      "rows_sha256": "283a95e1f06c205b6e51dc54851aa0d07978da1db74c3ec1913665b5c040266d",
+      "value": 0,
+      "within_context": {
+        "changed": {
+          "gain": 357,
+          "observation": 512,
+          "output": 106,
+          "output_without_score": 0,
+          "score": 357,
+          "score_without_gain": 0,
+          "score_without_output": 251,
+          "strict_rank_flip": 69,
+          "world": 512
+        },
+        "delta": [
+          -1.6640625,
+          0.05660219263892308
+        ]
+      }
+    },
+    {
+      "arms_differ": 357,
+      "between_contexts": {
+        "changed": {
+          "gain": 318,
+          "observation": 510,
+          "output": 318,
+          "output_without_score": 0,
+          "score": 318,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 511
+        },
+        "delta": [
+          1.2421875,
+          0.04292042459077435
+        ]
+      },
+      "context": 0.0,
+      "decisive": 357,
+      "gain": [
+        1.39453125,
+        0.0406489696476038
+      ],
+      "rows_sha256": "bebd19174ca1c70fe9be09ce7ef401585783de4294849b2eea137f6fa1dfa05c",
+      "value": 4,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 300,
+      "between_contexts": {
+        "changed": {
+          "gain": 344,
+          "observation": 510,
+          "output": 344,
+          "output_without_score": 0,
+          "score": 344,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 511
+        },
+        "delta": [
+          1.34375,
+          0.041541621725884006
+        ]
+      },
+      "context": 0.0,
+      "decisive": 300,
+      "gain": [
+        1.171875,
+        0.043579088514149426
+      ],
+      "rows_sha256": "20fa5b14bb34be0d6c08c6560b91435e7635d40da990c1d63e8376ce3c95ad83",
+      "value": 3,
+      "within_context": {
+        "changed": {
+          "gain": 57,
+          "observation": 512,
+          "output": 114,
+          "output_without_score": 57,
+          "score": 57,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 512
+        },
+        "delta": [
+          -0.22265625,
+          0.027828686656915756
+        ]
+      }
+    },
+    {
+      "arms_differ": 223,
+      "between_contexts": {
+        "changed": {
+          "gain": 358,
+          "observation": 510,
+          "output": 358,
+          "output_without_score": 0,
+          "score": 358,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 511
+        },
+        "delta": [
+          1.3984375,
+          0.04057433946090011
+        ]
+      },
+      "context": 0.0,
+      "decisive": 223,
+      "gain": [
+        0.87109375,
+        0.04386831340679093
+      ],
+      "rows_sha256": "024ebe3b8e1d4c0003a6c3f3309c3a35019228eb91ca0124aab3ffa240de5dfe",
+      "value": 2,
+      "within_context": {
+        "changed": {
+          "gain": 134,
+          "observation": 512,
+          "output": 213,
+          "output_without_score": 79,
+          "score": 134,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 512
+        },
+        "delta": [
+          -0.5234375,
+          0.03889089016410976
+        ]
+      }
+    },
+    {
+      "arms_differ": 123,
+      "between_contexts": {
+        "changed": {
+          "gain": 379,
+          "observation": 510,
+          "output": 379,
+          "output_without_score": 0,
+          "score": 379,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 511
+        },
+        "delta": [
+          1.48046875,
+          0.03879671996428509
+        ]
+      },
+      "context": 0.0,
+      "decisive": 123,
+      "gain": [
+        0.48046875,
+        0.03779870674315283
+      ],
+      "rows_sha256": "d938e507af9343359c2ddd3f526717e934b7a0bb67817f34ec531a8c2f03af96",
+      "value": 1,
+      "within_context": {
+        "changed": {
+          "gain": 234,
+          "observation": 512,
+          "output": 309,
+          "output_without_score": 75,
+          "score": 234,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 512
+        },
+        "delta": [
+          -0.9140625,
+          0.04407374060311852
+        ]
+      }
+    },
+    {
+      "arms_differ": 0,
+      "between_contexts": {
+        "changed": {
+          "gain": 387,
+          "observation": 510,
+          "output": 387,
+          "output_without_score": 0,
+          "score": 387,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 511
+        },
+        "delta": [
+          1.51171875,
+          0.03800669219314741
+        ]
+      },
+      "context": 0.0,
+      "decisive": 0,
+      "gain": [
+        0.0,
+        0.0
+      ],
+      "rows_sha256": "3890d686d8305c54008463a3ac2f1df1bbde673a164fd6842e235d697388395c",
+      "value": 0,
+      "within_context": {
+        "changed": {
+          "gain": 357,
+          "observation": 512,
+          "output": 357,
+          "output_without_score": 0,
+          "score": 357,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 512
+        },
+        "delta": [
+          -1.39453125,
+          0.0406489696476038
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.35,
+    0.0
+  ],
+  "direction": "min",
+  "exploratory": true,
+  "factor": "lag",
+  "interaction": [
+    0.26953125,
+    0.030211757708910495
+  ],
+  "labels": "abab34cd89bf7eb725cb4221b9237dfdebbf61654c9cd8f95506512c8995ba5f",
+  "levels": [
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "n": 512,
+  "nuisance": "withheld_rate",
+  "protocol": "cfd4c185fcd5ed3e08fdbc132c7740f460c0660e465974da309084bd35faf933",
+  "question": "Does eliminating delay suffice when every notice is released?",
+  "registration": "e013ac63b98aeb8aa76fc8a6d3d2bbcd95bf9acd",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "10.second",
+  "unit": "retrieval error with invalid-authority penalty"
+}

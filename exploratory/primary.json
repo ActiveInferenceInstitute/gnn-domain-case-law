@@ -1,0 +1,406 @@
+{
+  "arms": [
+    "family_term_rank",
+    "clue_replan"
+  ],
+  "cells": [
+    {
+      "arms_differ": 377,
+      "between_contexts": null,
+      "context": 0.82,
+      "decisive": 267,
+      "gain": [
+        1.46484375,
+        0.1438959947852499
+      ],
+      "rows_sha256": "92cd401dabc51ac382c836c4cf32d7384f023a6251217bcde8e66091fc200fc5",
+      "value": 0.64,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 387,
+      "between_contexts": null,
+      "context": 0.82,
+      "decisive": 278,
+      "gain": [
+        1.775390625,
+        0.1431476937924126
+      ],
+      "rows_sha256": "a79fde5fa241b635ef40d469e847c261e02e3d4113461d08a86229c761900c8e",
+      "value": 0.69,
+      "within_context": {
+        "changed": {
+          "gain": 41,
+          "observation": 180,
+          "output": 59,
+          "output_without_score": 18,
+          "score": 41,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 4,
+          "world": 237
+        },
+        "delta": [
+          0.310546875,
+          0.05229940268669421
+        ]
+      }
+    },
+    {
+      "arms_differ": 387,
+      "between_contexts": null,
+      "context": 0.82,
+      "decisive": 286,
+      "gain": [
+        2.009765625,
+        0.143810758503619
+      ],
+      "rows_sha256": "b2dbf2ed5aa3a6953ab0ff6809e281fc79db4fee12a33d357bd1f7ab8131d0aa",
+      "value": 0.74,
+      "within_context": {
+        "changed": {
+          "gain": 74,
+          "observation": 291,
+          "output": 109,
+          "output_without_score": 35,
+          "score": 74,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 5,
+          "world": 363
+        },
+        "delta": [
+          0.544921875,
+          0.06892619958002166
+        ]
+      }
+    },
+    {
+      "arms_differ": 392,
+      "between_contexts": null,
+      "context": 0.82,
+      "decisive": 294,
+      "gain": [
+        2.185546875,
+        0.14500738379322362
+      ],
+      "rows_sha256": "dfab382539fedcea0bb5eb42db749d6426060556144561bf1f9e3f361dfb65a1",
+      "value": 0.79,
+      "within_context": {
+        "changed": {
+          "gain": 97,
+          "observation": 360,
+          "output": 136,
+          "output_without_score": 39,
+          "score": 97,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 6,
+          "world": 426
+        },
+        "delta": [
+          0.720703125,
+          0.07724394453894673
+        ]
+      }
+    },
+    {
+      "arms_differ": 382,
+      "between_contexts": null,
+      "context": 0.82,
+      "decisive": 290,
+      "gain": [
+        2.361328125,
+        0.1402477721572656
+      ],
+      "rows_sha256": "b2cb6487070d2f23652de723efa1d00598a08f00c53124d0a195a14f917f3b17",
+      "value": 0.84,
+      "within_context": {
+        "changed": {
+          "gain": 119,
+          "observation": 398,
+          "output": 162,
+          "output_without_score": 43,
+          "score": 119,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 7,
+          "world": 463
+        },
+        "delta": [
+          0.896484375,
+          0.0840327158867139
+        ]
+      }
+    },
+    {
+      "arms_differ": 382,
+      "between_contexts": {
+        "changed": {
+          "gain": 55,
+          "observation": 0,
+          "output": 99,
+          "output_without_score": 44,
+          "score": 55,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 3,
+          "world": 0
+        },
+        "delta": [
+          0.328125,
+          0.060916680358825644
+        ]
+      },
+      "context": 0.64,
+      "decisive": 278,
+      "gain": [
+        1.79296875,
+        0.15057648069730148
+      ],
+      "rows_sha256": "1fa3dd5e14f229d778e91966577b17f6abd27c4213c889cd678b035d604cf2e4",
+      "value": 0.64,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 385,
+      "between_contexts": {
+        "changed": {
+          "gain": 52,
+          "observation": 0,
+          "output": 92,
+          "output_without_score": 40,
+          "score": 52,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 2,
+          "world": 0
+        },
+        "delta": [
+          0.240234375,
+          0.05430112045905071
+        ]
+      },
+      "context": 0.64,
+      "decisive": 282,
+      "gain": [
+        2.015625,
+        0.1480140441277478
+      ],
+      "rows_sha256": "4a2e0a0877308e5c6ffc77c6a5206768787609bf1470bebcfdf7a65a692833c7",
+      "value": 0.69,
+      "within_context": {
+        "changed": {
+          "gain": 33,
+          "observation": 180,
+          "output": 50,
+          "output_without_score": 17,
+          "score": 33,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 1,
+          "world": 237
+        },
+        "delta": [
+          0.22265625,
+          0.04277093207769031
+        ]
+      }
+    },
+    {
+      "arms_differ": 383,
+      "between_contexts": {
+        "changed": {
+          "gain": 39,
+          "observation": 0,
+          "output": 78,
+          "output_without_score": 39,
+          "score": 39,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 2,
+          "world": 0
+        },
+        "delta": [
+          0.134765625,
+          0.0446545251577191
+        ]
+      },
+      "context": 0.64,
+      "decisive": 286,
+      "gain": [
+        2.14453125,
+        0.14818733989789595
+      ],
+      "rows_sha256": "9fb6180587e22284cbeaae61a3e41be8dbe586550a87840293b2f2e052377dc2",
+      "value": 0.74,
+      "within_context": {
+        "changed": {
+          "gain": 54,
+          "observation": 291,
+          "output": 91,
+          "output_without_score": 37,
+          "score": 54,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 1,
+          "world": 363
+        },
+        "delta": [
+          0.3515625,
+          0.05211988586077689
+        ]
+      }
+    },
+    {
+      "arms_differ": 388,
+      "between_contexts": {
+        "changed": {
+          "gain": 33,
+          "observation": 0,
+          "output": 69,
+          "output_without_score": 36,
+          "score": 33,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 2,
+          "world": 0
+        },
+        "delta": [
+          0.111328125,
+          0.03903487510834433
+        ]
+      },
+      "context": 0.64,
+      "decisive": 293,
+      "gain": [
+        2.296875,
+        0.1469644926589246
+      ],
+      "rows_sha256": "6e52e48b7c58b6e1cbb4d77960be52a7680afefa1dff4be89dbad6debab3771d",
+      "value": 0.79,
+      "within_context": {
+        "changed": {
+          "gain": 74,
+          "observation": 360,
+          "output": 116,
+          "output_without_score": 42,
+          "score": 74,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 2,
+          "world": 426
+        },
+        "delta": [
+          0.50390625,
+          0.061946922568251774
+        ]
+      }
+    },
+    {
+      "arms_differ": 380,
+      "between_contexts": {
+        "changed": {
+          "gain": 21,
+          "observation": 0,
+          "output": 51,
+          "output_without_score": 30,
+          "score": 21,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 1,
+          "world": 0
+        },
+        "delta": [
+          0.052734375,
+          0.030386565572732744
+        ]
+      },
+      "context": 0.64,
+      "decisive": 290,
+      "gain": [
+        2.4140625,
+        0.14106386387372852
+      ],
+      "rows_sha256": "e4ed4bfd1021ea3d79d60a6949437591af9bbed9b1f2d1c8e315c80605d45a30",
+      "value": 0.84,
+      "within_context": {
+        "changed": {
+          "gain": 88,
+          "observation": 398,
+          "output": 132,
+          "output_without_score": 44,
+          "score": 88,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 3,
+          "world": 463
+        },
+        "delta": [
+          0.62109375,
+          0.06841204594766534
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.82,
+    0.64
+  ],
+  "direction": "max",
+  "exploratory": true,
+  "factor": "clue_accuracy",
+  "interaction": [
+    -0.275390625,
+    0.05523345983590418
+  ],
+  "labels": "585f03126c456ea6f1f81c0baefb78d94256f61b69ed6e1b5e8200599aba115e",
+  "levels": [
+    0.64,
+    0.69,
+    0.74,
+    0.79,
+    0.84
+  ],
+  "n": 512,
+  "nuisance": "assumed_accuracy",
+  "protocol": "b060c96727e70bc149b963485f6cafb550c87fef10f8fb99bb7fead30f7e6aa7",
+  "question": "Does a less confident retrieval rule still exploit more accurate clues?",
+  "registration": "e013ac63b98aeb8aa76fc8a6d3d2bbcd95bf9acd",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "10.primary",
+  "unit": "net fictional citation credits per query"
+}
