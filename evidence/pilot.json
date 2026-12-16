@@ -1,0 +1,753 @@
+{
+  "expanded": {
+    "config_sha256": "bdef83c3ac51efca32c17f42bf3eeffc55f70fdc643db1b8c8cf7945ede16572",
+    "corpus_sha256": "0f3cd9c71b33021e657b7f7539d23836388683adb77e0e0c5299a0e7098f028d",
+    "court_count": 2,
+    "model_sha256": "5971b1142743a7aa16e5924d3823600908fe391761777024d3a5a8b81ef81975",
+    "opinion_count": 16,
+    "public_sha256": "2e66d945e8337dc063250e3609c2fff477a17fa152f2dcb4d02b2e4e49c22d90",
+    "queries": [
+      {
+        "all_references": [
+          "FC-01",
+          "FC-10",
+          "FC-15"
+        ],
+        "eligible_metadata": [
+          {
+            "id": "FC-01",
+            "incoming": 5,
+            "published": "2001-01-02"
+          },
+          {
+            "id": "FC-02",
+            "incoming": 4,
+            "published": "2001-01-05"
+          },
+          {
+            "id": "FC-03",
+            "incoming": 3,
+            "published": "2001-01-10"
+          },
+          {
+            "id": "FC-04",
+            "incoming": 1,
+            "published": "2001-03-05"
+          },
+          {
+            "id": "FC-05",
+            "incoming": 2,
+            "published": "2001-04-03"
+          },
+          {
+            "id": "FC-06",
+            "incoming": 3,
+            "published": "2001-08-01"
+          },
+          {
+            "id": "FC-07",
+            "incoming": 2,
+            "published": "2001-08-02"
+          },
+          {
+            "id": "FC-08",
+            "incoming": 1,
+            "published": "2001-08-03"
+          },
+          {
+            "id": "FC-09",
+            "incoming": 1,
+            "published": "2001-10-04"
+          },
+          {
+            "id": "FC-10",
+            "incoming": 1,
+            "published": "2001-11-03"
+          },
+          {
+            "id": "FC-11",
+            "incoming": 0,
+            "published": "2001-08-09"
+          },
+          {
+            "id": "FC-12",
+            "incoming": 0,
+            "published": "2001-12-29"
+          },
+          {
+            "id": "FC-13",
+            "incoming": 0,
+            "published": "2002-01-06"
+          },
+          {
+            "id": "FC-14",
+            "incoming": 0,
+            "published": "2002-02-07"
+          },
+          {
+            "id": "FC-15",
+            "incoming": 0,
+            "published": "2002-03-05"
+          }
+        ],
+        "eligible_rare": [
+          "FC-10",
+          "FC-15"
+        ],
+        "eligible_references": [
+          "FC-01",
+          "FC-10",
+          "FC-15"
+        ],
+        "query": "Q-upper",
+        "reported_outcomes": [
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-10",
+              "FC-15"
+            ],
+            "policy": "chronological",
+            "rare_recall": 1.0,
+            "reads": 10,
+            "recall": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01",
+              "FC-10",
+              "FC-15"
+            ],
+            "policy": "lexical",
+            "rare_recall": 1.0,
+            "reads": 10,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01",
+              "FC-10"
+            ],
+            "policy": "graph",
+            "rare_recall": 0.5,
+            "reads": 10,
+            "recall": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01",
+              "FC-10",
+              "FC-15"
+            ],
+            "policy": "sequential",
+            "rare_recall": 1.0,
+            "reads": 10,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5
+          }
+        ],
+        "snapshot_sha256": "612f88fb0d6ab92588b6986fda2ec42d82cc571ef13ac85da69a220b80af7210",
+        "source_opinion": "FC-16"
+      }
+    ],
+    "query_count": 1,
+    "read_budget": 10,
+    "schema": "gnn-precedent/evaluator-v1",
+    "snapshot_count": 1,
+    "summaries": {
+      "chronological": {
+        "rare_recall": 1.0,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 1.0
+      },
+      "graph": {
+        "rare_recall": 0.5,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 1.0
+      },
+      "lexical": {
+        "rare_recall": 1.0,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5
+      },
+      "sequential": {
+        "rare_recall": 1.0,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    "topic_count": 3
+  },
+  "findings": "Lexical and sequential retrieval each averaged 91.7% eligible-reference recall with three reads and reached all eligible references on the single larger query.",
+  "limits": "The opinions, citations, and queries are fictional and support only a replay demonstration.",
+  "panels": [
+    {
+      "caption": "On four defined starter queries, lexical and sequential retrieval tie on mean recall.",
+      "labels": [
+        "Recency",
+        "Lexical",
+        "Graph",
+        "Sequential"
+      ],
+      "title": "Recall with three reads",
+      "unit": "fraction",
+      "values": [
+        0.125,
+        0.9166666666666666,
+        0.20833333333333331,
+        0.9166666666666666
+      ]
+    },
+    {
+      "caption": "Lexical and sequential retrieval find an eligible reference with the first read in each defined starter query.",
+      "labels": [
+        "Recency",
+        "Lexical",
+        "Graph",
+        "Sequential"
+      ],
+      "title": "Reciprocal rank with three reads",
+      "unit": "fraction",
+      "values": [
+        0.125,
+        1.0,
+        0.375,
+        1.0
+      ]
+    },
+    {
+      "caption": "Lexical and sequential retrieval tie at 87.5% mean rare-reference recall across four defined queries.",
+      "labels": [
+        "Recency",
+        "Lexical",
+        "Graph",
+        "Sequential"
+      ],
+      "title": "Rare-reference recall",
+      "unit": "fraction",
+      "values": [
+        0.25,
+        0.875,
+        0.0,
+        0.875
+      ]
+    },
+    {
+      "caption": "Lexical and sequential retrieval each find all three eligible references in the single expanded query.",
+      "labels": [
+        "Recency",
+        "Lexical",
+        "Graph",
+        "Sequential"
+      ],
+      "title": "Recall with ten reads",
+      "unit": "fraction",
+      "values": [
+        0.6666666666666666,
+        1.0,
+        0.6666666666666666,
+        1.0
+      ]
+    }
+  ],
+  "question": "Which earlier fictional opinions should a reader open under a fixed budget?",
+  "seed": 17,
+  "short": "Time-locked precedent",
+  "starter": {
+    "config_sha256": "9e2f541d28847def1105169b346ee5795db9ac7426f35ed98da1b8a055bdb7af",
+    "corpus_sha256": "2dbd7c4f7d86aee1f4250b33a194b564b92c0c180a45a14687db116d4d0c14b0",
+    "court_count": 2,
+    "model_sha256": "5971b1142743a7aa16e5924d3823600908fe391761777024d3a5a8b81ef81975",
+    "opinion_count": 12,
+    "public_sha256": "0ac75ded46893316eeee15a184250db15a150b8c80bd9bc70da0bb7c38f38acc",
+    "queries": [
+      {
+        "all_references": [],
+        "eligible_metadata": [
+          {
+            "id": "FC-01",
+            "incoming": 0,
+            "published": "2001-01-02"
+          }
+        ],
+        "eligible_rare": [],
+        "eligible_references": [],
+        "query": "Q-zero",
+        "reported_outcomes": [
+          {
+            "eligible_metric": "undefined",
+            "hits": [],
+            "policy": "chronological",
+            "rare_recall": null,
+            "reads": 1,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          {
+            "eligible_metric": "undefined",
+            "hits": [],
+            "policy": "lexical",
+            "rare_recall": null,
+            "reads": 1,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          {
+            "eligible_metric": "undefined",
+            "hits": [],
+            "policy": "graph",
+            "rare_recall": null,
+            "reads": 1,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          {
+            "eligible_metric": "undefined",
+            "hits": [],
+            "policy": "sequential",
+            "rare_recall": null,
+            "reads": 1,
+            "recall": null,
+            "reciprocal_rank": null
+          }
+        ],
+        "snapshot_sha256": "7083928c79c86e4a29431ffed2ab99c723af82fd5d8e3457e01760348def34f8",
+        "source_opinion": "FC-02"
+      },
+      {
+        "all_references": [
+          "FC-02",
+          "FC-04"
+        ],
+        "eligible_metadata": [
+          {
+            "id": "FC-01",
+            "incoming": 0,
+            "published": "2001-01-02"
+          },
+          {
+            "id": "FC-02",
+            "incoming": 3,
+            "published": "2001-01-05"
+          },
+          {
+            "id": "FC-03",
+            "incoming": 1,
+            "published": "2001-01-10"
+          },
+          {
+            "id": "FC-04",
+            "incoming": 0,
+            "published": "2001-03-05"
+          },
+          {
+            "id": "FC-05",
+            "incoming": 0,
+            "published": "2001-04-03"
+          }
+        ],
+        "eligible_rare": [
+          "FC-04"
+        ],
+        "eligible_references": [
+          "FC-02",
+          "FC-04"
+        ],
+        "query": "Q-signal",
+        "reported_outcomes": [
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-04"
+            ],
+            "policy": "chronological",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 0.5,
+            "reciprocal_rank": 0.5
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-02",
+              "FC-04"
+            ],
+            "policy": "lexical",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-02"
+            ],
+            "policy": "graph",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.5,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-02",
+              "FC-04"
+            ],
+            "policy": "sequential",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          }
+        ],
+        "snapshot_sha256": "f95efb3f1f6f5e781f38516813b69064a648755151197b007b2990ed2c0b3886",
+        "source_opinion": "FC-08"
+      },
+      {
+        "all_references": [
+          "FC-01",
+          "FC-06"
+        ],
+        "eligible_metadata": [
+          {
+            "id": "FC-01",
+            "incoming": 0,
+            "published": "2001-01-02"
+          },
+          {
+            "id": "FC-02",
+            "incoming": 3,
+            "published": "2001-01-05"
+          },
+          {
+            "id": "FC-03",
+            "incoming": 1,
+            "published": "2001-01-10"
+          },
+          {
+            "id": "FC-04",
+            "incoming": 0,
+            "published": "2001-03-05"
+          },
+          {
+            "id": "FC-05",
+            "incoming": 0,
+            "published": "2001-04-03"
+          }
+        ],
+        "eligible_rare": [
+          "FC-01"
+        ],
+        "eligible_references": [
+          "FC-01"
+        ],
+        "query": "Q-mooring",
+        "reported_outcomes": [
+          {
+            "eligible_metric": "defined",
+            "hits": [],
+            "policy": "chronological",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01"
+            ],
+            "policy": "lexical",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [],
+            "policy": "graph",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01"
+            ],
+            "policy": "sequential",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          }
+        ],
+        "snapshot_sha256": "f95efb3f1f6f5e781f38516813b69064a648755151197b007b2990ed2c0b3886",
+        "source_opinion": "FC-07"
+      },
+      {
+        "all_references": [
+          "FC-03",
+          "FC-05"
+        ],
+        "eligible_metadata": [
+          {
+            "id": "FC-01",
+            "incoming": 4,
+            "published": "2001-01-02"
+          },
+          {
+            "id": "FC-02",
+            "incoming": 4,
+            "published": "2001-01-05"
+          },
+          {
+            "id": "FC-03",
+            "incoming": 1,
+            "published": "2001-01-10"
+          },
+          {
+            "id": "FC-04",
+            "incoming": 1,
+            "published": "2001-03-05"
+          },
+          {
+            "id": "FC-05",
+            "incoming": 0,
+            "published": "2001-04-03"
+          },
+          {
+            "id": "FC-06",
+            "incoming": 1,
+            "published": "2001-08-01"
+          },
+          {
+            "id": "FC-07",
+            "incoming": 0,
+            "published": "2001-08-02"
+          },
+          {
+            "id": "FC-08",
+            "incoming": 0,
+            "published": "2001-08-03"
+          },
+          {
+            "id": "FC-11",
+            "incoming": 0,
+            "published": "2001-08-09"
+          }
+        ],
+        "eligible_rare": [
+          "FC-03",
+          "FC-05"
+        ],
+        "eligible_references": [
+          "FC-03",
+          "FC-05"
+        ],
+        "query": "Q-permit",
+        "reported_outcomes": [
+          {
+            "eligible_metric": "defined",
+            "hits": [],
+            "policy": "chronological",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-03",
+              "FC-05"
+            ],
+            "policy": "lexical",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [],
+            "policy": "graph",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-03",
+              "FC-05"
+            ],
+            "policy": "sequential",
+            "rare_recall": 1.0,
+            "reads": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          }
+        ],
+        "snapshot_sha256": "58b6f7275198023c4a91ac2d4bc22f257aed1b3472afab724ba4a430b37bb11c",
+        "source_opinion": "FC-09"
+      },
+      {
+        "all_references": [
+          "FC-01",
+          "FC-06",
+          "FC-07"
+        ],
+        "eligible_metadata": [
+          {
+            "id": "FC-01",
+            "incoming": 4,
+            "published": "2001-01-02"
+          },
+          {
+            "id": "FC-02",
+            "incoming": 4,
+            "published": "2001-01-05"
+          },
+          {
+            "id": "FC-03",
+            "incoming": 2,
+            "published": "2001-01-10"
+          },
+          {
+            "id": "FC-04",
+            "incoming": 1,
+            "published": "2001-03-05"
+          },
+          {
+            "id": "FC-05",
+            "incoming": 1,
+            "published": "2001-04-03"
+          },
+          {
+            "id": "FC-06",
+            "incoming": 1,
+            "published": "2001-08-01"
+          },
+          {
+            "id": "FC-07",
+            "incoming": 0,
+            "published": "2001-08-02"
+          },
+          {
+            "id": "FC-08",
+            "incoming": 0,
+            "published": "2001-08-03"
+          },
+          {
+            "id": "FC-09",
+            "incoming": 0,
+            "published": "2001-10-04"
+          },
+          {
+            "id": "FC-11",
+            "incoming": 0,
+            "published": "2001-08-09"
+          }
+        ],
+        "eligible_rare": [
+          "FC-06",
+          "FC-07"
+        ],
+        "eligible_references": [
+          "FC-01",
+          "FC-06",
+          "FC-07"
+        ],
+        "query": "Q-wharf",
+        "reported_outcomes": [
+          {
+            "eligible_metric": "defined",
+            "hits": [],
+            "policy": "chronological",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01",
+              "FC-06"
+            ],
+            "policy": "lexical",
+            "rare_recall": 0.5,
+            "reads": 3,
+            "recall": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01"
+            ],
+            "policy": "graph",
+            "rare_recall": 0.0,
+            "reads": 3,
+            "recall": 0.3333333333333333,
+            "reciprocal_rank": 0.5
+          },
+          {
+            "eligible_metric": "defined",
+            "hits": [
+              "FC-01",
+              "FC-06"
+            ],
+            "policy": "sequential",
+            "rare_recall": 0.5,
+            "reads": 3,
+            "recall": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+          }
+        ],
+        "snapshot_sha256": "242f585f22fba71c35f5ff75cc7639d854fc0adc71497e5790b2956ae89b65ff",
+        "source_opinion": "FC-10"
+      }
+    ],
+    "query_count": 5,
+    "read_budget": 3,
+    "schema": "gnn-precedent/evaluator-v1",
+    "snapshot_count": 4,
+    "summaries": {
+      "chronological": {
+        "rare_recall": 0.25,
+        "recall": 0.125,
+        "reciprocal_rank": 0.125
+      },
+      "graph": {
+        "rare_recall": 0.0,
+        "recall": 0.20833333333333331,
+        "reciprocal_rank": 0.375
+      },
+      "lexical": {
+        "rare_recall": 0.875,
+        "recall": 0.9166666666666666,
+        "reciprocal_rank": 1.0
+      },
+      "sequential": {
+        "rare_recall": 0.875,
+        "recall": 0.9166666666666666,
+        "reciprocal_rank": 1.0
+      }
+    },
+    "topic_count": 3
+  },
+  "title": "Time-locked retrieval of fictional precedent"
+}

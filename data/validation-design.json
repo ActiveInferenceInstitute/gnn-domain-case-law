@@ -1,0 +1,8 @@
+{
+  "measurements": {
+    "cutoff": 10,
+    "legal_histories": 256,
+    "maximum_notice_withholding": 0.35
+  },
+  "source": "c7630a78720d6bcf4438918f792438767903ff7cf377e15da7a02dd06d624573"
+}

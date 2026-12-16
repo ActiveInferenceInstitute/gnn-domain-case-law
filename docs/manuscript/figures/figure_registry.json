@@ -1,0 +1,77 @@
+{
+  "schema_version": "template-infrastructure-figure-registry-v1",
+  "figures": [
+    {
+      "filename": "panel-1.png",
+      "caption": "On four defined starter queries, lexical and sequential retrieval tie on mean recall.",
+      "label": "fig:panel1",
+      "metadata": {
+        "alt_text": "fraction. Recency 0.125, Lexical 0.91667, Graph 0.20833, Sequential 0.91667."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-2.png",
+      "caption": "Lexical and sequential retrieval find an eligible reference with the first read in each defined starter query.",
+      "label": "fig:panel2",
+      "metadata": {
+        "alt_text": "fraction. Recency 0.125, Lexical 1, Graph 0.375, Sequential 1."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-3.png",
+      "caption": "Lexical and sequential retrieval tie at 87.5% mean rare-reference recall across four defined queries.",
+      "label": "fig:panel3",
+      "metadata": {
+        "alt_text": "fraction. Recency 0.25, Lexical 0.875, Graph 0, Sequential 0.875."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-4.png",
+      "caption": "Lexical and sequential retrieval each find all three eligible references in the single expanded query.",
+      "label": "fig:panel4",
+      "metadata": {
+        "alt_text": "fraction. Recency 0.66667, Lexical 1, Graph 0.66667, Sequential 1."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-5.png",
+      "caption": "Lexical ranking leads on rare references at one read and both policies tie by two reads.",
+      "label": "fig:panel5",
+      "metadata": {
+        "alt_text": "mean rare recall (percent). Lexical 1 75, Sequential 1 37.5, Lexical 2 87.5, Sequential 2 87.5, Lexical 3 87.5, Sequential 3 87.5, Lexical 4 100, Sequential 4 100."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-6.png",
+      "caption": "Every ranking uses the same historical candidates. Later opinions exclude edges from the target opinion until the final arm.",
+      "label": "fig:panel6",
+      "metadata": {
+        "alt_text": "recall at three, percent. Historical 20.833, Delayed edges 45.833, Later opinions 45.833, Target edges 58.333."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-7.png",
+      "caption": "Mean net retrieval credits per query across the held-out worlds. Higher values are preferred. The first two rows form the paired comparison.",
+      "label": "fig:panel7",
+      "metadata": {
+        "alt_text": "net retrieval credits per query. historical bm25 2.0312, adaptive purchase 5.6328, fixed purchase 5.0312."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "paired.png",
+      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "label": "fig:paired",
+      "metadata": {
+        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+      },
+      "generated_by": "scripts/illustrate.py"
+    }
+  ]
+}

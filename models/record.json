@@ -1,0 +1,45 @@
+{
+  "case": "10-precedent",
+  "connections": 5,
+  "horizon": 2,
+  "name": "Historical citation retrieval / two-step observation control",
+  "parameters": {
+    "emission_no": 0.28,
+    "emission_yes": 0.76,
+    "enter_yes": 0,
+    "prior_yes": 0.15,
+    "stay_yes": 1
+  },
+  "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+  "repository": "gnn-precedent",
+  "sha256": "7f1b1dfa7337c549bdf205e3d292f92940185d3a92349aea81883c4012122deb",
+  "shapes": {
+    "A": [
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2
+    ],
+    "D": [
+      2
+    ],
+    "o": [
+      2
+    ],
+    "s": [
+      2
+    ],
+    "t": [
+      1
+    ],
+    "u": [
+      1
+    ]
+  }
+}

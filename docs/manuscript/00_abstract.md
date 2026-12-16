@@ -1,0 +1,3 @@
+# Abstract
+
+When does an opened opinion change what a searcher should read next? We simulate clue-guided retrieval and separately test whether a dated chain of notices can identify the operative rule in a fictional archive. We generated 512 new synthetic worlds per study and replayed each label under the specified mechanism and a stress condition. The estimated gain in net citation credits was 3.111 (paired standard error 0.1423). The policies for penalized retrieval error tied in all 512 mechanism worlds. Replanning improved retrieval. The second comparison depends on whether effective changes are visible. The simulation supplies no legal conclusions. These contrasts concern the specified simulation laws. Earlier controls are retained separately.

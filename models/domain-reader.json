@@ -1,0 +1,38 @@
+[
+  {
+    "axes": {
+      "D": [
+        2
+      ],
+      "a": [
+        3
+      ],
+      "b": [
+        11
+      ],
+      "c": [
+        2
+      ],
+      "s": [
+        2
+      ],
+      "t": [
+        3
+      ]
+    },
+    "edge_count": 6,
+    "file": "models/time-locked-precedent.gnn.md",
+    "model": "Time-locked citation retrieval",
+    "parameter_names": [
+      "D",
+      "b",
+      "lexical_odds_weight",
+      "indegree_odds_weight",
+      "indegree_cap",
+      "match_court_multiplier",
+      "follow_odds_multiplier"
+    ],
+    "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "source_sha256": "5971b1142743a7aa16e5924d3823600908fe391761777024d3a5a8b81ef81975"
+  }
+]

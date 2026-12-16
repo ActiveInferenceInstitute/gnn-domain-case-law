@@ -1,0 +1,38 @@
+{
+  "action": "read_schedule",
+  "baseline": "family_term_rank",
+  "direction": "max",
+  "latent": "target_issue",
+  "limitation": "Fictional authorship labels encode a designed retrieval target with no legal interpretation.",
+  "mechanism": "Re-rank eligible opinions using clues released by previous opens under the same reading budget.",
+  "name": "Time-locked retrieval across query families",
+  "observation": "dated_catalogue",
+  "parameters": {
+    "ambiguity": 0.24,
+    "assumed_accuracy": 0.82,
+    "clue_accuracy": 0.84,
+    "cutoff": 9,
+    "families": 3,
+    "hit_reward": 3,
+    "read_budget": 4,
+    "records_per_side": 5
+  },
+  "proposal": "clue_replan",
+  "question": "Does query-family transfer from opened clues improve retrieval under ambiguous fictional vocabularies?",
+  "recovery": "Eligible authored citations that were left unread.",
+  "settings": {
+    "development": {},
+    "mechanism": {
+      "ambiguity": 0.42,
+      "families": 4
+    },
+    "stress": {
+      "ambiguity": 0.66,
+      "clue_accuracy": 0.64,
+      "cutoff": 8,
+      "families": 6
+    }
+  },
+  "stress": "Expand query families and increase cross-issue lexical ambiguity and clue error.",
+  "unit": "net fictional citation credits per query"
+}

@@ -1,0 +1,35 @@
+{
+  "action": "rule_selection",
+  "baseline": "latest_publication",
+  "direction": "min",
+  "latent": "operative_rule",
+  "limitation": "One ordered lineage per scope and no ambiguity in authored supersession statements.",
+  "mechanism": "Follow only released and effective successor edges in the query's fictional scope.",
+  "name": "Historical validity under supersession",
+  "observation": "published_rule_notices",
+  "parameters": {
+    "cutoff": 10,
+    "lag": 2,
+    "rules": 5,
+    "scopes": 3,
+    "withheld_rate": 0.12,
+    "wrong_penalty": 2.0
+  },
+  "proposal": "effective_supersession",
+  "question": "Can a time-aware supersession graph recover the operative fictional rule more reliably than recency?",
+  "recovery": "Indicator that the selected rule differs from the operative rule.",
+  "settings": {
+    "development": {},
+    "mechanism": {
+      "lag": 0,
+      "withheld_rate": 0.0
+    },
+    "stress": {
+      "cutoff": 9,
+      "lag": 4,
+      "withheld_rate": 0.35
+    }
+  },
+  "stress": "Increase delayed effective dates and withhold some notices until after the query date.",
+  "unit": "retrieval error with invalid-authority penalty"
+}

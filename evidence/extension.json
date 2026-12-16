@@ -1,0 +1,1580 @@
+{
+  "expanded": {
+    "corpus_sha256": "0f3cd9c71b33021e657b7f7539d23836388683adb77e0e0c5299a0e7098f028d",
+    "queries": [
+      {
+        "budget": 10,
+        "candidate_ids": [
+          "FC-01",
+          "FC-02",
+          "FC-03",
+          "FC-04",
+          "FC-05",
+          "FC-06",
+          "FC-07",
+          "FC-08",
+          "FC-09",
+          "FC-10",
+          "FC-11",
+          "FC-12",
+          "FC-13",
+          "FC-14",
+          "FC-15"
+        ],
+        "cutoff": "2002-04-01",
+        "incoming": {
+          "graph": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 3,
+            "FC-07": 2,
+            "FC-08": 1,
+            "FC-09": 1,
+            "FC-10": 1
+          },
+          "graph_delayed": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 3,
+            "FC-07": 2,
+            "FC-08": 1,
+            "FC-09": 1,
+            "FC-10": 1
+          },
+          "graph_label_inclusive": {
+            "FC-01": 6,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 3,
+            "FC-07": 2,
+            "FC-08": 1,
+            "FC-09": 1,
+            "FC-10": 2,
+            "FC-15": 1
+          },
+          "graph_retrospective": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 3,
+            "FC-07": 2,
+            "FC-08": 1,
+            "FC-09": 1,
+            "FC-10": 1
+          }
+        },
+        "metrics": {
+          "bm25": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10",
+                "FC-15"
+              ],
+              "rare_recall": 1.0,
+              "reads": 10,
+              "recall": 1.0,
+              "reciprocal_rank": 0.5
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-15"
+              ],
+              "rare_recall": 0.5,
+              "reads": 3,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "graph": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10"
+              ],
+              "rare_recall": 0.5,
+              "reads": 10,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_delayed": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10"
+              ],
+              "rare_recall": 0.5,
+              "reads": 10,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_label_inclusive": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10",
+                "FC-15"
+              ],
+              "rare_recall": 1.0,
+              "reads": 10,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_retrospective": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10"
+              ],
+              "rare_recall": 0.5,
+              "reads": 10,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "lexical": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10",
+                "FC-15"
+              ],
+              "rare_recall": 1.0,
+              "reads": 10,
+              "recall": 1.0,
+              "reciprocal_rank": 0.5
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-15"
+              ],
+              "rare_recall": 0.5,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "sequential": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-10",
+                "FC-15"
+              ],
+              "rare_recall": 1.0,
+              "reads": 10,
+              "recall": 1.0,
+              "reciprocal_rank": 0.5
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 0.5
+            }
+          }
+        },
+        "query": "Q-upper",
+        "ranks": {
+          "bm25": [
+            "FC-06",
+            "FC-15",
+            "FC-01",
+            "FC-11",
+            "FC-07",
+            "FC-10",
+            "FC-12",
+            "FC-04",
+            "FC-14",
+            "FC-13"
+          ],
+          "graph": [
+            "FC-01",
+            "FC-02",
+            "FC-06",
+            "FC-03",
+            "FC-07",
+            "FC-05",
+            "FC-10",
+            "FC-09",
+            "FC-08",
+            "FC-04"
+          ],
+          "graph_delayed": [
+            "FC-01",
+            "FC-02",
+            "FC-06",
+            "FC-03",
+            "FC-07",
+            "FC-05",
+            "FC-10",
+            "FC-09",
+            "FC-08",
+            "FC-04"
+          ],
+          "graph_label_inclusive": [
+            "FC-01",
+            "FC-02",
+            "FC-06",
+            "FC-03",
+            "FC-10",
+            "FC-07",
+            "FC-05",
+            "FC-15",
+            "FC-09",
+            "FC-08"
+          ],
+          "graph_retrospective": [
+            "FC-01",
+            "FC-02",
+            "FC-06",
+            "FC-03",
+            "FC-07",
+            "FC-05",
+            "FC-10",
+            "FC-09",
+            "FC-08",
+            "FC-04"
+          ],
+          "lexical": [
+            "FC-06",
+            "FC-15",
+            "FC-11",
+            "FC-01",
+            "FC-10",
+            "FC-07",
+            "FC-12",
+            "FC-04",
+            "FC-14",
+            "FC-13"
+          ],
+          "sequential": [
+            "FC-06",
+            "FC-01",
+            "FC-07",
+            "FC-10",
+            "FC-15",
+            "FC-11",
+            "FC-03",
+            "FC-02",
+            "FC-12",
+            "FC-05"
+          ]
+        },
+        "references": [
+          "FC-01",
+          "FC-10",
+          "FC-15"
+        ],
+        "snapshot_sha256": "612f88fb0d6ab92588b6986fda2ec42d82cc571ef13ac85da69a220b80af7210"
+      }
+    ]
+  },
+  "plot": {
+    "caption": "Every ranking uses the same historical candidates. Later opinions exclude edges from the target opinion until the final arm.",
+    "labels": [
+      "Historical",
+      "Delayed edges",
+      "Later opinions",
+      "Target edges"
+    ],
+    "title": "Graph recall under look-ahead",
+    "unit": "recall at three, percent",
+    "values": [
+      20.833333333333332,
+      45.83333333333333,
+      45.83333333333333,
+      58.333333333333336
+    ]
+  },
+  "starter": {
+    "corpus_sha256": "2dbd7c4f7d86aee1f4250b33a194b564b92c0c180a45a14687db116d4d0c14b0",
+    "queries": [
+      {
+        "budget": 3,
+        "candidate_ids": [
+          "FC-01"
+        ],
+        "cutoff": "2001-01-03",
+        "incoming": {
+          "graph": {},
+          "graph_delayed": {},
+          "graph_label_inclusive": {
+            "FC-01": 5
+          },
+          "graph_retrospective": {
+            "FC-01": 5
+          }
+        },
+        "metrics": {
+          "bm25": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          },
+          "graph": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          },
+          "graph_delayed": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          },
+          "graph_label_inclusive": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          },
+          "graph_retrospective": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          },
+          "lexical": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          },
+          "sequential": {
+            "1": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            },
+            "3": {
+              "eligible_metric": "undefined",
+              "hits": [],
+              "rare_recall": null,
+              "reads": 1,
+              "recall": null,
+              "reciprocal_rank": null
+            }
+          }
+        },
+        "query": "Q-zero",
+        "ranks": {
+          "bm25": [
+            "FC-01"
+          ],
+          "graph": [
+            "FC-01"
+          ],
+          "graph_delayed": [
+            "FC-01"
+          ],
+          "graph_label_inclusive": [
+            "FC-01"
+          ],
+          "graph_retrospective": [
+            "FC-01"
+          ],
+          "lexical": [
+            "FC-01"
+          ],
+          "sequential": [
+            "FC-01"
+          ]
+        },
+        "references": [],
+        "snapshot_sha256": "7083928c79c86e4a29431ffed2ab99c723af82fd5d8e3457e01760348def34f8"
+      },
+      {
+        "budget": 3,
+        "candidate_ids": [
+          "FC-01",
+          "FC-02",
+          "FC-03",
+          "FC-04",
+          "FC-05"
+        ],
+        "cutoff": "2001-08-01",
+        "incoming": {
+          "graph": {
+            "FC-02": 3,
+            "FC-03": 1
+          },
+          "graph_delayed": {
+            "FC-01": 1,
+            "FC-02": 3,
+            "FC-03": 1
+          },
+          "graph_label_inclusive": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2
+          },
+          "graph_retrospective": {
+            "FC-01": 4,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2
+          }
+        },
+        "metrics": {
+          "bm25": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          "graph_delayed": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333
+            }
+          },
+          "graph_label_inclusive": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_retrospective": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "lexical": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "sequential": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        "query": "Q-mooring",
+        "ranks": {
+          "bm25": [
+            "FC-01",
+            "FC-04",
+            "FC-05"
+          ],
+          "graph": [
+            "FC-02",
+            "FC-03",
+            "FC-05"
+          ],
+          "graph_delayed": [
+            "FC-02",
+            "FC-03",
+            "FC-01"
+          ],
+          "graph_label_inclusive": [
+            "FC-01",
+            "FC-02",
+            "FC-03"
+          ],
+          "graph_retrospective": [
+            "FC-02",
+            "FC-01",
+            "FC-03"
+          ],
+          "lexical": [
+            "FC-01",
+            "FC-04",
+            "FC-05"
+          ],
+          "sequential": [
+            "FC-01",
+            "FC-02",
+            "FC-03"
+          ]
+        },
+        "references": [
+          "FC-01"
+        ],
+        "snapshot_sha256": "f95efb3f1f6f5e781f38516813b69064a648755151197b007b2990ed2c0b3886"
+      },
+      {
+        "budget": 3,
+        "candidate_ids": [
+          "FC-01",
+          "FC-02",
+          "FC-03",
+          "FC-04",
+          "FC-05"
+        ],
+        "cutoff": "2001-08-01",
+        "incoming": {
+          "graph": {
+            "FC-02": 3,
+            "FC-03": 1
+          },
+          "graph_delayed": {
+            "FC-01": 1,
+            "FC-02": 3,
+            "FC-03": 1
+          },
+          "graph_label_inclusive": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2
+          },
+          "graph_retrospective": {
+            "FC-01": 5,
+            "FC-02": 3,
+            "FC-03": 3,
+            "FC-05": 2
+          }
+        },
+        "metrics": {
+          "bm25": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02",
+                "FC-04"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_delayed": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_label_inclusive": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.5,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "graph_retrospective": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.5,
+              "reciprocal_rank": 0.3333333333333333
+            }
+          },
+          "lexical": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-04"
+              ],
+              "rare_recall": 1.0,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02",
+                "FC-04"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "sequential": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-02",
+                "FC-04"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        "query": "Q-signal",
+        "ranks": {
+          "bm25": [
+            "FC-02",
+            "FC-04",
+            "FC-05"
+          ],
+          "graph": [
+            "FC-02",
+            "FC-03",
+            "FC-05"
+          ],
+          "graph_delayed": [
+            "FC-02",
+            "FC-03",
+            "FC-01"
+          ],
+          "graph_label_inclusive": [
+            "FC-01",
+            "FC-02",
+            "FC-03"
+          ],
+          "graph_retrospective": [
+            "FC-01",
+            "FC-03",
+            "FC-02"
+          ],
+          "lexical": [
+            "FC-04",
+            "FC-02",
+            "FC-05"
+          ],
+          "sequential": [
+            "FC-02",
+            "FC-04",
+            "FC-05"
+          ]
+        },
+        "references": [
+          "FC-02",
+          "FC-04"
+        ],
+        "snapshot_sha256": "f95efb3f1f6f5e781f38516813b69064a648755151197b007b2990ed2c0b3886"
+      },
+      {
+        "budget": 3,
+        "candidate_ids": [
+          "FC-01",
+          "FC-02",
+          "FC-03",
+          "FC-04",
+          "FC-05",
+          "FC-06",
+          "FC-07",
+          "FC-08",
+          "FC-11"
+        ],
+        "cutoff": "2001-10-01",
+        "incoming": {
+          "graph": {
+            "FC-01": 4,
+            "FC-02": 4,
+            "FC-03": 1,
+            "FC-04": 1,
+            "FC-06": 1
+          },
+          "graph_delayed": {
+            "FC-01": 4,
+            "FC-02": 4,
+            "FC-03": 1,
+            "FC-04": 1,
+            "FC-06": 1
+          },
+          "graph_label_inclusive": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 2,
+            "FC-07": 2
+          },
+          "graph_retrospective": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 2,
+            "FC-04": 1,
+            "FC-05": 1,
+            "FC-06": 2,
+            "FC-07": 2
+          }
+        },
+        "metrics": {
+          "bm25": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-03"
+              ],
+              "rare_recall": 0.5,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-03",
+                "FC-05"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          "graph_delayed": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          "graph_label_inclusive": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-03"
+              ],
+              "rare_recall": 0.5,
+              "reads": 3,
+              "recall": 0.5,
+              "reciprocal_rank": 0.3333333333333333
+            }
+          },
+          "graph_retrospective": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          "lexical": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-05"
+              ],
+              "rare_recall": 0.5,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-03",
+                "FC-05"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "sequential": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-03"
+              ],
+              "rare_recall": 0.5,
+              "reads": 1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-03",
+                "FC-05"
+              ],
+              "rare_recall": 1.0,
+              "reads": 3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        "query": "Q-permit",
+        "ranks": {
+          "bm25": [
+            "FC-03",
+            "FC-05",
+            "FC-11"
+          ],
+          "graph": [
+            "FC-02",
+            "FC-01",
+            "FC-06"
+          ],
+          "graph_delayed": [
+            "FC-02",
+            "FC-01",
+            "FC-06"
+          ],
+          "graph_label_inclusive": [
+            "FC-01",
+            "FC-02",
+            "FC-03"
+          ],
+          "graph_retrospective": [
+            "FC-01",
+            "FC-02",
+            "FC-07"
+          ],
+          "lexical": [
+            "FC-05",
+            "FC-03",
+            "FC-11"
+          ],
+          "sequential": [
+            "FC-03",
+            "FC-05",
+            "FC-02"
+          ]
+        },
+        "references": [
+          "FC-03",
+          "FC-05"
+        ],
+        "snapshot_sha256": "58b6f7275198023c4a91ac2d4bc22f257aed1b3472afab724ba4a430b37bb11c"
+      },
+      {
+        "budget": 3,
+        "candidate_ids": [
+          "FC-01",
+          "FC-02",
+          "FC-03",
+          "FC-04",
+          "FC-05",
+          "FC-06",
+          "FC-07",
+          "FC-08",
+          "FC-09",
+          "FC-11"
+        ],
+        "cutoff": "2001-11-01",
+        "incoming": {
+          "graph": {
+            "FC-01": 4,
+            "FC-02": 4,
+            "FC-03": 2,
+            "FC-04": 1,
+            "FC-05": 1,
+            "FC-06": 1
+          },
+          "graph_delayed": {
+            "FC-01": 4,
+            "FC-02": 4,
+            "FC-03": 2,
+            "FC-04": 1,
+            "FC-05": 1,
+            "FC-06": 1
+          },
+          "graph_label_inclusive": {
+            "FC-01": 5,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 2,
+            "FC-07": 2
+          },
+          "graph_retrospective": {
+            "FC-01": 4,
+            "FC-02": 4,
+            "FC-03": 3,
+            "FC-04": 1,
+            "FC-05": 2,
+            "FC-06": 1,
+            "FC-07": 1
+          }
+        },
+        "metrics": {
+          "bm25": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-06"
+              ],
+              "rare_recall": 0.5,
+              "reads": 3,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "graph_delayed": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "graph_label_inclusive": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "graph_retrospective": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 3,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 0.5
+            }
+          },
+          "lexical": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-06"
+              ],
+              "rare_recall": 0.5,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-06"
+              ],
+              "rare_recall": 0.5,
+              "reads": 3,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0
+            }
+          },
+          "sequential": {
+            "1": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01"
+              ],
+              "rare_recall": 0.0,
+              "reads": 1,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "eligible_metric": "defined",
+              "hits": [
+                "FC-01",
+                "FC-06"
+              ],
+              "rare_recall": 0.5,
+              "reads": 3,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        "query": "Q-wharf",
+        "ranks": {
+          "bm25": [
+            "FC-01",
+            "FC-06",
+            "FC-11"
+          ],
+          "graph": [
+            "FC-02",
+            "FC-01",
+            "FC-03"
+          ],
+          "graph_delayed": [
+            "FC-02",
+            "FC-01",
+            "FC-03"
+          ],
+          "graph_label_inclusive": [
+            "FC-01",
+            "FC-02",
+            "FC-03"
+          ],
+          "graph_retrospective": [
+            "FC-02",
+            "FC-01",
+            "FC-03"
+          ],
+          "lexical": [
+            "FC-06",
+            "FC-01",
+            "FC-11"
+          ],
+          "sequential": [
+            "FC-01",
+            "FC-06",
+            "FC-02"
+          ]
+        },
+        "references": [
+          "FC-01",
+          "FC-06",
+          "FC-07"
+        ],
+        "snapshot_sha256": "242f585f22fba71c35f5ff75cc7639d854fc0adc71497e5790b2956ae89b65ff"
+      }
+    ]
+  },
+  "starter_contrasts": {
+    "bm25": {
+      "changed_orders": 3,
+      "control": "lexical",
+      "leave_one_out_range": [
+        "0",
+        "0"
+      ],
+      "mean_recall_delta": "0"
+    },
+    "graph_delayed": {
+      "changed_orders": 2,
+      "control": "graph",
+      "leave_one_out_range": [
+        "0",
+        "1/3"
+      ],
+      "mean_recall_delta": "1/4"
+    },
+    "graph_label_inclusive": {
+      "changed_orders": 4,
+      "control": "graph",
+      "leave_one_out_range": [
+        "1/6",
+        "1/2"
+      ],
+      "mean_recall_delta": "3/8"
+    },
+    "graph_retrospective": {
+      "changed_orders": 3,
+      "control": "graph",
+      "leave_one_out_range": [
+        "0",
+        "1/3"
+      ],
+      "mean_recall_delta": "1/4"
+    }
+  }
+}

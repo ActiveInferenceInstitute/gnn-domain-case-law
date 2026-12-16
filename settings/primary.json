@@ -1,0 +1,13 @@
+{
+  "development": {},
+  "mechanism": {
+    "ambiguity": 0.42,
+    "families": 4
+  },
+  "stress": {
+    "ambiguity": 0.66,
+    "clue_accuracy": 0.64,
+    "cutoff": 8,
+    "families": 6
+  }
+}

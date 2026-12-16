@@ -1,0 +1,14 @@
+{
+  "id": "10",
+  "series": "Information retrieval",
+  "motif": "Twelve opinions grouped by availability in a fictional citation network",
+  "color": "#894126",
+  "light": "#FFBB8F",
+  "interpretation": [
+    "Only references available at the query date are eligible. Queries with no eligible target have no defined recall.",
+    "The first eligible hit determines reciprocal rank. Additional eligible hits can increase recall without changing this score.",
+    "A rare target has limited support in the historical network. Future citations cannot increase that support at query time.",
+    "The larger run changes both the query and the corpus. Its difference from the starter set cannot isolate the effect of extra reads."
+  ],
+  "paper_title": "Retrieval and temporal validity in a synthetic case-law archive"
+}

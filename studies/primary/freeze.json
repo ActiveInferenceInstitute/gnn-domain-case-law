@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "family_term_rank",
+    "clue_replan"
+  ],
+  "design": "b13dcd12c99afe792e00929e13579f6b9a29ad6e4cfec17f5044c77a3cd8308b",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "net fictional citation credits per query",
+  "n": 512,
+  "orientation": "max",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "5b6fff1a138d998f0406ab34c3e14d56eaab134742846066cfa372c90505cce8",
+  "preregistration": "bcd584e79cb184e7802d3b35dcc901b819fc338d662a45cf360ec54b67669033",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Eligible authored citations that were left unread.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "10.primary",
+  "validator": "feeecb3639beeee27b063096eb9e3f22f9dd1d700ca9651262bdec8e549c1837"
+}

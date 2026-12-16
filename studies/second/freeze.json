@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "latest_publication",
+    "effective_supersession"
+  ],
+  "design": "aa0150c0daccfa23ae2886bd47dd04b78760668229fdd39535f9c385b8deecae",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "retrieval error with invalid-authority penalty",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "5ba09d721157b28d102c403a30144c80463bc58ed5e53e9d038bd9c515212ffb",
+  "preregistration": "37721d9c51c27afe9a4f27c8532f3b94c8579cda6f19b74141c5a3e13bda5943",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Indicator that the selected rule differs from the operative rule.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "10.second",
+  "validator": "62d2e2b4983986cc73fe93df3b07463b42b4f5b5dcf707ad0af908ab2b1f022c"
+}

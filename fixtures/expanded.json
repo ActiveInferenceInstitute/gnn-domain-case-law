@@ -1,0 +1,8 @@
+{
+  "schema": "gnn-precedent/experiment-v1",
+  "read_budget": 10,
+  "corpora": ["corpus.json", "expanded-corpus.json"],
+  "queries": [
+    {"id":"Q-upper","source":"FC-16","cutoff":"2002-04-01","text":"Basin anchors, berth fixtures, mooring chain. Heron Fixtures, Otter Wharf and Reed Chain (FC-15).","aliases":["Heron Fixtures","Otter Wharf","Reed Chain"]}
+  ]
+}

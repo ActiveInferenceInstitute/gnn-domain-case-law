@@ -1,0 +1,13 @@
+{
+  "id": "10",
+  "repository": "gnn-domain-case-law",
+  "historical": "gnn-precedent",
+  "branch": "codex/10-precedent",
+  "case": "10-precedent",
+  "baseline": "5f0223712fe1767075c67da5f44a8a239ddd11b1",
+  "studies": [
+    "primary",
+    "second"
+  ],
+  "capabilities": []
+}

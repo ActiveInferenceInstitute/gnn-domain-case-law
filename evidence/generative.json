@@ -1,0 +1,152 @@
+{
+  "gnn_sha256": "9b4eae617c6cf441c6b8f9d461c89be0908fd9ad8940369f29f87048053245c2",
+  "implementation_sha256": "79714725c4aec33cd0732778f07e9dd5afeabd00982d219793000e5ecc5478ee",
+  "ledger": {
+    "evaluator.jsonl": "9866f247e88cec05aab9f52d22b5f16532a890eef50e7727b375aa75f96fef4f",
+    "trials.jsonl": "9f52739f1d6c841346b6bf8ade83d58071ce6e133fb0931181c0374c78a59738"
+  },
+  "methods_sha256": "3ca5eb6e0f59171b6af1d0db55f63d819c1689c46868f277aa4855a4271eaa03",
+  "microcase": {
+    "cutoff_tokens_withheld": 1,
+    "issue_probability_after_clue": 0.8,
+    "matched_follow_net_credits": 1.84
+  },
+  "phases": {
+    "development": {
+      "contrast": {
+        "adverse": 10,
+        "favorable": 47,
+        "max": 17,
+        "mean": 5.46875,
+        "min": -11,
+        "se": 0.77790952505,
+        "ties": 7
+      },
+      "n": 64,
+      "recovery": {
+        "adaptive_purchase": {
+          "max": 5,
+          "mean": 1.40625,
+          "min": 0,
+          "se": 0.15545432328
+        },
+        "fixed_purchase": {
+          "max": 4,
+          "mean": 1.6875,
+          "min": 0,
+          "se": 0.13886408509
+        },
+        "historical_bm25": {
+          "max": 5,
+          "mean": 2.703125,
+          "min": 0,
+          "se": 0.13115725654
+        }
+      },
+      "scores": {
+        "adaptive_purchase": {
+          "max": 14,
+          "mean": 7.09375,
+          "min": -3,
+          "se": 0.56900722423
+        },
+        "fixed_purchase": {
+          "max": 17,
+          "mean": 6.0,
+          "min": -6,
+          "se": 0.51466586479
+        },
+        "historical_bm25": {
+          "max": 13,
+          "mean": 1.625,
+          "min": -7,
+          "se": 0.5211308674
+        }
+      }
+    },
+    "heldout": {
+      "contrast": {
+        "adverse": 20,
+        "favorable": 85,
+        "max": 20,
+        "mean": 3.6015625,
+        "min": -12,
+        "se": 0.53544859446,
+        "ties": 23
+      },
+      "n": 128,
+      "recovery": {
+        "adaptive_purchase": {
+          "max": 9,
+          "mean": 4.0,
+          "min": 1,
+          "se": 0.13077223693
+        },
+        "fixed_purchase": {
+          "max": 9,
+          "mean": 4.1328125,
+          "min": 1,
+          "se": 0.1266481374
+        },
+        "historical_bm25": {
+          "max": 8,
+          "mean": 4.8359375,
+          "min": 2,
+          "se": 0.11779289165
+        }
+      },
+      "scores": {
+        "adaptive_purchase": {
+          "max": 17,
+          "mean": 5.6328125,
+          "min": -7,
+          "se": 0.44738840459
+        },
+        "fixed_purchase": {
+          "max": 17,
+          "mean": 5.03125,
+          "min": -7,
+          "se": 0.43977019265
+        },
+        "historical_bm25": {
+          "max": 13,
+          "mean": 2.03125,
+          "min": -7,
+          "se": 0.40237017701
+        }
+      }
+    }
+  },
+  "schema": "gnn-generative/2",
+  "spec": {
+    "baseline": "historical_bm25",
+    "development": "starter_archive",
+    "direction": "max",
+    "finding": "Budget-matched historical retrieval separates static term ranking, cheaper citation following, and adaptation.",
+    "heldout": "expanded_archive",
+    "limitation": "Fictional authored citations and a two-topic clue model measure coverage and purchasing behavior, not authority or relevance.",
+    "parameters": {
+      "budget": 7,
+      "clue_accuracy": 0.8,
+      "expanded_documents": 14,
+      "follow_cost": 1,
+      "heldout_clue_accuracy": 0.72,
+      "hit_reward": 4,
+      "issue_prior": 0.55,
+      "match_probability": 0.85,
+      "open_cost": 2,
+      "other_probability": 0.15,
+      "starter_documents": 10
+    },
+    "proposal": "adaptive_purchase",
+    "question": "When do the clues and links obtained from a historical read justify a second read?",
+    "roles": {
+      "clue": "Observation",
+      "cutoff": "Time",
+      "issue": "HiddenState",
+      "operation": "Action",
+      "prior": "Prior"
+    },
+    "unit": "net retrieval credits per query"
+  }
+}

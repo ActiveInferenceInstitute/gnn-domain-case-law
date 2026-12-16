@@ -1,0 +1,348 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "target_issue",
+        ">",
+        "dated_catalogue"
+      ],
+      [
+        "dated_catalogue",
+        ">",
+        "read_schedule"
+      ],
+      [
+        "read_schedule",
+        ">",
+        "outcome"
+      ],
+      [
+        "target_issue",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "dated_catalogue=observe(target_issue)\nread_schedule=decide(dated_catalogue)\noutcome=score(target_issue,read_schedule)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "ambiguity": 0.24,
+      "assumed_accuracy": 0.82,
+      "clue_accuracy": 0.84,
+      "cutoff": 9,
+      "families": 3,
+      "hit_reward": 3,
+      "read_budget": 4,
+      "records_per_side": 5
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "Does query-family transfer from opened clues improve retrieval under ambiguous fictional vocabularies? Re-rank eligible opinions using clues released by previous opens under the same reading budget. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Time-locked retrieval across query families",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 0,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "dated_catalogue": "Observation",
+      "outcome": "Outcome",
+      "read_schedule": "Action",
+      "target_issue": "HiddenState"
+    },
+    "passive_model": false,
+    "state_factors": [],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "target_issue",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "dated_catalogue",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "read_schedule",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "Does query-family transfer from opened clues improve retrieval under ambiguous fictional vocabularies? Re-rank eligible opinions using clues released by previous opens under the same reading budget. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "target_issue"
+        ],
+        "targets": [
+          "dated_catalogue"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "dated_catalogue"
+        ],
+        "targets": [
+          "read_schedule"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "read_schedule"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "target_issue"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Time-locked retrieval across query families",
+    "ontology": {
+      "dated_catalogue": "Observation",
+      "outcome": "Outcome",
+      "read_schedule": "Action",
+      "target_issue": "HiddenState"
+    },
+    "parameters": [
+      {
+        "name": "families",
+        "section": "InitialParameterization",
+        "value": 3
+      },
+      {
+        "name": "records_per_side",
+        "section": "InitialParameterization",
+        "value": 5
+      },
+      {
+        "name": "cutoff",
+        "section": "InitialParameterization",
+        "value": 9
+      },
+      {
+        "name": "read_budget",
+        "section": "InitialParameterization",
+        "value": 4
+      },
+      {
+        "name": "hit_reward",
+        "section": "InitialParameterization",
+        "value": 3
+      },
+      {
+        "name": "ambiguity",
+        "section": "InitialParameterization",
+        "value": 0.24
+      },
+      {
+        "name": "clue_accuracy",
+        "section": "InitialParameterization",
+        "value": 0.84
+      },
+      {
+        "name": "assumed_accuracy",
+        "section": "InitialParameterization",
+        "value": 0.82
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "dated_catalogue=observe(target_issue)\nread_schedule=decide(dated_catalogue)\noutcome=score(target_issue,read_schedule)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "target_issue",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "dated_catalogue",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "read_schedule",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1291,
+    "name": "model.gnn.md",
+    "sha256": "sha256:fc0e6665f30a259ddaf986de4d7ac831affc00da36561367149636eeb1a3a126"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

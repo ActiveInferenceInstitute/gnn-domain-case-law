@@ -1,0 +1,608 @@
+{
+  "bridge": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+  "files": {
+    "models/acquisition.gnn.md": {
+      "graph": {
+        "annotations": {
+          "read": "Action",
+          "sensor": "LikelihoodMapping",
+          "signal": "Observation",
+          "state": "HiddenState",
+          "transition": "TransitionMatrix"
+        },
+        "axes": {
+          "belief": [
+            2
+          ],
+          "fee": [
+            2
+          ],
+          "read": [
+            2
+          ],
+          "risk": [
+            1
+          ],
+          "sensor": [
+            2,
+            2,
+            2
+          ],
+          "signal": [
+            2
+          ],
+          "state": [
+            2
+          ],
+          "transition": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "state"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "read"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "sensor"
+            ],
+            "DIRECTED",
+            [
+              "signal"
+            ]
+          ],
+          [
+            [
+              "signal"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "transition"
+            ]
+          ],
+          [
+            [
+              "transition"
+            ],
+            "DIRECTED",
+            [
+              "state"
+            ]
+          ],
+          [
+            [
+              "fee"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "read"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "10-precedent optional sensing",
+        "parameters": {
+          "early_cost": 0.05,
+          "late_cost": 0.05,
+          "outcomes": 2,
+          "prior_yes": 0.15
+        }
+      },
+      "identifiers": {
+        "read": "term-action",
+        "sensor": "term-likelihood",
+        "signal": "term-observation",
+        "state": "term-hidden-state",
+        "transition": "term-transition"
+      },
+      "local_roles": [
+        "belief",
+        "fee",
+        "risk"
+      ],
+      "original_labels": {},
+      "sha256": "407541f5be50a50f2fa5344da1d15fbbd71d097bf1c1a3c98244ccf27d0f058a"
+    },
+    "models/reference.gnn.md": {
+      "graph": {
+        "annotations": {
+          "A": "LikelihoodMapping",
+          "B": "TransitionMatrix",
+          "C": "Preference",
+          "D": "Prior",
+          "o": "Observation",
+          "s": "HiddenState",
+          "t": "Time",
+          "u": "Action"
+        },
+        "axes": {
+          "A": [
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            1
+          ],
+          "C": [
+            2
+          ],
+          "D": [
+            2
+          ],
+          "o": [
+            2
+          ],
+          "s": [
+            2
+          ],
+          "t": [
+            1
+          ],
+          "u": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            "UNDIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "B"
+            ]
+          ],
+          [
+            [
+              "u"
+            ],
+            "DIRECTED",
+            [
+              "B"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "Historical citation retrieval / two-step observation control",
+        "parameters": {
+          "emission_no": 0.28,
+          "emission_yes": 0.76,
+          "enter_yes": 0,
+          "prior_yes": 0.15,
+          "stay_yes": 1
+        }
+      },
+      "identifiers": {
+        "A": "term-likelihood",
+        "B": "term-transition",
+        "C": "term-preference",
+        "D": "term-prior",
+        "o": "term-observation",
+        "s": "term-hidden-state",
+        "t": "term-time",
+        "u": "term-action"
+      },
+      "local_roles": [],
+      "original_labels": {
+        "A": "LikelihoodMatrix",
+        "B": "TransitionMatrix",
+        "C": "LogPreferenceVector",
+        "D": "PriorOverHiddenStates",
+        "o": "Observation",
+        "s": "HiddenState",
+        "t": "Time",
+        "u": "Action"
+      },
+      "sha256": "7f1b1dfa7337c549bdf205e3d292f92940185d3a92349aea81883c4012122deb"
+    },
+    "models/time-locked-precedent.gnn.md": {
+      "graph": {
+        "annotations": {
+          "D": "Prior",
+          "a": "Action",
+          "s": "HiddenState"
+        },
+        "axes": {
+          "D": [
+            2
+          ],
+          "a": [
+            3
+          ],
+          "b": [
+            11
+          ],
+          "c": [
+            2
+          ],
+          "s": [
+            2
+          ],
+          "t": [
+            3
+          ]
+        },
+        "edges": [
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "DIRECTED",
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              "c"
+            ],
+            "DIRECTED",
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              "a"
+            ],
+            "DIRECTED",
+            [
+              "t"
+            ]
+          ],
+          [
+            [
+              "a"
+            ],
+            "DIRECTED",
+            [
+              "b"
+            ]
+          ],
+          [
+            [
+              "b"
+            ],
+            "DIRECTED",
+            [
+              "a"
+            ]
+          ]
+        ],
+        "horizon": 3,
+        "name": "Time-locked citation retrieval",
+        "parameters": {
+          "D": [
+            0.8,
+            0.2
+          ],
+          "b": 3,
+          "follow_odds_multiplier": 2.0,
+          "indegree_cap": 4,
+          "indegree_odds_weight": 0.25,
+          "lexical_odds_weight": 3.0,
+          "match_court_multiplier": 1.25
+        }
+      },
+      "identifiers": {
+        "D": "term-prior",
+        "a": "term-action",
+        "s": "term-hidden-state"
+      },
+      "local_roles": [
+        "b",
+        "c",
+        "t"
+      ],
+      "original_labels": {},
+      "sha256": "5971b1142743a7aa16e5924d3823600908fe391761777024d3a5a8b81ef81975"
+    },
+    "models/v2.gnn.md": {
+      "graph": {
+        "annotations": {
+          "clue": "Observation",
+          "cutoff": "Time",
+          "issue": "HiddenState",
+          "operation": "Action",
+          "prior": "Prior"
+        },
+        "axes": {
+          "belief": [
+            2
+          ],
+          "budget_left": [
+            8
+          ],
+          "clue": [
+            2
+          ],
+          "cutoff": [
+            1
+          ],
+          "issue": [
+            2
+          ],
+          "operation": [
+            3
+          ],
+          "prior": [
+            2
+          ],
+          "text_version": [
+            14
+          ],
+          "value": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "prior"
+            ],
+            "DIRECTED",
+            [
+              "issue"
+            ]
+          ],
+          [
+            [
+              "issue"
+            ],
+            "DIRECTED",
+            [
+              "clue"
+            ]
+          ],
+          [
+            [
+              "cutoff"
+            ],
+            "DIRECTED",
+            [
+              "text_version"
+            ]
+          ],
+          [
+            [
+              "text_version"
+            ],
+            "DIRECTED",
+            [
+              "operation"
+            ]
+          ],
+          [
+            [
+              "operation"
+            ],
+            "DIRECTED",
+            [
+              "clue"
+            ]
+          ],
+          [
+            [
+              "operation"
+            ],
+            "DIRECTED",
+            [
+              "budget_left"
+            ]
+          ],
+          [
+            [
+              "budget_left"
+            ],
+            "DIRECTED",
+            [
+              "operation"
+            ]
+          ],
+          [
+            [
+              "clue"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "value"
+            ]
+          ],
+          [
+            [
+              "value"
+            ],
+            "DIRECTED",
+            [
+              "operation"
+            ]
+          ]
+        ],
+        "horizon": 7,
+        "name": "Purchasing historical precedent reads under a time cutoff",
+        "parameters": {
+          "budget": 7,
+          "clue_accuracy": 0.8,
+          "expanded_documents": 14,
+          "follow_cost": 1,
+          "heldout_clue_accuracy": 0.72,
+          "hit_reward": 4,
+          "issue_prior": 0.55,
+          "match_probability": 0.85,
+          "open_cost": 2,
+          "other_probability": 0.15,
+          "starter_documents": 10
+        }
+      },
+      "identifiers": {
+        "clue": "term-observation",
+        "cutoff": "term-time",
+        "issue": "term-hidden-state",
+        "operation": "term-action",
+        "prior": "term-prior"
+      },
+      "local_roles": [
+        "belief",
+        "budget_left",
+        "text_version",
+        "value"
+      ],
+      "original_labels": {},
+      "sha256": "9b4eae617c6cf441c6b8f9d461c89be0908fd9ad8940369f29f87048053245c2"
+    }
+  },
+  "finite_law": {
+    "comparison": "strict improvement greater than 1e-14 nats",
+    "first": {
+      "information_nats": 0.0620036248919,
+      "posterior": [
+        [
+          0.32386363636363635,
+          0.6761363636363638
+        ],
+        [
+          0.05555555555555555,
+          0.9444444444444444
+        ]
+      ],
+      "predictive": [
+        0.352,
+        0.648
+      ]
+    },
+    "last": {
+      "information_nats": 0.0620036248919,
+      "posterior": [
+        [
+          0.32386363636363635,
+          0.6761363636363638
+        ],
+        [
+          0.05555555555555555,
+          0.9444444444444444
+        ]
+      ],
+      "predictive": [
+        0.352,
+        0.648
+      ]
+    },
+    "last_posterior": 0.13768115942028986,
+    "reachable_checks": 18,
+    "scales": 6,
+    "transition_next_previous_action": [
+      [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "zero_mass_policy": "no contribution"
+  },
+  "upstream": {
+    "Active_Inference_Ontology": "2e87cb3659eab765386222c33b5b7d880ca36583",
+    "Generalized_Notation_Notation": "4c249ce89d8375ee3f67afbdad30bfee704cec63",
+    "fep_formal": "a1088835807114d014fa5dc8752d8747805d4485"
+  }
+}

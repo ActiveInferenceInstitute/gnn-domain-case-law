@@ -1,0 +1,347 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "operative_rule",
+        ">",
+        "published_rule_notices"
+      ],
+      [
+        "published_rule_notices",
+        ">",
+        "rule_selection"
+      ],
+      [
+        "rule_selection",
+        ">",
+        "outcome"
+      ],
+      [
+        "operative_rule",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "published_rule_notices=observe(operative_rule)\nrule_selection=decide(published_rule_notices)\noutcome=score(operative_rule,rule_selection)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "cutoff": 10,
+      "lag": 2,
+      "rules": 5,
+      "scopes": 3,
+      "withheld_rate": 0.12,
+      "wrong_penalty": 2.0
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "Can a time-aware supersession graph recover the operative fictional rule more reliably than recency? Follow only released and effective successor edges in the query's fictional scope. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Historical validity under supersession",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 2,
+    "num_observations": 3,
+    "num_state_factors": 0,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "operative_rule",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 1,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "operative_rule",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "operative_rule": "HiddenState",
+      "outcome": "Outcome",
+      "published_rule_notices": "Observation",
+      "rule_selection": "Action"
+    },
+    "passive_model": false,
+    "state_factors": [],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "published_rule_notices",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "rule_selection",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "Can a time-aware supersession graph recover the operative fictional rule more reliably than recency? Follow only released and effective successor edges in the query's fictional scope. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "operative_rule"
+        ],
+        "targets": [
+          "published_rule_notices"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "published_rule_notices"
+        ],
+        "targets": [
+          "rule_selection"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "rule_selection"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "operative_rule"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Historical validity under supersession",
+    "ontology": {
+      "operative_rule": "HiddenState",
+      "outcome": "Outcome",
+      "published_rule_notices": "Observation",
+      "rule_selection": "Action"
+    },
+    "parameters": [
+      {
+        "name": "scopes",
+        "section": "InitialParameterization",
+        "value": 3
+      },
+      {
+        "name": "rules",
+        "section": "InitialParameterization",
+        "value": 5
+      },
+      {
+        "name": "cutoff",
+        "section": "InitialParameterization",
+        "value": 10
+      },
+      {
+        "name": "lag",
+        "section": "InitialParameterization",
+        "value": 2
+      },
+      {
+        "name": "withheld_rate",
+        "section": "InitialParameterization",
+        "value": 0.12
+      },
+      {
+        "name": "wrong_penalty",
+        "section": "InitialParameterization",
+        "value": 2.0
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "published_rule_notices=observe(operative_rule)\nrule_selection=decide(published_rule_notices)\noutcome=score(operative_rule,rule_selection)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "operative_rule",
+        "var_type": "observation"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "published_rule_notices",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "rule_selection",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1274,
+    "name": "model.gnn.md",
+    "sha256": "sha256:95cdd183a1b96c54fef82c1f10e848707e033dc3a17c7d87dd8c5e1c20437e8c"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

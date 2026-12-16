@@ -1,0 +1,39 @@
+{
+  "schema": "gnn-precedent/corpus-v1",
+  "opinions": [
+    {"id":"FC-01","title":"Heron Basin Fixtures","court":"Lark","decision":"2001-01-01","published":"2001-01-02","topic":"moorings","text":"Basin anchors hold a berth during flood. Mooring inspection records the condition of a chain and fixture."},
+    {"id":"FC-02","title":"Fallow Beacon Notice","court":"Mica","decision":"2001-01-03","published":"2001-01-05","topic":"signals","text":"A beacon lamp gives warning during fog. The channel signal notice records visibility at the buoy."},
+    {"id":"FC-03","title":"Juniper Stall Register","court":"Lark","decision":"2001-01-08","published":"2001-01-10","topic":"permits","text":"A market stall permit has a renewal date. A ledger notice records each license application."},
+    {"id":"FC-04","title":"Sedge Channel Lamps","court":"Mica","decision":"2001-03-01","published":"2001-03-05","topic":"signals","text":"Channel warning lights and a beacon lamp mark the fleet route. Signal visibility depends on the condition of an anchor near the berth."},
+    {"id":"FC-05","title":"Alder Market Packet","court":"Mica","decision":"2001-04-01","published":"2001-04-03","topic":"permits","text":"The market permit renewal and license appeal share a ledger. Notice to each stall operator is kept in a packet."},
+    {"id":"FC-06","title":"Moth Pier Stones","court":"Lark","decision":"2001-04-10","published":"2001-08-01","topic":"moorings","text":"Mooring inspection records basin anchors, berth fixtures and stones during flood. Damaged chain can displace a berth."},
+    {"id":"FC-07","title":"Kestrel Basin Ledger","court":"Lark","decision":"2001-08-01","published":"2001-08-02","topic":"moorings","text":"Basin anchors and berth inspection records explain which flood fixtures need replacement."},
+    {"id":"FC-08","title":"Yarrow Fog Patrol","court":"Mica","decision":"2001-08-01","published":"2001-08-03","topic":"signals","text":"Signal visibility in fog is discussed through the beacon lamp and channel warning notice."},
+    {"id":"FC-09","title":"Plover Arcade Registry","court":"Lark","decision":"2001-10-01","published":"2001-10-04","topic":"permits","text":"The renewal ledger for a market stall permit records the license and notice in an arcade."},
+    {"id":"FC-10","title":"Otter Lower Wharf","court":"Lark","decision":"2001-11-01","published":"2001-11-03","topic":"moorings","text":"A flood warning and movement of a berth fixture prompted inquiry into a mooring chain and damaged anchors."},
+    {"id":"FC-11","title":"Wren Chain Project","court":"Mica","decision":"2001-04-20","published":"2001-08-09","topic":"moorings","text":"Mooring chain at the berth and flood fixtures require project updates. The basin anchor appears in an inventory."},
+    {"id":"FC-12","title":"Vesper Inland Review","court":"Mica","decision":"2001-12-20","published":"2001-12-29","topic":"permits","text":"A review of market permits also considers recorded evidence about berth fixtures, beacon lamps and renewal notices."}
+  ],
+  "edges": [
+    {"source":"FC-03","target":"FC-02","available":"2001-01-10"},
+    {"source":"FC-04","target":"FC-02","available":"2001-03-05"},
+    {"source":"FC-04","target":"FC-01","available":"2001-09-01"},
+    {"source":"FC-05","target":"FC-03","available":"2001-04-03"},
+    {"source":"FC-05","target":"FC-02","available":"2001-04-03"},
+    {"source":"FC-06","target":"FC-01","available":"2001-08-01"},
+    {"source":"FC-07","target":"FC-01","available":"2001-08-02"},
+    {"source":"FC-07","target":"FC-06","available":"2001-08-02"},
+    {"source":"FC-08","target":"FC-02","available":"2001-08-03"},
+    {"source":"FC-08","target":"FC-04","available":"2001-08-03"},
+    {"source":"FC-09","target":"FC-03","available":"2001-10-04"},
+    {"source":"FC-09","target":"FC-05","available":"2001-10-04"},
+    {"source":"FC-10","target":"FC-01","available":"2001-11-03"},
+    {"source":"FC-10","target":"FC-06","available":"2001-11-03"},
+    {"source":"FC-10","target":"FC-07","available":"2001-11-03"},
+    {"source":"FC-11","target":"FC-01","available":"2001-08-12"},
+    {"source":"FC-12","target":"FC-03","available":"2001-12-29"},
+    {"source":"FC-12","target":"FC-05","available":"2001-12-29"},
+    {"source":"FC-12","target":"FC-07","available":"2001-12-29"},
+    {"source":"FC-12","target":"FC-10","available":"2001-12-29"}
+  ]
+}

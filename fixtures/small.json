@@ -1,0 +1,12 @@
+{
+  "schema": "gnn-precedent/experiment-v1",
+  "read_budget": 3,
+  "corpora": ["corpus.json"],
+  "queries": [
+    {"id":"Q-zero","source":"FC-02","cutoff":"2001-01-03","text":"Beacon notice in fog.","aliases":[]},
+    {"id":"Q-mooring","source":"FC-07","cutoff":"2001-08-01","text":"Basin anchors, berth inspection, flood fixtures. See Heron Basin Fixtures (12 F.R. 42) and Moth-Pier Stones [FC-06].","aliases":["Heron Basin Fixtures","Moth Pier Stones"]},
+    {"id":"Q-signal","source":"FC-08","cutoff":"2001-08-01","text":"Signal visibility, beacon lamp, channel warning. Fallow Beacon Notice, 7 F.R. 32, and Sedge Channel Lamps (FC 04).","aliases":["Fallow Beacon Notice","Sedge Channel Lamps"]},
+    {"id":"Q-permit","source":"FC-09","cutoff":"2001-10-01","text":"Renewal ledger for a market stall permit. Juniper Register (FC-03) and Alder Packet (FC-05).","aliases":["Juniper Register","Alder Packet"]},
+    {"id":"Q-wharf","source":"FC-10","cutoff":"2001-11-01","text":"Flood warning and berth fixture movement, mooring chain, damaged anchors. Kestrel Ledger, Moth-Pier Stones and Heron Fixtures.","aliases":["Kestrel Ledger","Moth Pier Stones","Heron Fixtures"]}
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "budget": 3,
+  "corpus_sha256": "2dbd7c4f7d86aee1f4250b33a194b564b92c0c180a45a14687db116d4d0c14b0",
+  "finding": "Uniform reads yield 45.8% expected recall. Mean worst-case recall is 91.7% for lexical and 91.7% for sequential ranking.",
+  "limitation": "The minimum is taken separately for each policy and query over authored terms.",
+  "percentages": {
+    "lexical_worst_percent": 91.7,
+    "sequential_worst_percent": 91.7,
+    "uniform_percent": 45.8
+  },
+  "queries": [
+    {
+      "candidates": 1,
+      "query": "Q-zero",
+      "references": [],
+      "snapshot_sha256": "7083928c79c86e4a29431ffed2ab99c723af82fd5d8e3457e01760348def34f8",
+      "terms": [
+        "beacon",
+        "notice",
+        "fog"
+      ],
+      "trials": [
+        {
+          "lexical": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          "removed": [],
+          "sequential": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          "removed": [
+            "beacon"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          "removed": [
+            "fog"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          },
+          "removed": [
+            "notice"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01"
+            ],
+            "rare_recall": null,
+            "recall": null,
+            "reciprocal_rank": null
+          }
+        }
+      ]
+    },
+    {
+      "candidates": 5,
+      "query": "Q-mooring",
+      "references": [
+        "FC-01"
+      ],
+      "snapshot_sha256": "f95efb3f1f6f5e781f38516813b69064a648755151197b007b2990ed2c0b3886",
+      "terms": [
+        "basin",
+        "anchors",
+        "berth",
+        "inspection",
+        "flood",
+        "fixtures"
+      ],
+      "trials": [
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-03"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "anchors"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-04"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "basin"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-04"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-05",
+              "FC-04"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "berth"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-03"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "fixtures"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-04"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "flood"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-04"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "inspection"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-02",
+              "FC-04"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        }
+      ]
+    },
+    {
+      "candidates": 5,
+      "query": "Q-signal",
+      "references": [
+        "FC-02",
+        "FC-04"
+      ],
+      "snapshot_sha256": "f95efb3f1f6f5e781f38516813b69064a648755151197b007b2990ed2c0b3886",
+      "terms": [
+        "signal",
+        "visibility",
+        "beacon",
+        "lamp",
+        "channel",
+        "warning"
+      ],
+      "trials": [
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "beacon"
+          ],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "channel"
+          ],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "lamp"
+          ],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "signal"
+          ],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "visibility"
+          ],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-04",
+              "FC-02",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "warning"
+          ],
+          "sequential": {
+            "order": [
+              "FC-02",
+              "FC-04",
+              "FC-05"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        }
+      ]
+    },
+    {
+      "candidates": 9,
+      "query": "Q-permit",
+      "references": [
+        "FC-03",
+        "FC-05"
+      ],
+      "snapshot_sha256": "58b6f7275198023c4a91ac2d4bc22f257aed1b3472afab724ba4a430b37bb11c",
+      "terms": [
+        "renewal",
+        "ledger",
+        "market",
+        "stall",
+        "permit"
+      ],
+      "trials": [
+        {
+          "lexical": {
+            "order": [
+              "FC-05",
+              "FC-03",
+              "FC-11"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [],
+          "sequential": {
+            "order": [
+              "FC-03",
+              "FC-05",
+              "FC-02"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-05",
+              "FC-03",
+              "FC-11"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "ledger"
+          ],
+          "sequential": {
+            "order": [
+              "FC-03",
+              "FC-05",
+              "FC-02"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-05",
+              "FC-03",
+              "FC-11"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "market"
+          ],
+          "sequential": {
+            "order": [
+              "FC-03",
+              "FC-05",
+              "FC-02"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-05",
+              "FC-03",
+              "FC-11"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "permit"
+          ],
+          "sequential": {
+            "order": [
+              "FC-03",
+              "FC-05",
+              "FC-02"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-05",
+              "FC-03",
+              "FC-11"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "renewal"
+          ],
+          "sequential": {
+            "order": [
+              "FC-03",
+              "FC-05",
+              "FC-02"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-05",
+              "FC-03",
+              "FC-11"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "stall"
+          ],
+          "sequential": {
+            "order": [
+              "FC-03",
+              "FC-05",
+              "FC-02"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        }
+      ]
+    },
+    {
+      "candidates": 10,
+      "query": "Q-wharf",
+      "references": [
+        "FC-01",
+        "FC-06",
+        "FC-07"
+      ],
+      "snapshot_sha256": "242f585f22fba71c35f5ff75cc7639d854fc0adc71497e5790b2956ae89b65ff",
+      "terms": [
+        "flood",
+        "warning",
+        "berth",
+        "fixture",
+        "movement",
+        "mooring",
+        "chain",
+        "damaged",
+        "anchors"
+      ],
+      "trials": [
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "anchors"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "berth"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "chain"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "damaged"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "fixture"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "flood"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "mooring"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "movement"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-02"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          }
+        },
+        {
+          "lexical": {
+            "order": [
+              "FC-06",
+              "FC-01",
+              "FC-11"
+            ],
+            "rare_recall": "1/2",
+            "recall": "2/3",
+            "reciprocal_rank": "1"
+          },
+          "removed": [
+            "warning"
+          ],
+          "sequential": {
+            "order": [
+              "FC-01",
+              "FC-06",
+              "FC-07"
+            ],
+            "rare_recall": "1",
+            "recall": "1",
+            "reciprocal_rank": "1"
+          }
+        }
+      ]
+    }
+  ],
+  "question": "Can removing at most one query term per starter query break the three-read tie?",
+  "uniform_recall": "11/24",
+  "worst_recall": {
+    "lexical": "11/12",
+    "sequential": "11/12"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "development": {},
+  "mechanism": {
+    "lag": 0,
+    "withheld_rate": 0.0
+  },
+  "stress": {
+    "cutoff": 9,
+    "lag": 4,
+    "withheld_rate": 0.35
+  }
+}

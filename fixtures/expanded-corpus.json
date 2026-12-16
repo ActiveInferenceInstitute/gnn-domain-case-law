@@ -1,0 +1,17 @@
+{
+  "schema":"gnn-precedent/corpus-v1",
+  "opinions":[
+    {"id":"FC-13","title":"Thistle Rain Permits","court":"Mica","decision":"2002-01-05","published":"2002-01-06","topic":"permits","text":"A rain permit and stall license require a renewal ledger."},
+    {"id":"FC-14","title":"Egret Marker Plates","court":"Lark","decision":"2002-02-03","published":"2002-02-07","topic":"signals","text":"Beacon marker plates provide a warning signal in the channel."},
+    {"id":"FC-15","title":"Reed Basin Chain","court":"Lark","decision":"2002-03-03","published":"2002-03-05","topic":"moorings","text":"Mooring chains and berth fixtures are examined after basin anchors failed."},
+    {"id":"FC-16","title":"Pine Upper Harbour","court":"Lark","decision":"2002-04-01","published":"2002-04-03","topic":"moorings","text":"Basin anchors, waterlogged berth fixtures and a damaged mooring chain determine the harbor repairs."}
+  ],
+  "edges":[
+    {"source":"FC-13","target":"FC-09","available":"2002-01-06"},
+    {"source":"FC-14","target":"FC-08","available":"2002-02-07"},
+    {"source":"FC-15","target":"FC-06","available":"2002-03-05"},
+    {"source":"FC-16","target":"FC-01","available":"2002-04-03"},
+    {"source":"FC-16","target":"FC-10","available":"2002-04-03"},
+    {"source":"FC-16","target":"FC-15","available":"2002-04-03"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "assumptions": "(initial used left : ℕ) (h : used + left = initial) (k : 0 < left)",
+    "model": "fc0e6665f30a259ddaf986de4d7ac831affc00da36561367149636eeb1a3a126",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationCaseLaw.open_budget"
+    ]
+  },
+  "second": {
+    "assumptions": "(published effective cutoff : ℕ)",
+    "model": "95cdd183a1b96c54fef82c1f10e848707e033dc3a17c7d87dd8c5e1c20437e8c",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationCaseLaw.rule_cutoff"
+    ]
+  }
+}

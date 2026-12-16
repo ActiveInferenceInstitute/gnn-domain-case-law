@@ -1,0 +1,65 @@
+{
+  "runtime": {
+    "axes": {
+      "action": [
+        "read",
+        "follow",
+        "stop"
+      ],
+      "court": [
+        "Lark",
+        "Mica"
+      ],
+      "policy": [
+        "chronological",
+        "lexical",
+        "graph",
+        "sequential"
+      ],
+      "read_budget": [
+        3,
+        10
+      ],
+      "reference": [
+        "other",
+        "cited"
+      ],
+      "topic": [
+        "moorings",
+        "signals",
+        "permits"
+      ]
+    },
+    "clock": "strict pre-cutoff ISO calendar days and one discrete document read per retrieval",
+    "factors": {
+      "candidate_observation": "snapshot.Snapshot.candidates",
+      "candidate_odds": "ranking.posterior",
+      "decision": "ranking.choose",
+      "eligibility": "snapshot.SnapshotCache.build",
+      "evaluation_only": "evaluate.hidden_truth",
+      "policy_order": "ranking.rank",
+      "query_observation": "snapshot.strip_citations",
+      "read_observation": "snapshot.Snapshot.read",
+      "read_transition": "domain.policy_trace"
+    },
+    "follow_odds_multiplier": 2.0,
+    "indegree_cap": 4,
+    "indegree_odds_weight": 0.25,
+    "lexical_odds_weight": 3.0,
+    "match_court_multiplier": 1.25,
+    "prior": [
+      0.8,
+      0.2
+    ],
+    "uncertainty_weight": 0.6,
+    "view": [
+      "query_terms",
+      "court",
+      "cutoff",
+      "candidates",
+      "reads",
+      "reads_left"
+    ]
+  },
+  "source_sha256": "5971b1142743a7aa16e5924d3823600908fe391761777024d3a5a8b81ef81975"
+}
