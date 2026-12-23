@@ -55,6 +55,13 @@ POLICY_KEYS = {
     "Sequential": "sequential",
 }
 
+DISPLAY_LABEL = {
+    "Recency": "Chronological (recency)",
+    "Lexical": "Lexical",
+    "Graph": "Graph",
+    "Sequential": "Sequential",
+}
+
 
 def fmt_sig(value: float, digits: int = 4) -> str:
     text = format(value, f".{digits}g")
@@ -233,7 +240,7 @@ def draw_plate_lollipop(
         fig.text(
             0.24,
             ax.transData.transform((0, y))[1] / fig.get_figheight() / fig.dpi,
-            label,
+            DISPLAY_LABEL[label],
             fontsize=12.5,
             color=INK,
             ha="right",
@@ -302,20 +309,21 @@ def draw_plate_lollipop(
         family="DejaVu Sans Mono",
     )
 
+    metric_title = panel["title"].lower().replace(" with three reads", "")
     caption = (
-        f"Mean {panel['title'].lower()} over four defined starter queries at three reads "
+        f"Mean {metric_title} over four defined starter queries at three reads "
         f"(fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at "
         f"{derived[1][1]:.3f} (SE {derived[1][2]:.3f}), against {derived[2][1]:.3f} for graph "
-        f"and {derived[0][1]:.3f} for chronological ranking. A fifth query has no eligible "
+        f"and {derived[0][1]:.3f} for chronological (recency) ranking. A fifth query has no eligible "
         f"reference and is excluded from the mean."
     )
     alt = (
         f"Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: "
         + "; ".join(
-            f"{label} {mean:.3f} plus or minus {se:.3f} SE (n={n} defined starter queries)"
+            f"{DISPLAY_LABEL[label]} {mean:.3f} plus or minus {se:.3f} SE (n={n} defined starter queries)"
             for label, mean, se, n in derived
         )
-        + f". Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. "
+        + f". Marker shapes: chronological (recency) square, lexical circle, graph triangle, sequential diamond. "
         f"Interpretation: {takeaway} {scope_note}"
     )
     save_rgb(fig, f"panel-{plate_index}.png")
@@ -389,7 +397,7 @@ def draw_plate_expanded(pilot: dict, panel: dict, plate_index: int, spec: dict) 
         fig.text(
             0.30,
             ax.transData.transform((0, row_index))[1] / fig.get_figheight() / fig.dpi,
-            label,
+            DISPLAY_LABEL[label],
             fontsize=12.5,
             color=INK,
             ha="right",
@@ -448,7 +456,7 @@ def draw_plate_expanded(pilot: dict, panel: dict, plate_index: int, spec: dict) 
     fig.text(0.035, 0.225, "TAKEAWAY", fontsize=9.5, color=ACCENT, fontweight="bold", va="top")
     takeaway = (
         "Lexical and sequential retrieval each recover all 3/3 eligible references; "
-        "chronological and graph each recover 2/3."
+        "chronological (recency) and graph each recover 2/3."
     )
     end_y = draw_text_block(
         fig, 0.035, 0.19, takeaway, width=96, size=12.5, color=INK, weight="bold", line_gap=0.031
@@ -476,14 +484,14 @@ def draw_plate_expanded(pilot: dict, panel: dict, plate_index: int, spec: dict) 
         "Reference coverage on the single expanded query Q-upper with a ten-read budget "
         "(15 eligible opinions; 3 eligible references, of which FC-10 and FC-15 are rare): "
         "lexical and sequential retrieval each recover 3/3 references (recall 1.000), while "
-        "chronological and graph ranking each recover 2/3 (0.667). No interval is reported "
+        "chronological (recency) and graph ranking each recover 2/3 (0.667). No interval is reported "
         "because n = 1 query."
     )
     alt = (
         "Reference coverage grid for the single expanded query Q-upper: rows are policies and "
         "columns are eligible references FC-01 (common), FC-10 (rare) and FC-15 (rare). "
         "Lexical and sequential rows mark all three references recovered (3/3, recall 1.000); "
-        "chronological recovers FC-10 and FC-15 but misses FC-01 (2/3, recall 0.667), and graph "
+        "chronological (recency) recovers FC-10 and FC-15 but misses FC-01 (2/3, recall 0.667), and graph "
         "recovers FC-01 and FC-10 but misses FC-15 (2/3, recall 0.667). "
         "Filled markers with ticks mark recovered references; hollow markers with crosses mark misses. "
         "Ten reads, 15 eligible opinions, n = 1 expanded query."
@@ -662,7 +670,7 @@ def cover(record: dict, spec: dict) -> str:
 
     # Right: preregistered replication forest plot.
     fig.text(
-        0.55,
+        0.58,
         0.79,
         "Preregistered replication · 512 paired worlds",
         fontsize=10.8,
@@ -670,21 +678,21 @@ def cover(record: dict, spec: dict) -> str:
         fontweight="bold",
         va="top",
     )
-    fig.text(0.55, 0.755, "Whiskers = 95% interval (±1.96 paired SE).", fontsize=8.3, color=MUTED, va="top")
+    fig.text(0.58, 0.755, "Whiskers = 95% interval (±1.96 paired SE).", fontsize=8.3, color=MUTED, va="top")
     fig.text(
-        0.55,
+        0.58,
         0.733,
         "Study I: net citation credits/query · Study II: penalized retrieval error avoided.",
         fontsize=8.3,
         color=MUTED,
         va="top",
     )
-    ax = fig.add_axes((0.55, 0.315, 0.30, 0.375))
+    ax = fig.add_axes((0.58, 0.315, 0.285, 0.375))
     rows = [
         ("I · stress", studies["retrieval"]["stress"], TEAL, "o"),
         ("I · clues restored", studies["retrieval"]["restored"], TEAL, "s"),
         ("II · stress", studies["validity"]["stress"], ACCENT, "o"),
-        ("II · restored", studies["validity"]["restored"], ACCENT, "s"),
+        ("II · restored (lag removed)", studies["validity"]["restored"], ACCENT, "s"),
     ]
     ax.set_xlim(-2.0, 2.9)
     ax.set_ylim(3.6, -0.6)
@@ -1831,7 +1839,7 @@ def main() -> None:
             pilot["panels"][0],
             1,
             subtitle="Mean eligible-reference recall at three reads · unit: fraction (0–1) · n = 4 defined starter queries",
-            takeaway="Lexical and sequential retrieval tie at 0.917 recall; graph reaches 0.208 and chronological 0.125.",
+            takeaway="Lexical and sequential retrieval tie at 0.917 recall; graph reaches 0.208 and chronological (recency) 0.125.",
             scope_note=shared_scope[0],
             unit_label="Mean eligible-reference recall (fraction)",
             metric="recall",
@@ -1843,7 +1851,7 @@ def main() -> None:
             pilot["panels"][1],
             2,
             subtitle="Mean reciprocal rank of the first eligible hit at three reads · unit: fraction (0–1) · n = 4 defined starter queries",
-            takeaway="Lexical and sequential retrieval each put an eligible reference first (1.000); graph 0.375, chronological 0.125.",
+            takeaway="Lexical and sequential retrieval each put an eligible reference first (1.000); graph 0.375, chronological (recency) 0.125.",
             scope_note=shared_scope[1],
             unit_label="Mean reciprocal rank (fraction)",
             metric="reciprocal_rank",
@@ -1855,7 +1863,7 @@ def main() -> None:
             pilot["panels"][2],
             3,
             subtitle="Mean rare-reference recall at three reads · rare = historical in-degree ≤ 1 · n = 4 defined starter queries",
-            takeaway="Lexical and sequential tie at 0.875 rare-reference recall; chronological 0.250 and graph 0.000.",
+            takeaway="Lexical and sequential tie at 0.875 rare-reference recall; chronological (recency) 0.250 and graph 0.000.",
             scope_note=shared_scope[2],
             unit_label="Mean rare-reference recall (fraction)",
             metric="rare_recall",

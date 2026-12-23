@@ -3,37 +3,37 @@
   "figures": [
     {
       "filename": "panel-1.png",
-      "caption": "Mean recall with three reads over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 0.917 (SE 0.083), against 0.208 for graph and 0.125 for chronological ranking. A fifth query has no eligible reference and is excluded from the mean.",
+      "caption": "Mean recall over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 0.917 (SE 0.083), against 0.208 for graph and 0.125 for chronological (recency) ranking. A fifth query has no eligible reference and is excluded from the mean.",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Recency 0.125 plus or minus 0.125 SE (n=4 defined starter queries); Lexical 0.917 plus or minus 0.083 SE (n=4 defined starter queries); Graph 0.208 plus or minus 0.125 SE (n=4 defined starter queries); Sequential 0.917 plus or minus 0.083 SE (n=4 defined starter queries). Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential retrieval tie at 0.917 recall; graph reaches 0.208 and chronological 0.125. Only references available at the query date are eligible. Queries with no eligible target have no defined recall."
+        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Chronological (recency) 0.125 plus or minus 0.125 SE (n=4 defined starter queries); Lexical 0.917 plus or minus 0.083 SE (n=4 defined starter queries); Graph 0.208 plus or minus 0.125 SE (n=4 defined starter queries); Sequential 0.917 plus or minus 0.083 SE (n=4 defined starter queries). Marker shapes: chronological (recency) square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential retrieval tie at 0.917 recall; graph reaches 0.208 and chronological (recency) 0.125. Only references available at the query date are eligible. Queries with no eligible target have no defined recall."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-2.png",
-      "caption": "Mean reciprocal rank with three reads over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 1.000 (SE 0.000), against 0.375 for graph and 0.125 for chronological ranking. A fifth query has no eligible reference and is excluded from the mean.",
+      "caption": "Mean reciprocal rank over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 1.000 (SE 0.000), against 0.375 for graph and 0.125 for chronological (recency) ranking. A fifth query has no eligible reference and is excluded from the mean.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Recency 0.125 plus or minus 0.125 SE (n=4 defined starter queries); Lexical 1.000 plus or minus 0.000 SE (n=4 defined starter queries); Graph 0.375 plus or minus 0.239 SE (n=4 defined starter queries); Sequential 1.000 plus or minus 0.000 SE (n=4 defined starter queries). Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential retrieval each put an eligible reference first (1.000); graph 0.375, chronological 0.125. The first eligible hit determines reciprocal rank. Additional eligible hits can increase recall without changing this score."
+        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Chronological (recency) 0.125 plus or minus 0.125 SE (n=4 defined starter queries); Lexical 1.000 plus or minus 0.000 SE (n=4 defined starter queries); Graph 0.375 plus or minus 0.239 SE (n=4 defined starter queries); Sequential 1.000 plus or minus 0.000 SE (n=4 defined starter queries). Marker shapes: chronological (recency) square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential retrieval each put an eligible reference first (1.000); graph 0.375, chronological (recency) 0.125. The first eligible hit determines reciprocal rank. Additional eligible hits can increase recall without changing this score."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "Mean rare-reference recall over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 0.875 (SE 0.125), against 0.000 for graph and 0.250 for chronological ranking. A fifth query has no eligible reference and is excluded from the mean.",
+      "caption": "Mean rare-reference recall over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 0.875 (SE 0.125), against 0.000 for graph and 0.250 for chronological (recency) ranking. A fifth query has no eligible reference and is excluded from the mean.",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Recency 0.250 plus or minus 0.250 SE (n=4 defined starter queries); Lexical 0.875 plus or minus 0.125 SE (n=4 defined starter queries); Graph 0.000 plus or minus 0.000 SE (n=4 defined starter queries); Sequential 0.875 plus or minus 0.125 SE (n=4 defined starter queries). Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential tie at 0.875 rare-reference recall; chronological 0.250 and graph 0.000. A rare target has limited support in the historical network. Future citations cannot increase that support at query time."
+        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Chronological (recency) 0.250 plus or minus 0.250 SE (n=4 defined starter queries); Lexical 0.875 plus or minus 0.125 SE (n=4 defined starter queries); Graph 0.000 plus or minus 0.000 SE (n=4 defined starter queries); Sequential 0.875 plus or minus 0.125 SE (n=4 defined starter queries). Marker shapes: chronological (recency) square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential tie at 0.875 rare-reference recall; chronological (recency) 0.250 and graph 0.000. A rare target has limited support in the historical network. Future citations cannot increase that support at query time."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-4.png",
-      "caption": "Reference coverage on the single expanded query Q-upper with a ten-read budget (15 eligible opinions; 3 eligible references, of which FC-10 and FC-15 are rare): lexical and sequential retrieval each recover 3/3 references (recall 1.000), while chronological and graph ranking each recover 2/3 (0.667). No interval is reported because n = 1 query.",
+      "caption": "Reference coverage on the single expanded query Q-upper with a ten-read budget (15 eligible opinions; 3 eligible references, of which FC-10 and FC-15 are rare): lexical and sequential retrieval each recover 3/3 references (recall 1.000), while chronological (recency) and graph ranking each recover 2/3 (0.667). No interval is reported because n = 1 query.",
       "label": "fig:panel4",
       "metadata": {
-        "alt_text": "Reference coverage grid for the single expanded query Q-upper: rows are policies and columns are eligible references FC-01 (common), FC-10 (rare) and FC-15 (rare). Lexical and sequential rows mark all three references recovered (3/3, recall 1.000); chronological recovers FC-10 and FC-15 but misses FC-01 (2/3, recall 0.667), and graph recovers FC-01 and FC-10 but misses FC-15 (2/3, recall 0.667). Filled markers with ticks mark recovered references; hollow markers with crosses mark misses. Ten reads, 15 eligible opinions, n = 1 expanded query."
+        "alt_text": "Reference coverage grid for the single expanded query Q-upper: rows are policies and columns are eligible references FC-01 (common), FC-10 (rare) and FC-15 (rare). Lexical and sequential rows mark all three references recovered (3/3, recall 1.000); chronological (recency) recovers FC-10 and FC-15 but misses FC-01 (2/3, recall 0.667), and graph recovers FC-01 and FC-10 but misses FC-15 (2/3, recall 0.667). Filled markers with ticks mark recovered references; hollow markers with crosses mark misses. Ten reads, 15 eligible opinions, n = 1 expanded query."
       },
       "generated_by": "scripts/illustrate.py"
     },
