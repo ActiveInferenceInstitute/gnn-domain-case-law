@@ -410,7 +410,7 @@ def draw_plate_expanded(pilot: dict, panel: dict, plate_index: int, spec: dict) 
             ax.text(
                 col_index,
                 row_index,
-                "✓" if found else "×",
+                "✓" if found else "✕",
                 fontsize=11,
                 color="white" if found else color,
                 ha="center",
@@ -483,7 +483,8 @@ def draw_plate_expanded(pilot: dict, panel: dict, plate_index: int, spec: dict) 
         "Reference coverage grid for the single expanded query Q-upper: rows are policies and "
         "columns are eligible references FC-01 (common), FC-10 (rare) and FC-15 (rare). "
         "Lexical and sequential rows mark all three references recovered (3/3, recall 1.000); "
-        "chronological and graph rows mark FC-10 and FC-15 or FC-01 and FC-10 recovered (2/3, recall 0.667). "
+        "chronological recovers FC-10 and FC-15 but misses FC-01 (2/3, recall 0.667), and graph "
+        "recovers FC-01 and FC-10 but misses FC-15 (2/3, recall 0.667). "
         "Filled markers with ticks mark recovered references; hollow markers with crosses mark misses. "
         "Ten reads, 15 eligible opinions, n = 1 expanded query."
     )
@@ -491,12 +492,17 @@ def draw_plate_expanded(pilot: dict, panel: dict, plate_index: int, spec: dict) 
     return caption, alt
 
 
-def cover(record: dict) -> str:
+def cover(record: dict, spec: dict) -> str:
     public = load_json("evidence/public-summary.json")["studies"]
     generative = load_json("evidence/generative.json")
-    pilot = load_json("evidence/pilot.json")
-    validation_primary = load_json("evidence/validation-primary.json")
-    validation_second = load_json("evidence/validation-second.json")
+    primary_evidence = load_json("evidence/primary.json")
+    second_evidence = load_json("evidence/second.json")
+    n_dev = len(primary_evidence["phases"]["development"]["rows"])
+    n_mech = len(primary_evidence["phases"]["mechanism"]["rows"])
+    n_stress = len(primary_evidence["phases"]["stress"]["rows"])
+    assert n_dev == second_evidence["phases"]["development"]["summary"]["n"] == 64
+    assert n_mech == second_evidence["phases"]["mechanism"]["summary"]["n"] == 128
+    assert n_stress == second_evidence["phases"]["stress"]["summary"]["n"] == 128
 
     studies = {
         "retrieval": {
@@ -514,12 +520,13 @@ def cover(record: dict) -> str:
     assert public["primary"]["phases"]["restored"]["n"] == 512
     assert public["second"]["phases"]["restored"]["n"] == 512
     assert generative["phases"]["heldout"]["n"] == 128
+    n_public = studies["retrieval"]["n"]
 
     fig = plt.figure(figsize=(13.6, 8.4), dpi=150)
     fig.text(
         0.035,
         0.958,
-        "GNN   /   INFORMATION RETRIEVAL",
+        "GNN   /   " + record["category"].upper(),
         fontsize=12.5,
         color=ACCENT,
         fontweight="bold",
@@ -527,7 +534,7 @@ def cover(record: dict) -> str:
     fig.text(
         0.965,
         0.958,
-        f"PAPER 10   ·   PREPRINT {record['version']}",
+        f"PAPER {spec['id']}   ·   PREPRINT {record['version']}",
         fontsize=10.5,
         color=MUTED,
         ha="right",
@@ -576,7 +583,7 @@ def cover(record: dict) -> str:
             boxes = [
                 ("cutoff T", 0.04),
                 ("eligible opinions P < T", 0.28),
-                ("open → clue + links", 0.52),
+                ("read → clue", 0.52),
                 ("update belief; re-rank", 0.76),
             ]
             for index, (text, xpos) in enumerate(boxes):
@@ -607,14 +614,14 @@ def cover(record: dict) -> str:
             ax.text(
                 0.045,
                 0.21,
-                "64 dev · 128 mechanism · 128 stress · 512+512 replication/restored worlds",
+                f"{n_dev} dev · {n_mech} mechanism · {n_stress} stress · {n_public} shared labels, 3 settings",
                 fontsize=7.8,
                 color=MUTED,
             )
             ax.text(0.045, 0.09, "Outcome: net citation credits / query (higher is better)", fontsize=8.4, color=INK, fontweight="bold")
         else:
             ax.text(0.045, 0.91, "STUDY II · HISTORICAL VALIDITY", fontsize=11.5, color=ACCENT, fontweight="bold", va="top")
-            ax.text(0.045, 0.77, "Can a visible supersession graph beat recency at cutoff T?", fontsize=10.2, color=INK, va="top")
+            ax.text(0.045, 0.77, "Can a supersession graph beat recency at cutoff T?", fontsize=10.2, color=INK, va="top")
             ax.add_patch(
                 FancyArrowPatch((0.07, 0.52), (0.93, 0.52), arrowstyle="-|>", mutation_scale=12, color=ACCENT, lw=1.4)
             )
@@ -623,7 +630,7 @@ def cover(record: dict) -> str:
                 ax.scatter([xpos], [0.52], s=90, color=ACCENT, zorder=3, edgecolor="white", linewidth=1.2)
                 ax.text(xpos, 0.62, letter, fontsize=11, color=ACCENT, ha="center", fontweight="bold")
                 ax.text(xpos, 0.38, label, fontsize=7.4, color=MUTED, ha="center")
-            ax.axvline(0.77, ymin=0.20, ymax=0.82, color=INK, linestyle=(0, (3, 3)), lw=1.2)
+            ax.axvline(0.77, ymin=0.35, ymax=0.69, color=INK, linestyle=(0, (3, 3)), lw=1.2)
             ax.text(0.79, 0.62, "cutoff T", fontsize=9, color=INK, fontweight="bold")
             ax.add_patch(
                 FancyBboxPatch(
@@ -648,8 +655,8 @@ def cover(record: dict) -> str:
             ax.text(
                 0.045,
                 0.072,
-                "effective_supersession vs latest_publication · lower error better · 64/128/128/512+512 worlds",
-                fontsize=7.4,
+                f"effective_supersession vs latest_publication · lower error better · {n_public} shared labels, 3 settings",
+                fontsize=7.0,
                 color=MUTED,
             )
 
@@ -772,7 +779,7 @@ def cover(record: dict) -> str:
     fig.text(
         0.035,
         0.014,
-        "DOI 10.5281/zenodo.25247936 · GNN / paper 10",
+        f"DOI {record['doi']} · GNN / paper {spec['id']}",
         fontsize=7.4,
         color=MUTED,
     )
@@ -1411,7 +1418,6 @@ def paired_figure() -> tuple[str, str]:
 def design_figure() -> tuple[str, str]:
     primary = load_json("studies/primary/design.json")
     second = load_json("studies/second/design.json")
-    generative = load_json("evidence/generative.json")
     primary_evidence = load_json("evidence/primary.json")
     second_evidence = load_json("evidence/second.json")
     public = load_json("evidence/public-summary.json")["studies"]
@@ -1423,7 +1429,8 @@ def design_figure() -> tuple[str, str]:
     assert n_dev == second_evidence["phases"]["development"]["summary"]["n"] == 64
     assert n_mech == second_evidence["phases"]["mechanism"]["summary"]["n"] == 128
     assert n_stress == second_evidence["phases"]["stress"]["summary"]["n"] == 128
-    gparams = generative["spec"]["parameters"]
+    assert n_pub == n_rest == 512
+    pparams = primary["parameters"]
 
     fig = plt.figure(figsize=(12.4, 7.2), dpi=150)
     fig.text(0.04, 0.958, "Design of the two paired synthetic studies", fontsize=20, color=INK, fontweight="bold", va="top")
@@ -1472,7 +1479,7 @@ def design_figure() -> tuple[str, str]:
     stages = [
         ("Cutoff T", "strictly before T"),
         ("Eligible pool", "P < T; latest earlier text"),
-        ("Open", "cost 1 follow / 2 direct; clue + links"),
+        ("Open", "read cost 1; clue released"),
         ("Re-rank", "update belief on clue"),
     ]
     xs = [0.055, 0.285, 0.515, 0.745]
@@ -1506,7 +1513,7 @@ def design_figure() -> tuple[str, str]:
         ax1,
         0.055,
         0.47,
-        "revealed clues and links only; held-out labels never enter policy traces",
+        "revealed clues only; authored labels never enter policy traces",
         width=78,
         size=6.9,
         color=MUTED,
@@ -1523,23 +1530,23 @@ def design_figure() -> tuple[str, str]:
     ax1.text(
         0.055,
         0.225,
-        f"Samples: {n_dev} dev · {n_mech} mechanism · {n_stress} stress · {n_pub} replication · {n_rest} restored labels",
+        f"Samples: {n_dev} dev · {n_mech} mechanism · {n_stress} stress · {n_pub} shared labels, 3 settings",
         fontsize=7.2,
         color=MUTED,
     )
     ax1.text(
         0.055,
         0.165,
-        f"Archives: {gparams['starter_documents']} development opinions, {gparams['expanded_documents']} held-out; "
-        f"budget {gparams['budget']}; hit reward {gparams['hit_reward']}",
+        f"Per world: {2 * pparams['records_per_side']} generated records ({pparams['records_per_side']} per side); "
+        f"read budget {pparams['read_budget']}; hit reward {pparams['hit_reward']}",
         fontsize=7.2,
         color=MUTED,
     )
     ax1.text(
         0.055,
         0.105,
-        f"Follow cost {gparams['follow_cost']}, direct cost {gparams['open_cost']}; clue accuracy "
-        f"{gparams['clue_accuracy']:g} (held-out {gparams['heldout_clue_accuracy']:g}); prior {gparams['issue_prior']:g}",
+        f"Cutoff {pparams['cutoff']}; families {pparams['families']}; ambiguity {pparams['ambiguity']:g}; "
+        f"clue accuracy {pparams['clue_accuracy']:g}; assumed {pparams['assumed_accuracy']:g}",
         fontsize=7.0,
         color=MUTED,
     )
@@ -1587,7 +1594,7 @@ def design_figure() -> tuple[str, str]:
     ax2.text(
         0.055,
         0.185,
-        f"Samples: {n_dev} dev · {n_mech} mechanism · {n_stress} stress · {n_pub} replication · {n_rest} restored labels",
+        f"Samples: {n_dev} dev · {n_mech} mechanism · {n_stress} stress · {n_pub} shared labels, 3 settings",
         fontsize=7.2,
         color=MUTED,
     )
@@ -1612,7 +1619,7 @@ def design_figure() -> tuple[str, str]:
     fig.text(
         0.04,
         0.035,
-        "Synthetic paired worlds only; every world contributes one paired difference. Full settings and per-query records are in evidence/generative.json and evidence/public-summary.json.",
+        "Synthetic paired worlds only; every world contributes one paired difference. Full settings and per-world records are in studies/primary/, studies/second/, evidence/primary.json and evidence/second.json.",
         fontsize=7.8,
         color=MUTED,
     )
@@ -1620,23 +1627,25 @@ def design_figure() -> tuple[str, str]:
     caption = (
         "Design-at-a-glance schematic for the two paired synthetic studies. Study I compares "
         "clue-guided replanning with term ranking under a time-locked archive (eligible opinions "
-        "published before cutoff T, released clues and links, held-out labels). Study II compares "
-        "effective supersession with latest publication when publication p, effectiveness e and "
-        "notice release r are separate clocks and an edge is visible only when all three precede "
-        "cutoff T. Counts show development, mechanism, stress, replication and restored samples."
+        "published before cutoff T, latest earlier text, clues released by reads, evaluator-only "
+        "labels). Study II compares effective supersession with latest publication when publication p, "
+        "effectiveness e and notice release r are separate clocks and an edge is visible only when all "
+        "three precede cutoff T. Counts show development, mechanism and stress worlds, and 512 "
+        "preregistered labels reused across settings."
     )
     alt = (
         "Two-column protocol schematic. Left: Study I time-locked retrieval flows from cutoff T "
         "through eligible opinions (published before T, latest earlier text), opening an opinion "
-        "(clue and released links, follow cost 1 or direct cost 2), to updating belief and "
-        "re-ranking; comparator family_term_rank versus proposal clue_replan; primary outcome net "
-        "citation credits per query, higher better; sample sizes 64 development, 128 mechanism, "
-        "128 stress, 512 replication and 512 restored labels; 10 development and 14 held-out "
-        "opinions, 7-credit budget, hit reward 4. Right: Study II historical validity timeline "
-        "marks published p, effective e and notice release r before cutoff T, with an edge followed "
-        "only if p, e and r are all before T; comparator latest_publication versus effective_supersession; "
-        "primary outcome penalized retrieval error, lower better; 5 rules across 3 scopes, cutoff 10, "
-        "wrong-rule penalty 2; evaluator truth uses the complete archive."
+        "(one read costing one credit releases a clue), to updating belief and re-ranking; "
+        "comparator family_term_rank versus proposal clue_replan; primary outcome net citation "
+        "credits per query, higher better; sample sizes 64 development, 128 mechanism and 128 stress "
+        "worlds, and 512 preregistered labels reused across mechanism, stress and restored settings; "
+        "per world 10 generated records (5 per side), read budget 4, hit reward 3; cutoff 9, families 3, "
+        "ambiguity 0.24, clue accuracy 0.84, assumed accuracy 0.82. Right: Study II historical "
+        "validity timeline marks published p, effective e and notice release r before cutoff T, "
+        "with an edge followed only if p, e and r are all before T; comparator latest_publication "
+        "versus effective_supersession; primary outcome penalized retrieval error, lower better; "
+        "5 rules across 3 scopes, cutoff 10, wrong-rule penalty 2; evaluator truth uses the complete archive."
     )
     return caption, alt
 
@@ -1810,7 +1819,7 @@ def main() -> None:
     robustness = load_json("evidence/robustness.json")
 
     # Cover
-    cover_alt = cover(publication)
+    cover_alt = cover(publication, spec)
 
     # Four frontmatter plates.
     plate_records = []

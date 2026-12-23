@@ -158,6 +158,9 @@ def create() -> None:
         raise ValueError(("Display numbering disagreement", expected, pdf_order, html_order))
     pdf = ROOT / "output/pdf" / (ROOT.name + "_combined.pdf")
     printed = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
+    pages = len([block for block in printed.split("\f") if block.strip()])
+    if pages < 1:
+        raise ValueError("Empty PDF text")
     cover = printed.split("\f")[0]
     for field in (author["name"], author["affiliation"], contact, orcid, "DOI: " + status):
         if field not in cover:
@@ -204,6 +207,7 @@ def create() -> None:
         "integration_sha256": digest(ROOT / "evidence/integration.json"),
         "offline_sha256": digest(path),
         "figures": a.figures,
+        "pages": pages,
         "mathml": a.maths,
         "numbered_equations": dict(expected),
         "contact": contact,

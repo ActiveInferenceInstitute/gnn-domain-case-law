@@ -4,7 +4,7 @@ The primary evidence consists of two preregistered stress contrasts, one per stu
 
 ## Primary preregistered replication
 
-In the preregistered public protocol, each of the 512 labels was evaluated under mechanism, stress and restored settings, with labels shared across settings. [@tbl:public-retrieval] gives Study I and [@tbl:public-validity] gives Study II. Study I asks whether clue-guided replanning improves net retrieval credits over term ranking. Under the primary stress setting, `clue_replan` gained 1.465 credits per query over `family_term_rank` (paired SE 0.1439; 214 wins, 245 ties, 53 losses; 377 worlds with changed scores, 110 of them ties whose full outputs differed). The mechanism gain was 2.959 (SE 0.1459; 306 wins, 191 ties, 15 losses), and restoring assumed clue accuracy from 0.64 to 0.82 raised the gain to 2.361 (SE 0.1402; 269 wins, 222 ties, 21 losses). Stress minus mechanism was −1.494 (SE 0.152); restoration minus stress was 0.8965 (SE 0.08403). The recovery endpoint, eligible authored citations left unread, improved relative to the comparator by −0.4883 (SE 0.04797) under stress, meaning fewer eligible citations were left unread; the corresponding mechanism and restored recovery contrasts were −0.9863 (SE 0.04864) and −0.7871 (SE 0.04675).
+In the preregistered public protocol, each of the 512 labels was evaluated under mechanism, stress and restored settings, with labels shared across settings. [@tbl:public-retrieval] gives Study I and [@tbl:public-validity] gives Study II. Study I asks whether clue-guided replanning improves net retrieval credits over term ranking. Under the primary stress setting, `clue_replan` gained 1.465 credits per query over `family_term_rank` (paired SE 0.1439; 214 wins, 245 ties, 53 losses; 377 worlds with differing policy outputs, including 110 score ties with differing outputs). The mechanism gain was 2.959 (SE 0.1459; 306 wins, 191 ties, 15 losses), and restoring clue accuracy from 0.64 to 0.84 while the policy's assumed accuracy stayed at 0.82 raised the gain to 2.361 (SE 0.1402; 269 wins, 222 ties, 21 losses). Stress minus mechanism was −1.494 (SE 0.152); restoration minus stress was 0.8965 (SE 0.08403). The recovery endpoint, eligible authored citations left unread, improved relative to the comparator by −0.4883 (SE 0.04797) under stress, meaning fewer eligible citations were left unread; the corresponding mechanism and restored recovery contrasts were −0.9863 (SE 0.04864) and −0.7871 (SE 0.04675).
 
 | Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
 |:---|---:|---:|---:|---:|---:|
@@ -12,9 +12,9 @@ In the preregistered public protocol, each of the 512 labels was evaluated under
 | Stress | 1.465 (0.1439) | 214 | 245 | 53 | 110 |
 | Restored | 2.361 (0.1402) | 269 | 222 | 21 | 92 |
 
-: Study I time-locked retrieval in the preregistered public protocol: gain in net fictional citation credits per query (higher is better), paired standard error, outcome counts and ties whose full reference outputs differed; 512 paired worlds per setting, labels reused across settings. {#tbl:public-retrieval}
+: Study I time-locked retrieval in the preregistered public protocol: gain in net fictional citation credits per query (higher is better), paired standard error, outcome counts and ties whose full policy outputs differed; 512 paired worlds per setting, labels reused across settings. {#tbl:public-retrieval}
 
-Study II asks whether a time-aware supersession graph beats recency. In the mechanism control the two rules tied in all 512 worlds (gain 0, SE 0; 0 wins, 512 ties, 0 losses). Under stress, `effective_supersession` avoided 0.1523 units of penalized retrieval error relative to `latest_publication` (paired SE 0.06377; 154 wins, 243 ties, 115 losses; 472 worlds with changed scores, 203 changed ties). Removing effective-date lag from 4 to 0 while notices remained withheld reversed the comparison: the restored mean gain fell to −1.512 (SE 0.03801; 0 wins, 125 ties, 387 losses). Stress minus mechanism was 0.1523 (SE 0.06377); restoration minus stress was −1.664 (SE 0.0566). The recovery endpoint, the indicator that the selected rule differs from the operative rule, improved by −0.07617 (SE 0.03189) under stress (fewer wrong-rule selections by the proposal); the mechanism contrast was 0 and the restored contrast was 0.7559 (SE 0.0190), favouring the comparator. These values are summarised in [@tbl:public-validity]; the reversal is the central boundary result of the paper.
+Study II asks whether a time-aware supersession graph beats recency. In the mechanism control the two rules tied in all 512 worlds (gain 0, SE 0; 0 wins, 512 ties, 0 losses). Under stress, `effective_supersession` avoided 0.1523 units of penalized retrieval error relative to `latest_publication` (paired SE 0.06377; 154 wins, 243 ties, 115 losses; 472 worlds with differing policy outputs, including 203 score ties with differing outputs). Removing effective-date lag from 4 to 0 while notices remained withheld reversed the comparison: the restored mean gain fell to −1.512 (SE 0.03801; 0 wins, 125 ties, 387 losses). Stress minus mechanism was 0.1523 (SE 0.06377); restoration minus stress was −1.664 (SE 0.0566). The recovery endpoint, the indicator that the selected rule differs from the operative rule, improved by −0.07617 (SE 0.03189) under stress (fewer wrong-rule selections by the proposal); the mechanism contrast was 0 and the restored contrast was 0.7559 (SE 0.0190), favouring the comparator. These values are summarised in [@tbl:public-validity]; the reversal is the central boundary result of the paper.
 
 | Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
 |:---|---:|---:|---:|---:|---:|
@@ -22,13 +22,13 @@ Study II asks whether a time-aware supersession graph beats recency. In the mech
 | Stress | 0.1523 (0.06377) | 154 | 243 | 115 | 203 |
 | Restored | −1.512 (0.03801) | 0 | 125 | 387 | 0 |
 
-: Study II historical validity in the preregistered public protocol: gain in penalized retrieval error avoided (higher is better), paired standard error, outcome counts and ties whose full reference outputs differed; 512 paired worlds per setting, labels reused across settings. {#tbl:public-validity}
+: Study II historical validity in the preregistered public protocol: gain in penalized retrieval error avoided (higher is better), paired standard error, outcome counts and ties whose full policy outputs differed; 512 paired worlds per setting, labels reused across settings. {#tbl:public-validity}
 
-Both stress contrasts are positive but modest relative to their standard errors and are accompanied by many ties; the detailed win/tie/loss counts in [@tbl:public-retrieval] and [@tbl:public-validity] make that structure visible rather than hiding it behind a mean. The next sections describe the earlier archive control, the leakage diagnostics and the independent validation that precede the public protocol.
+Both stress contrasts are positive but differ sharply in precision: the Study I stress gain is about ten paired standard errors, while the Study II stress gain is about 2.4 paired standard errors; both are accompanied by many ties. The detailed win/tie/loss counts in [@tbl:public-retrieval] and [@tbl:public-validity] make that structure visible rather than hiding it behind a mean. The next sections describe the earlier archive control, the leakage diagnostics and the independent validation that precede the public protocol.
 
 ## Caveats across the process
 
-A score improvement counts as a win; ties are pairs with equal utility, and the last column of each replication table counts ties whose full policy outputs differed, including differences in reported probabilities. The paired inference records for the original 128-world runs and the independent validation are stored separately; changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.4291 to 0.4284 in Study I and from 0.3123 to 0.312 in Study II. We revisit posterior probabilities and shared-label dependence in the Discussion.
+A score improvement counts as a win; ties are pairs with equal utility, and the last column of each replication table counts ties whose full policy outputs differed, including differences in reported probabilities. The paired inference records for the original 128-world runs (`evidence/inference.json`) and the independent validation (`evidence/validation-summary.json`) are stored separately; in the independent validation, changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.4291 to 0.4284 in Study I and from 0.3123 to 0.312 in Study II. We revisit posterior probabilities and shared-label dependence in the Discussion.
 
 ## Adaptive purchasing against historical BM25
 
@@ -130,9 +130,9 @@ Under stress the mean favours the proposed rule in Study I: it improves the scor
 
 | Setting | Worlds | Comparator | Proposed | Difference | Paired SE | Ties |
 |:---|---:|---:|---:|---:|---:|---:|
-| Development | 64 | 1 | 0.75 | -0.25 | 0.1809 | 30 |
+| Development | 64 | 1 | 0.75 | −0.25 | 0.1809 | 30 |
 | Mechanism | 128 | 0 | 0 | 0 | 0 | 128 |
-| Stress | 128 | 1.469 | 1.172 | -0.2969 | 0.1237 | 63 |
+| Stress | 128 | 1.469 | 1.172 | −0.2969 | 0.1237 | 63 |
 
 : Original Study II paired estimates for historical validity under supersession: comparator latest publication, proposed effective supersession, retrieval error with invalid-authority penalty (lower is better), paired standard error and ties. {#tbl:original-validity}
 
@@ -167,7 +167,7 @@ With literal document vocabulary the transferred ranker earns 2.859 more credits
 
 An archive evaluation should hold out entire vocabulary families and issue dates, audit which group labels are available at query time and obtain independent relevance judgments before scoring. These fictional credits measure retrieval alone.
 
-Stress changed the mean gain by -1.74 (paired SE 0.1577). The complete policy outputs differed in 404 mechanism worlds and 390 stress worlds. The recovery endpoint was eligible authored citations that were left unread; its proposed-minus-comparator contrast was -1.037 under the mechanism and -0.457 under stress. The posterior predictive stress-win probability under the half-unit beta prior is 0.4291, changing to 0.4284 when the symmetric shape is changed from one half to one.
+Stress changed the mean gain by −1.74 (paired SE 0.1577). The complete policy outputs differed in 404 mechanism worlds and 390 stress worlds. The recovery endpoint was eligible authored citations that were left unread; its proposed-minus-comparator contrast was −1.037 under the mechanism and −0.457 under stress. The posterior predictive stress-win probability under the half-unit beta prior is 0.4291, changing to 0.4284 when the symmetric shape is changed from one half to one.
 
 ### Study II. Historical validity under supersession
 
@@ -183,7 +183,7 @@ At cutoff ten and a maximum lag of two, ranking by recency has error probability
 
 A retrospective retrieval benchmark should reconstruct separate publication and release clocks from version histories. Independent annotators would establish the cutoff-specific reference lineage using a complete archive. Evaluate withheld notices by scope and date before testing more complex branching histories.
 
-Stress changed the mean gain by 0.2305 (paired SE 0.06234). The complete policy outputs differed in 0 mechanism worlds and 481 stress worlds. The recovery endpoint was the indicator that the selected rule differs from the operative rule; its proposed-minus-comparator contrast was 0 under the mechanism and -0.1152 under stress. The posterior predictive stress-win probability under the half-unit beta prior is 0.3123, changing to 0.312 when the symmetric shape is changed from one half to one.
+Stress changed the mean gain by 0.2305 (paired SE 0.06234). The complete policy outputs differed in 0 mechanism worlds and 481 stress worlds. The recovery endpoint was the indicator that the selected rule differs from the operative rule; its proposed-minus-comparator contrast was 0 under the mechanism and −0.1152 under stress. The posterior predictive stress-win probability under the half-unit beta prior is 0.3123, changing to 0.312 when the symmetric shape is changed from one half to one.
 
 ## Advantage shifts and posterior summaries
 
@@ -214,7 +214,7 @@ d_i = g_i(r)-g_i(s), \qquad
 \mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
 $$ {#eq:pairedrestore}
 
-The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. The restored rows in [@tbl:public-retrieval] and [@tbl:public-validity] show two asymmetric responses. In Study I, restoring clue accuracy from 0.64 to 0.82 recovered part of the advantage lost under lexical ambiguity (restoration minus stress 0.8965, SE 0.08403), although distinct reading sequences often recovered the same amount of relevant material, so a path difference alone overstates how often the score changed. In Study II, restoring effective-date lag from 4 to 0 while notices remained withheld reversed the ranking (restoration minus stress −1.664, SE 0.0566; restored mean gain −1.512, SE 0.03801, with 0 wins, 125 ties and 387 losses). A rule that respects the visible graph can be confidently wrong when the graph omits an effective successor. These claims concern the fictional archive only. The held-out archive comparison appears in [@fig:panel7] in the reproducibility chapter.
+The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. The restored rows in [@tbl:public-retrieval] and [@tbl:public-validity] show two asymmetric responses. In Study I, restoring clue accuracy from 0.64 to 0.84 recovered part of the advantage lost under lexical ambiguity (restoration minus stress 0.8965, SE 0.08403), although distinct reading sequences often recovered the same amount of relevant material, so a path difference alone overstates how often the score changed. In Study II, restoring effective-date lag from 4 to 0 while notices remained withheld reversed the ranking (restoration minus stress −1.664, SE 0.0566; restored mean gain −1.512, SE 0.03801, with 0 wins, 125 ties and 387 losses). A rule that respects the visible graph can be confidently wrong when the graph omits an effective successor. These claims concern the fictional archive only. The held-out archive comparison appears in [@fig:panel7] in the reproducibility chapter.
 
 ## Exploratory sensitivity of the comparisons
 
@@ -234,7 +234,7 @@ The interaction in [@eq:twofactors] has the units of gain. We average it over 51
 
 Does a less confident retrieval rule still exploit more accurate clues? The proposal `clue_replan` competes with `family_term_rank`, gain is measured in net fictional citation credits per query, and [@tbl:exploratory-clue-grid] varies `assumed_accuracy`.
 
-| Clue accuracy | Original 0.82, gain (SE) | Alternate 0.64, gain (SE) |
+| Clue accuracy | Assumed 0.82, gain (SE) | Assumed 0.64, gain (SE) |
 | --- | --- | --- |
 | 0.64 | 1.4648 (0.1439) | 1.793 (0.15058) |
 | 0.69 | 1.7754 (0.14315) | 2.0156 (0.14801) |
@@ -252,19 +252,19 @@ More accurate clues favour replanning across the grid. Smaller assumed accuracy 
 
 Does eliminating delay suffice when every notice is released? The proposal `effective_supersession` competes with `latest_publication`, gain is measured in retrieval error avoided, and [@tbl:exploratory-lag-grid] varies `withheld_rate`.
 
-| Lag | Original 0.35, gain (SE) | Alternate 0.0, gain (SE) |
+| Lag | Withheld 0.35, gain (SE) | Withheld 0.0, gain (SE) |
 | --- | --- | --- |
 | 4 | 0.15234 (0.063775) | 1.3945 (0.040649) |
-| 3 | -0.17188 (0.064275) | 1.1719 (0.043579) |
-| 2 | -0.52734 (0.062243) | 0.87109 (0.043868) |
-| 1 | -1 (0.05502) | 0.48047 (0.037799) |
-| 0 | -1.5117 (0.038007) | 0 (0) |
+| 3 | −0.17188 (0.064275) | 1.1719 (0.043579) |
+| 2 | −0.52734 (0.062243) | 0.87109 (0.043868) |
+| 1 | −1 (0.05502) | 0.48047 (0.037799) |
+| 0 | −1.5117 (0.038007) | 0 (0) |
 
 : Exploratory two-factor sensitivity grid for Study II: penalized retrieval error avoided (paired SE) across effective-date lag and withheld rate, reusing 512 public labels per cell. {#tbl:exploratory-lag-grid}
 
-The original endpoint change was -1.6641 (0.056602); the alternative change was -1.3945 (0.040649). Their paired interaction was **0.26953 (0.030212)** in the same units. At the original setting of the second parameter, moving between endpoints changed the released observations for 512 labels, the pair of policy outputs for 106 and the pair of scores for 357. The gain changed for 357 labels, and the winning policy switched strictly for 69. A policy output can include a probability even when the terminal action stays the same.
+The original endpoint change was −1.6641 (0.056602); the alternative change was −1.3945 (0.040649). Their paired interaction was **0.26953 (0.030212)** in the same units. At the original setting of the second parameter, moving between endpoints changed the released observations for 512 labels, the pair of policy outputs for 106 and the pair of scores for 357. The gain changed for 357 labels, and the winning policy switched strictly for 69. A policy output can include a probability even when the terminal action stays the same.
 
-With withholding, one less period of delay already reverses the mean ranking. With every notice released, removing delay brings the rules to identical outputs. Publication speed and the availability of supersession notices are separate conditions for temporal retrieval in this fictional archive. The two cover panels of [@fig:sensitivity-forest] show the plotted grid in each study's own units. Bars represent one paired standard error within a cell; a line joins evaluated settings to guide the eye and does not specify an interpolation law.
+With withholding, one less period of delay already reverses the mean ranking. With every notice released, removing delay brings the rules to identical outputs. Publication speed and the availability of supersession notices are separate conditions for temporal retrieval in this fictional archive. The two panels of [@fig:sensitivity-forest] show the plotted grid in each study's own units. Error bars represent ±1.96 paired SE intervals within a cell; a line joins evaluated settings to guide the eye and does not specify an interpolation law.
 
 ### What is recovery worth?
 

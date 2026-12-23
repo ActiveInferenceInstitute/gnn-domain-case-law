@@ -33,6 +33,7 @@ The mapping from claims to artefacts is explicit in [@tbl:evidence-map]. Each ro
 | `evidence/extension.json` | `scripts/extension.py`; `tests/test_extension.py` | BM25 baseline and look-ahead in-degree arms; `fig:panel6` |
 | `evidence/domain-check.json` | `scripts/domain_check.py`; `tests/test_domain_check.py` | Same-day text statistics leakage with fixed candidates |
 | `evidence/generative.json`, `evidence/trials.jsonl`, `evidence/evaluator.jsonl` | `scripts/generative.py`; `tests/test_generative.py` | Earlier archive-control paired contrasts and microcase |
+| `evidence/primary.json`, `evidence/second.json` | `sh run.sh study verify primary` / `second`; `scripts/register.py`, `scripts/illustrate.py` | Original paired-study ledgers; [@tbl:original-retrieval], [@tbl:original-validity] and [@fig:paired] |
 | `evidence/validation-primary.json`, `evidence/validation-second.json`, `evidence/validation-summary.json` | `sh run.sh validate --all`; `studies/primary/`, `studies/second/` | Independent validation with its own generator and evaluator |
 | `evidence/public-summary.json` | `sh run.sh round verify --all` using `public_core/` | Preregistered public protocol, restoration diagnostics and paired inference |
 | `evidence/inference.json` | `tests/test_paired_inference.py`; JAX and RxInfer records | Posterior predictive summaries and seed-level shifts |
@@ -58,7 +59,7 @@ The paired inference record (`evidence/inference.json`) preserves arm order, pha
 
 ## Reproducing the independent comparison
 
-Run the two independent experiments with `sh run.sh validate --all`. Use `sh run.sh study primary --backend jax` for a batched policy replay or `sh run.sh inference second --sample validation --backend rxinfer` for a fresh factor-graph fit. The study folders contain the protocol and random draw. The two validation ledgers and development diagnostics are stored separately. Mathematical obligations and their assumptions are indexed in `formal/obligations.json`; the additional Lean checks address open budget and rule cutoff. The ontology bridge resolves the hidden state, observation and action roles, while `Outcome` denotes the evaluator output in the executable study graph and the ontology bridge leaves that role undeclared.
+Run the two independent experiments with `sh run.sh validate --all`. With the corresponding JAX or RxInfer environment installed, use `sh run.sh study primary --backend jax` for a batched policy replay or `sh run.sh inference second --sample validation --backend rxinfer` for a fresh factor-graph fit. The study folders contain the protocol and random draw. The two validation ledgers and development diagnostics are stored separately. Mathematical obligations and their assumptions are indexed in `formal/obligations.json`; the additional Lean checks address open budget and rule cutoff. The ontology bridge resolves the hidden state, observation and action roles, while `Outcome` denotes the evaluator output in the executable study graph and the ontology bridge leaves that role undeclared.
 
 ## Public protocol and evidence
 

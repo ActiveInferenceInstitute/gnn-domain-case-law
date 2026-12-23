@@ -90,6 +90,7 @@ class PublicationTests(previous.PublicationTests):
         )
         for label in labels:
             self.assertIn(label, body)
+            self.assertIn(f"[@{label}]", body)
             self.assertTrue(next(row for row in registry if row["label"] == label)["caption"])
             self.assertTrue(
                 next(row for row in registry if row["label"] == label)["metadata"]["alt_text"]
@@ -126,6 +127,7 @@ class PublicationTests(previous.PublicationTests):
         self.assertIn("?", publication["heading"])
         config = (paper / "config.yaml").read_text(encoding="utf-8")
         self.assertIn("image: docs/manuscript/figures/cover.png", config)
+        self.assertIn(publication["alt"], config)
 
     def test_component_bindings(self):
         for p, h in json.loads((ROOT / "publication.json").read_bytes())[
