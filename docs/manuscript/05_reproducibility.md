@@ -69,7 +69,7 @@ The [registration commit](https://github.com/ActiveInferenceInstitute/gnn-domain
 
 ## Sensitivity analysis and source access
 
-Use [the versioned source](https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/tree/v2026.12.16) to reproduce the results. The `exploratory` directory records the additional post hoc analysis and its labels; the source build regenerates the figures with the pinned renderer environment via `python scripts/illustrate.py` from the renderer virtual environment. The [formal checks](https://github.com/ActiveInferenceInstitute/gnn-research/tree/v2026.12.16/formal/recovery-check) separate calculations on recorded scores from conditional statements proved in Lean. The earlier experiments retain their own labels, protocols and numerical checks.
+Use [the versioned source](https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/tree/v2026.12.23) to reproduce the results. The `exploratory` directory records the additional post hoc analysis and its labels; the source build regenerates the figures with the pinned renderer environment via `python scripts/illustrate.py` from the renderer virtual environment. The [formal checks](https://github.com/ActiveInferenceInstitute/gnn-research/tree/v2026.12.23.1/formal/recovery-check) separate calculations on recorded scores from conditional statements proved in Lean. The earlier experiments retain their own labels, protocols and numerical checks.
 
 ## Authorship and AI assistance
 
