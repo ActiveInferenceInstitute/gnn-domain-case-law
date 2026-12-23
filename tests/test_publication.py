@@ -70,6 +70,63 @@ class PublicationTests(previous.PublicationTests):
                         x["cells"][i]["gain"], old["phases"][name]["summary"]["gain"]
                     )
 
+    def test_manuscript_presentation_inventory(self):
+        import re
+
+        paper = ROOT / "docs/manuscript"
+        registry = json.loads(
+            (paper / "figures/figure_registry.json").read_bytes()
+        )["figures"]
+        labels = {row["label"] for row in registry}
+        required = {f"fig:panel{i}" for i in range(1, 8)} | {
+            "fig:paired",
+            "fig:design-protocol",
+            "fig:sensitivity-forest",
+        }
+        self.assertTrue(required <= labels, required - labels)
+        body = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in sorted(paper.glob("0[0-5]_*.md"))
+        )
+        for label in labels:
+            self.assertIn(label, body)
+            self.assertTrue(next(row for row in registry if row["label"] == label)["caption"])
+            self.assertTrue(
+                next(row for row in registry if row["label"] == label)["metadata"]["alt_text"]
+            )
+        for label in set(re.findall(r"\[@(fig:[A-Za-z0-9_:-]+)\]", body)):
+            self.assertIn(label, labels)
+        formal = re.findall(
+            r"::: \{#((?:def|prop|ex|thm|lem|cor|rem|ax|claim):[\w-]+)\s+\.", body
+        )
+        self.assertGreaterEqual(len(formal), 9)
+        self.assertEqual(len(formal), len(set(formal)))
+        for key in formal:
+            self.assertIn(f"[@{key}]", body)
+        equations = re.findall(r"\{#eq:([\w-]+)\}", body)
+        self.assertEqual(len(equations), len(set(equations)))
+        for key in equations:
+            self.assertIn(f"[@eq:{key}]", body)
+        tables = re.findall(r"\{#tbl:([\w-]+)\}", body)
+        self.assertEqual(len(tables), len(set(tables)))
+        for key in tables:
+            self.assertIn(f"[@tbl:{key}]", body)
+        self.assertNotRegex(
+            body,
+            r"\b(?:Definition|Proposition|Example|Theorem|Lemma|Corollary|Remark|Axiom|Claim)\s+\d+\b",
+        )
+        for path in sorted((paper / "figures").glob("*.png")):
+            header = path.read_bytes()[:26]
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n", path.name)
+            self.assertEqual(header[25], 2, f"{path.name} is not RGB PNG")
+        cover_header = (paper / "figures/cover.png").read_bytes()[:24]
+        self.assertGreaterEqual(int.from_bytes(cover_header[16:20], "big"), 1800)
+        publication = json.loads((ROOT / "publication.json").read_bytes())
+        self.assertGreater(len(publication["alt"]), 100)
+        self.assertIn("?", publication["heading"])
+        config = (paper / "config.yaml").read_text(encoding="utf-8")
+        self.assertIn("image: docs/manuscript/figures/cover.png", config)
+
     def test_component_bindings(self):
         for p, h in json.loads((ROOT / "publication.json").read_bytes())[
             "components"

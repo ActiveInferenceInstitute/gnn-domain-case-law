@@ -3,73 +3,91 @@
   "figures": [
     {
       "filename": "panel-1.png",
-      "caption": "On four defined starter queries, lexical and sequential retrieval tie on mean recall.",
+      "caption": "Mean recall with three reads over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 0.917 (SE 0.083), against 0.208 for graph and 0.125 for chronological ranking. A fifth query has no eligible reference and is excluded from the mean.",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "fraction. Recency 0.125, Lexical 0.91667, Graph 0.20833, Sequential 0.91667."
+        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Recency 0.125 plus or minus 0.125 SE (n=4 defined starter queries); Lexical 0.917 plus or minus 0.083 SE (n=4 defined starter queries); Graph 0.208 plus or minus 0.125 SE (n=4 defined starter queries); Sequential 0.917 plus or minus 0.083 SE (n=4 defined starter queries). Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential retrieval tie at 0.917 recall; graph reaches 0.208 and chronological 0.125. Only references available at the query date are eligible. Queries with no eligible target have no defined recall."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-2.png",
-      "caption": "Lexical and sequential retrieval find an eligible reference with the first read in each defined starter query.",
+      "caption": "Mean reciprocal rank with three reads over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 1.000 (SE 0.000), against 0.375 for graph and 0.125 for chronological ranking. A fifth query has no eligible reference and is excluded from the mean.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "fraction. Recency 0.125, Lexical 1, Graph 0.375, Sequential 1."
+        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Recency 0.125 plus or minus 0.125 SE (n=4 defined starter queries); Lexical 1.000 plus or minus 0.000 SE (n=4 defined starter queries); Graph 0.375 plus or minus 0.239 SE (n=4 defined starter queries); Sequential 1.000 plus or minus 0.000 SE (n=4 defined starter queries). Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential retrieval each put an eligible reference first (1.000); graph 0.375, chronological 0.125. The first eligible hit determines reciprocal rank. Additional eligible hits can increase recall without changing this score."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "Lexical and sequential retrieval tie at 87.5% mean rare-reference recall across four defined queries.",
+      "caption": "Mean rare-reference recall over four defined starter queries at three reads (fraction, 0–1; whiskers = ±1 SE across queries): lexical and sequential tie at 0.875 (SE 0.125), against 0.000 for graph and 0.250 for chronological ranking. A fifth query has no eligible reference and is excluded from the mean.",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "fraction. Recency 0.25, Lexical 0.875, Graph 0, Sequential 0.875."
+        "alt_text": "Horizontal lollipop chart on a 0 to 1 fraction axis. Four policies: Recency 0.250 plus or minus 0.250 SE (n=4 defined starter queries); Lexical 0.875 plus or minus 0.125 SE (n=4 defined starter queries); Graph 0.000 plus or minus 0.000 SE (n=4 defined starter queries); Sequential 0.875 plus or minus 0.125 SE (n=4 defined starter queries). Marker shapes: chronological square, lexical circle, graph triangle, sequential diamond. Interpretation: Lexical and sequential tie at 0.875 rare-reference recall; chronological 0.250 and graph 0.000. A rare target has limited support in the historical network. Future citations cannot increase that support at query time."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-4.png",
-      "caption": "Lexical and sequential retrieval each find all three eligible references in the single expanded query.",
+      "caption": "Reference coverage on the single expanded query Q-upper with a ten-read budget (15 eligible opinions; 3 eligible references, of which FC-10 and FC-15 are rare): lexical and sequential retrieval each recover 3/3 references (recall 1.000), while chronological and graph ranking each recover 2/3 (0.667). No interval is reported because n = 1 query.",
       "label": "fig:panel4",
       "metadata": {
-        "alt_text": "fraction. Recency 0.66667, Lexical 1, Graph 0.66667, Sequential 1."
+        "alt_text": "Reference coverage grid for the single expanded query Q-upper: rows are policies and columns are eligible references FC-01 (common), FC-10 (rare) and FC-15 (rare). Lexical and sequential rows mark all three references recovered (3/3, recall 1.000); chronological and graph rows mark FC-10 and FC-15 or FC-01 and FC-10 recovered (2/3, recall 0.667). Filled markers with ticks mark recovered references; hollow markers with crosses mark misses. Ten reads, 15 eligible opinions, n = 1 expanded query."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-5.png",
-      "caption": "Lexical ranking leads on rare references at one read and both policies tie by two reads.",
+      "caption": "Rare-reference recall by read budget for lexical (teal circles) and sequential (accent diamonds) ranking over four defined starter queries: at one read lexical leads 75.0% to 37.5%, the policies tie at 87.5% at two and three reads, and both reach 100% at four reads (top; whiskers ±1 SE across queries). The bottom panel shows the paired lexical − sequential difference with intervals of ±1.96 paired SE; n = 4 defined queries at each budget.",
       "label": "fig:panel5",
       "metadata": {
-        "alt_text": "mean rare recall (percent). Lexical 1 75, Sequential 1 37.5, Lexical 2 87.5, Sequential 2 87.5, Lexical 3 87.5, Sequential 3 87.5, Lexical 4 100, Sequential 4 100."
+        "alt_text": "Two-panel chart. Top: mean rare-reference recall in percent over budgets 1–4 for lexical and sequential ranking; lexical is 75.0 at budget 1 and 87.5 at budgets 2–3; sequential is 37.5 at budget 1 and 87.5 at budgets 2–3; both are 100 at budget 4. A fifth query is undefined because it has no eligible reference. Bottom: paired lexical minus sequential difference in percentage points at each budget with ±1.96 paired-SE intervals; positive at budget 1 (+37.5 points, SE 23.9) and zero at budgets 2–4."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-6.png",
-      "caption": "Every ranking uses the same historical candidates. Later opinions exclude edges from the target opinion until the final arm.",
+      "caption": "Recall at three reads across the four matched look-ahead arms on the four defined starter queries (mean percent; all arms rank the same historical candidates): historical 20.8%, delayed edges 45.8% (+25.0 points), retrospective later opinions 45.8% (+25.0 points), label-inclusive target edges 58.3% (+37.5 points). Direct labels report how many of the four first-three reading orders changed (0, 2, 3 and 4); n = 4 defined starter queries.",
       "label": "fig:panel6",
       "metadata": {
-        "alt_text": "recall at three, percent. Historical 20.833, Delayed edges 45.833, Later opinions 45.833, Target edges 58.333."
+        "alt_text": "Horizontal lollipop chart of recall at three reads in percent for four look-ahead arms using the same eligible candidate pool: historical edges 20.8 percent (baseline; 0 of 4 orders changed), delayed edges 45.8 percent (+25.0 points; 2 of 4 orders changed), later opinions excluding target 45.8 percent (+25.0 points; 3 of 4 orders changed), target edges 58.3 percent (+37.5 points; 4 of 4 orders changed). Leave-one-query-out ranges are 0 to 33.3 points for the intermediate arms and 16.7 to 50.0 points for the label-inclusive arm; n = 4 defined starter queries."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-7.png",
-      "caption": "Mean net retrieval credits per query across the held-out worlds. Higher values are preferred. The first two rows form the paired comparison.",
+      "caption": "Held-out net retrieval credits per query across 128 paired worlds for historical BM25 (2.03), fixed purchase (5.03) and adaptive purchase (5.63), with ±1.96 SE intervals (left). Paired differences with ±1.96 paired SE intervals (right): adaptive − BM25 +3.6 (SE 0.535), fixed − BM25 +3 (SE 0.565) and adaptive − fixed +0.602 (SE 0.373). The paired comparison is adaptive minus historical BM25 within matched worlds; higher credits are preferred.",
       "label": "fig:panel7",
       "metadata": {
-        "alt_text": "net retrieval credits per query. historical bm25 2.0312, adaptive purchase 5.6328, fixed purchase 5.0312."
+        "alt_text": "Two-panel held-out evidence chart across 128 paired worlds. Left: mean net retrieval credits per query with ±1.96 SE intervals: historical BM25 2.03 plus or minus 0.79, fixed purchase 5.03 plus or minus 0.86, adaptive purchase 5.63 plus or minus 0.88. Right: paired differences with ±1.96 paired SE intervals: adaptive minus BM25 +3.6 (SE 0.535), fixed minus BM25 +3 (SE 0.565), adaptive minus fixed +0.602 (SE 0.373). Higher values are preferred; all arms share the same 7-credit budget and 14-opinion held-out archive."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "design.png",
+      "caption": "Design-at-a-glance schematic for the two paired synthetic studies. Study I compares clue-guided replanning with term ranking under a time-locked archive (eligible opinions published before cutoff T, released clues and links, held-out labels). Study II compares effective supersession with latest publication when publication p, effectiveness e and notice release r are separate clocks and an edge is visible only when all three precede cutoff T. Counts show development, mechanism, stress, replication and restored samples.",
+      "label": "fig:design-protocol",
+      "metadata": {
+        "alt_text": "Two-column protocol schematic. Left: Study I time-locked retrieval flows from cutoff T through eligible opinions (published before T, latest earlier text), opening an opinion (clue and released links, follow cost 1 or direct cost 2), to updating belief and re-ranking; comparator family_term_rank versus proposal clue_replan; primary outcome net citation credits per query, higher better; sample sizes 64 development, 128 mechanism, 128 stress, 512 replication and 512 restored labels; 10 development and 14 held-out opinions, 7-credit budget, hit reward 4. Right: Study II historical validity timeline marks published p, effective e and notice release r before cutoff T, with an edge followed only if p, e and r are all before T; comparator latest_publication versus effective_supersession; primary outcome penalized retrieval error, lower better; 5 rules across 3 scopes, cutoff 10, wrong-rule penalty 2; evaluator truth uses the complete archive."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "sensitivity.png",
+      "caption": "Exploratory two-parameter sensitivity grids over 512 reused public labels per cell. A: Study I citation credits by clue accuracy and assumed accuracy; all cells are positive and the paired interaction is −0.275 (SE 0.055). B: Study II penalized error avoided by effective-date lag and withheld rate; with withholding 0.35 the mean reverses between lag 4 (+0.152) and lag 3 (−0.172), while with full release the rules coincide at lag 0; interaction +0.270 (SE 0.030). Whiskers = ±1.96 paired SE; positive favors the proposed policy.",
+      "label": "fig:sensitivity-forest",
+      "metadata": {
+        "alt_text": "Two-panel line-and-interval sensitivity figure. Panel A Study I citation credits by clue accuracy 0.64 to 0.84 for assumed accuracy 0.82 (teal circles, solid) and 0.64 (accent squares, dashed); both series rise from about 1.46–1.79 to 2.36–2.41 credits per query and all cells are positive; interaction −0.275 with SE 0.055. Panel B Study II penalized error avoided by effective-date lag 4 to 0 for withheld rate 0.35 (teal circles, solid: +0.152 at lag 4, −0.172 at lag 3, −0.527 at lag 2, −1.000 at lag 1, −1.512 at lag 0) and withheld rate 0.0 (accent squares, dashed: +1.395 at lag 4 down to 0 at lag 0); interaction +0.270 with SE 0.030. All error bars are 95% intervals (±1.96 paired SE); n = 512 reused public labels per cell."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "paired.png",
-      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "caption": "Squares show the original 128-pair estimates and circles the 512 new pairs from the independent replication; whiskers extend 1.96 paired standard errors either side of each mean. Positive values favor the proposed rule after orienting each study to its preferred direction, and panels use different units (Study I net citation credits per query; Study II penalized retrieval error avoided).",
       "label": "fig:paired",
       "metadata": {
-        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+        "alt_text": "Two-panel forest plot of oriented paired differences with 95% interval whiskers (±1.96 SE). Panel A time-locked retrieval (credits per query, higher better): mechanism original 128 pairs +2.602 (SE 0.263), replication 512 pairs +3.111 (SE 0.142), stress original 128 pairs +1.125 (SE 0.282), replication 512 pairs +1.371 (SE 0.133). Panel B historical validity (error avoided, higher better): mechanism original and replication are both 0, stress original +0.297 (SE 0.124), stress replication +0.230 (SE 0.062). Squares mark the original runs and circles mark the independent replication; positive values favor the proposed rule."
       },
       "generated_by": "scripts/illustrate.py"
     }

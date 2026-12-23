@@ -2,7 +2,7 @@ paper:
   title: Retrieval and temporal validity in a synthetic case-law archive
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Paired mean gains with standard errors for Citation credits and Authority loss avoided under two alternative settings.
+    alt: 'Graphical abstract for paper 10. Headline: When do clues and notices improve historical retrieval? Left schematics show Study I time-locked retrieval (cutoff T, eligible opinions published before T, opened clues and links, re-ranking against term rank) and Study II supersession (an edge is followed only when publication p, effectiveness e and notice release r all precede T; withheld notices can make a visible chain stale). Right forest plot and four headline tiles report preregistered gains over 512 paired worlds per study: Study I stress +1.465 citation credits per query (SE 0.1439) and clues restored +2.361 (SE 0.1402); Study II stress +0.1523 penalized error avoided (SE 0.06377) and lag removed with notices withheld -1.512 (SE 0.03801), a reversal. Synthetic paired worlds only; source evidence/public-summary.json, evidence/generative.json, evidence/primary.json and evidence/second.json; DOI 10.5281/zenodo.25247936.'
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md
