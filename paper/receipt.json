@@ -1,5 +1,5 @@
 {
-  "source_sha256": "7bb188b1913b41a1d0083ae10d34364ed139aff817460cb876ef1ce7a867f516",
+  "source_sha256": "025cf6f0548deac075ba93c81e543cc81702444e54fdcabfbbe3cfb76bbe1960",
   "formal_blocks": {
     "ex:precedent-microcase": "Example 1",
     "prop:precedent-revision-purchase": "Proposition 1",
@@ -17,7 +17,7 @@
   "domain_proof_sha256": "341eea8a60839084782ad026f691e2ab0874c3986e287d55cc49d464f925e3cc",
   "market_sha256": "1bdac547a981f850b41cb37997f7d3829fe95a3e1d1819c6d992843101677135",
   "integration_sha256": "59f8c78bfca7f24f882b580879b497ab5825b97b559aee532f0c3a2fdb1bab1a",
-  "offline_sha256": "b190c993d6f24a9b9a927d887389424fd8e25d2c58b0d92cc9553b4be142a99d",
+  "offline_sha256": "f952f6c0c6ce61b38939f1b9b7f8d345372b2a08ba1069e0d159122c90703b2a",
   "figures": 11,
   "mathml": 122,
   "numbered_equations": {
@@ -41,9 +41,9 @@
   "manuscript_doi": "10.5281/zenodo.25247936",
   "model_study_sha256": "f7cb32ee56966faac320ad5276bf83a826b78023f146877256de78c3f7e472d1",
   "acquisition_sha256": "df9ba11c5050abea1b90e1e2671f599fc5af37553533eb701eb37488ae386793",
-  "internal_links": 125,
-  "commit": "bbdec5da304e24d19cf80b9b24d494f551781b3e",
-  "pdf_sha256": "79aecacdbe10861e087e7aa521cfd2a4ed62a698d10de591979ba88f37c90a84",
+  "internal_links": 128,
+  "commit": "458e69de5823803d264f6e0ef400d89ecdb0cfd9",
+  "pdf_sha256": "830c6ff4c7eeb1a62dea6f8e42b38ad0ecfcd670f50497cf0e22a3b2eaafb524",
   "pilot_sha256": "39babfcf1273566c081eb592829e9beceeb2ee3947b7101776c57f3b15831883",
   "robustness_sha256": "0e9b89e4de3e2d8b9f85832de6109532fc417ea2c82e57af6290144d9b411d9f"
 }
