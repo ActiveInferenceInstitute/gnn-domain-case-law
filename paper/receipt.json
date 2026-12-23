@@ -1,5 +1,5 @@
 {
-  "source_sha256": "025cf6f0548deac075ba93c81e543cc81702444e54fdcabfbbe3cfb76bbe1960",
+  "source_sha256": "0cd4e913c2c54072e18d98cb32e5b10a683db8225fa284ceb072c043a91757fd",
   "formal_blocks": {
     "ex:precedent-microcase": "Example 1",
     "prop:precedent-revision-purchase": "Proposition 1",
@@ -17,9 +17,10 @@
   "domain_proof_sha256": "341eea8a60839084782ad026f691e2ab0874c3986e287d55cc49d464f925e3cc",
   "market_sha256": "1bdac547a981f850b41cb37997f7d3829fe95a3e1d1819c6d992843101677135",
   "integration_sha256": "59f8c78bfca7f24f882b580879b497ab5825b97b559aee532f0c3a2fdb1bab1a",
-  "offline_sha256": "f952f6c0c6ce61b38939f1b9b7f8d345372b2a08ba1069e0d159122c90703b2a",
+  "offline_sha256": "b93b2e4b837fd069092732a921808ca3e967eb0fddcf1d2882655b3801be30db",
   "figures": 11,
-  "mathml": 122,
+  "pages": 36,
+  "mathml": 125,
   "numbered_equations": {
     "precedent-purchase-reward": "1",
     "mdcaa6660f036": "2",
@@ -42,8 +43,8 @@
   "model_study_sha256": "f7cb32ee56966faac320ad5276bf83a826b78023f146877256de78c3f7e472d1",
   "acquisition_sha256": "df9ba11c5050abea1b90e1e2671f599fc5af37553533eb701eb37488ae386793",
   "internal_links": 128,
-  "commit": "458e69de5823803d264f6e0ef400d89ecdb0cfd9",
-  "pdf_sha256": "830c6ff4c7eeb1a62dea6f8e42b38ad0ecfcd670f50497cf0e22a3b2eaafb524",
+  "commit": "3f36e5c6d76da95e732bd24e9ef42daf59573779",
+  "pdf_sha256": "b0d1d81e9ce0fd51f3da6f6d30e87a4d232a3455b269934ff78c782d1be1ee8d",
   "pilot_sha256": "39babfcf1273566c081eb592829e9beceeb2ee3947b7101776c57f3b15831883",
   "robustness_sha256": "0e9b89e4de3e2d8b9f85832de6109532fc417ea2c82e57af6290144d9b411d9f"
 }
