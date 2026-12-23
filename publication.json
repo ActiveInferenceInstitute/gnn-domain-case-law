@@ -1,15 +1,15 @@
 {
-  "alt": "Paired mean gains with standard errors for Citation credits and Authority loss avoided under two alternative settings.",
+  "alt": "Graphical abstract for paper 10. Headline: When do clues and notices improve historical retrieval? Left schematics show Study I time-locked retrieval (cutoff T, eligible opinions published before T, a read releases a clue and updates the belief, re-ranking against term rank) and Study II supersession (an edge is followed only when publication p, effectiveness e and notice release r all precede T; withheld notices can make a visible chain stale). Right forest plot and four headline tiles report preregistered gains over 512 shared labels per study across mechanism, stress and restored settings: Study I stress +1.465 citation credits per query (SE 0.1439) and clues restored +2.361 (SE 0.1402); Study II stress +0.1523 penalized error avoided (SE 0.06377) and lag removed with notices withheld -1.512 (SE 0.03801), a reversal. Synthetic paired worlds only; source evidence/public-summary.json, evidence/generative.json, evidence/primary.json and evidence/second.json; DOI 10.5281/zenodo.25247936.",
   "category": "Information retrieval",
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
-    "scripts/illustrate.py": "d5183970d444c825603165ce86693598905b2145feea901494482a5ac2e39eca",
-    "scripts/offline.py": "9ca981a87f091c9e172a5f0c33ffbf9ed24ba2fe72502eedcb7dd45635ab18ee",
-    "tests/test_publication.py": "dabb28a90cedaa53caf037f2c54b4944ecc5c9f6cde9bf586f43cfc4f5126a32"
+    "scripts/illustrate.py": "f7735f7c0709dd1773ecbbf04ccf124a8de6a86497d906d17fbcee095bd932ea",
+    "scripts/offline.py": "a4aa9b73cdba7bace6cb3686c74e5ea6dec397b3be4f427ed359254d737fcbeb",
+    "tests/test_publication.py": "07d01c8360bd54b2c68d76ac54585e901f5edff0794b8be15d3a925a5e884c92"
   },
   "doi": "10.5281/zenodo.25247936",
-  "heading": "Reading order and the timing of notices",
+  "heading": "When do clues and notices improve historical retrieval?",
   "previous": "c70134cbc6a96ffe589d73b9cf836649cde29ddb",
   "studies": [
     "Citation credits",
