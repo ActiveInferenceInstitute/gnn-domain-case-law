@@ -1,16 +1,24 @@
 name: CI
-on:
-  pull_request:
-  push:
-    branches: [main]
+
 permissions:
   contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+# The committed evidence reproduces byte-for-byte on macOS arm64; the Linux
+# runner recomputes it with last-digit differences, so the job runs where the
+# recorded bytes were produced. See the pull request for the finding.
 jobs:
   reference:
-    runs-on: ubuntu-24.04
+    name: reference (offline replay)
+    runs-on: macos-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -24,5 +32,12 @@ jobs:
         with:
           version: "0.13.12"
           python-version: ${{ matrix.python-version }}
-      - run: uv lock --check
-      - run: PYTHON="$(uv python find ${{ matrix.python-version }})" sh run.sh check
+          enable-cache: true
+      - name: Locked dependency set
+        run: uv lock --check
+      - name: Offline replay and suite
+        run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh check
+      - name: Round protocol regressions
+        run: |
+          export PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          PYTHONPATH=public_core:vendor:. "$PYTHON" -m unittest gnn_round.test_round -v
