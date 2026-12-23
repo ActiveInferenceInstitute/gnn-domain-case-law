@@ -1,11 +1,15 @@
 {
-  "source_sha256": "a9b935178ff8aa25d66a3cda15545bc0686f2d71ab7210ae2564db69c79de59b",
+  "source_sha256": "018bbb4f32e683aaabf6544d16f078a35b4366abf85d7afe4beee06f061d589f",
   "formal_blocks": {
+    "ex:precedent-microcase": "Example 1",
     "prop:precedent-revision-purchase": "Proposition 1",
     "def:historical-statistic": "Definition 1",
     "prop:precedent-visibility": "Proposition 2",
     "prop:precedent-idf-ranking": "Proposition 3",
-    "ex:precedent-delayed-edge": "Example 1"
+    "def:paired-contrast": "Definition 2",
+    "ex:precedent-delayed-edge": "Example 2",
+    "prop:read-utility-boundary": "Proposition 4",
+    "prop:supersession-boundary": "Proposition 5"
   },
   "extension_sha256": "f07de96cc4c34345b59e59d818d7292b1d2a82befbe70dca44ab1aaab2a91b75",
   "generative_sha256": "25c68db282f2977a8a386ad1b37ea29dc74c76025229eea477e9ba9d7089bda7",
@@ -13,9 +17,10 @@
   "domain_proof_sha256": "341eea8a60839084782ad026f691e2ab0874c3986e287d55cc49d464f925e3cc",
   "market_sha256": "1bdac547a981f850b41cb37997f7d3829fe95a3e1d1819c6d992843101677135",
   "integration_sha256": "59f8c78bfca7f24f882b580879b497ab5825b97b559aee532f0c3a2fdb1bab1a",
-  "offline_sha256": "f22b1e6290584ec2eb9228befd5d527d34ef3a90a10f5e4aacdfedd89f23151c",
-  "figures": 9,
-  "mathml": 94,
+  "offline_sha256": "1e6ce4ac73c7bf8bdffe4daebc6ea4b296551fdaf1582f56f2c49579af010dd1",
+  "figures": 11,
+  "pages": 36,
+  "mathml": 125,
   "numbered_equations": {
     "precedent-purchase-reward": "1",
     "mdcaa6660f036": "2",
@@ -37,9 +42,9 @@
   "manuscript_doi": "10.5281/zenodo.25247936",
   "model_study_sha256": "f7cb32ee56966faac320ad5276bf83a826b78023f146877256de78c3f7e472d1",
   "acquisition_sha256": "df9ba11c5050abea1b90e1e2671f599fc5af37553533eb701eb37488ae386793",
-  "internal_links": 82,
-  "commit": "bdb57deb0a3ad9eecee3ed8c5356ea4c52e69940",
-  "pdf_sha256": "633b56aec6d722451a84f39502cde657316112ce0c30ec0684031aee835aad29",
+  "internal_links": 128,
+  "commit": "85560d21fd56de9dcaf307e03cdca126d1a4c923",
+  "pdf_sha256": "52effa5002f53639fd1b55ab9bfe8b65c2cb542b09cd99c9dcb0f46ef2149407",
   "pilot_sha256": "39babfcf1273566c081eb592829e9beceeb2ee3947b7101776c57f3b15831883",
   "robustness_sha256": "0e9b89e4de3e2d8b9f85832de6109532fc417ea2c82e57af6290144d9b411d9f"
 }
