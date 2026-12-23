@@ -114,6 +114,30 @@ The matched rankings and metrics (`evidence/extension.json`) include the degree 
 
 Adding same-day rows left every historical snapshot digest and correct BM25 order unchanged. Using those rows for corpus statistics while retaining the historical candidates changed the first choice in two of 52 scored query-term perturbations relative to equal-length filler. Recall at three changed in two, with both increases equal to one third. All four changes in first choice or recall involved the wharf query. Another perturbation changed the full order without moving either endpoint. Sixteen documents repeating “chain” replaced FC-11 with the eligible reference FC-07 in the third position; repeating “mooring” caused the same change. Repeating “fixture” moved FC-06 into first place in both injection sizes without changing the three-read coverage. The fixed candidate pool therefore masks changes to both reading order and apparent performance through the path described by [@prop:precedent-idf-ranking].
 
+## Original paired study estimates
+
+Before the independent validation and public replication, the two linked studies were evaluated on 64 development worlds and 128 worlds in each of two held-out settings. [@tbl:original-retrieval] reports Study I and [@tbl:original-validity] reports Study II. In Study I the comparator is family term rank and the proposed rule is clue replan; the score measures net fictional citation credits per query with higher scores preferred, and the difference subtracts the comparator from the proposed rule. In Study II the comparator is latest publication and the proposed rule is effective supersession; the score measures retrieval error with invalid-authority penalty with lower scores preferred, and the difference again subtracts the comparator from the proposed rule. The last column counts identical scores.
+
+| Setting | Worlds | Comparator | Proposed | Difference | Paired SE | Ties |
+|:---|---:|---:|---:|---:|---:|---:|
+| Development | 64 | 0.4062 | 4.203 | 3.797 | 0.4132 | 18 |
+| Mechanism | 128 | 0.7891 | 3.391 | 2.602 | 0.2628 | 48 |
+| Stress | 128 | 1.547 | 2.672 | 1.125 | 0.2824 | 54 |
+
+: Original Study I paired estimates for time-locked retrieval across query families: comparator family term rank, proposed clue replan, net fictional citation credits per query (higher is better), paired standard error and ties. {#tbl:original-retrieval}
+
+Under stress the mean favours the proposed rule in Study I: it improves the score in 51 stress worlds and worsens it in 23, while stored decision records differ in 102 worlds. The recovery measure is eligible authored citations left unread; its stress means are 1.57 for the comparator and 1.195 for the proposal.
+
+| Setting | Worlds | Comparator | Proposed | Difference | Paired SE | Ties |
+|:---|---:|---:|---:|---:|---:|---:|
+| Development | 64 | 1 | 0.75 | -0.25 | 0.1809 | 30 |
+| Mechanism | 128 | 0 | 0 | 0 | 0 | 128 |
+| Stress | 128 | 1.469 | 1.172 | -0.2969 | 0.1237 | 63 |
+
+: Original Study II paired estimates for historical validity under supersession: comparator latest publication, proposed effective supersession, retrieval error with invalid-authority penalty (lower is better), paired standard error and ties. {#tbl:original-validity}
+
+Under stress the mean favours the proposed rule in Study II: it improves the score in 42 stress worlds and worsens it in 23, while stored decision records differ in 117 worlds. The recovery measure is the indicator that the selected rule differs from the operative rule; its stress means are 0.7344 for the comparator and 0.5859 for the proposal. Fictional authorship labels encode a designed retrieval target with no legal interpretation, and the authored lineages use one ordered lineage per scope with no ambiguity in authored supersession statements.
+
 ## Independent validation contrasts
 
 The independent validation uses a separate generator and evaluator from the preregistered public protocol. Its paired gains over 512 fresh worlds per setting are reported in [@tbl:validation-gains]; a positive gain favours the proposed policy. Study I measures net citation credits and Study II measures penalized retrieval error avoided. SE is the Monte Carlo standard error. The original 128-world development and held-out estimates and the independent replication are compared in [@fig:paired].
