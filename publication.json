@@ -1,5 +1,5 @@
 {
-  "alt": "Graphical abstract for paper 10. Headline: When do clues and notices improve historical retrieval? Left schematics show Study I time-locked retrieval (cutoff T, eligible opinions published before T, a read releases a clue and updates the belief, re-ranking against term rank) and Study II supersession (an edge is followed only when publication p, effectiveness e and notice release r all precede T; withheld notices can make a visible chain stale). Right forest plot and four headline tiles report preregistered gains over 512 shared labels per study across mechanism, stress and restored settings: Study I stress +1.465 citation credits per query (SE 0.1439) and clues restored +2.361 (SE 0.1402); Study II stress +0.1523 penalized error avoided (SE 0.06377) and lag removed with notices withheld -1.512 (SE 0.03801), a reversal. Synthetic paired worlds only; source evidence/public-summary.json, evidence/generative.json, evidence/primary.json and evidence/second.json; DOI 10.5281/zenodo.25247936.",
+  "alt": "Graphical abstract for paper 10. Headline: When do clues and notices improve historical retrieval? Left schematics show Study I time-locked retrieval (cutoff T, eligible opinions published before T, a read releases a clue and updates the belief, re-ranking against term rank) and Study II supersession (an edge is followed only when publication p, effectiveness e and notice release r all precede T; withheld notices can make a visible chain stale). Right forest plot and four headline tiles report preregistered gains over 512 shared labels per study across mechanism, stress and restored settings: Study I stress +1.465 citation credits per query (SE 0.1439) and clues restored +2.361 (SE 0.1402); Study II stress +0.1523 penalized error avoided (SE 0.06377) and lag removed with notices withheld -1.512 (SE 0.03801), a reversal. Synthetic paired worlds only; source evidence/public-summary.json, evidence/generative.json, evidence/primary.json and evidence/second.json; DOI 10.5281/zenodo.25581338.",
   "category": "Information retrieval",
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
@@ -8,13 +8,21 @@
     "scripts/offline.py": "a4aa9b73cdba7bace6cb3686c74e5ea6dec397b3be4f427ed359254d737fcbeb",
     "tests/test_publication.py": "07d01c8360bd54b2c68d76ac54585e901f5edff0794b8be15d3a925a5e884c92"
   },
-  "doi": "10.5281/zenodo.25247936",
+  "concept_doi": "10.5281/zenodo.25247935",
+  "conceptrecid": "25247935",
+  "doi": "10.5281/zenodo.25581338",
+  "github_release": "https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/releases/tag/v2026.12.23",
   "heading": "When do clues and notices improve historical retrieval?",
   "previous": "c70134cbc6a96ffe589d73b9cf836649cde29ddb",
+  "publication_date": "2026-12-23",
+  "release_status": "published",
+  "release_tag": "v2026.12.23",
   "studies": [
     "Citation credits",
     "Authority loss avoided"
   ],
   "title": "Retrieval and temporal validity in a synthetic case-law archive",
-  "version": "2026.12.16"
+  "version": "2026.12.23",
+  "zenodo_record_id": "25581338",
+  "zenodo_record_url": "https://zenodo.org/records/25581338"
 }
