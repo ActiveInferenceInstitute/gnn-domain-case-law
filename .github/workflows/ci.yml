@@ -12,13 +12,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# The committed evidence reproduces byte-for-byte on macOS arm64; the Linux
-# runner recomputes it with last-digit differences, so the job runs where the
-# recorded bytes were produced. See the pull request for the finding.
+# The committed evidence reproduces byte-for-byte on macOS arm64; the reference
+# job pins the arm64 image where the recorded bytes were produced. The Linux
+# smoke job exercises cross-platform code without byte-comparing evidence.
 jobs:
   reference:
     name: reference (offline replay)
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -37,6 +37,33 @@ jobs:
         run: uv lock --check
       - name: Offline replay and suite
         run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh check
+      - name: Registered public ledgers
+        run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh round verify --all
+      - name: Round protocol regressions
+        run: |
+          export PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          PYTHONPATH=public_core:vendor:. "$PYTHON" -m unittest gnn_round.test_round -v
+  linux-smoke:
+    name: linux smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Locked dependency set
+        run: uv lock --check
+      - name: Round protocol smoke
+        run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh round smoke --all
       - name: Round protocol regressions
         run: |
           export PYTHON="$(uv python find '${{ matrix.python-version }}')"
