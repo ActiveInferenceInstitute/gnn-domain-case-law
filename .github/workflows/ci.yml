@@ -28,6 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.12"
@@ -37,6 +38,8 @@ jobs:
         run: uv lock --check
       - name: Offline replay and suite
         run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh check
+      - name: Registered public draw ancestry
+        run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh round ancestry --all
       - name: Registered public ledgers
         run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh round verify --all
       - name: Round protocol regressions

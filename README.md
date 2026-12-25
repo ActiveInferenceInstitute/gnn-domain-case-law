@@ -41,7 +41,7 @@ PYTHON=python3.14 sh run.sh check
 
 ## Compare the same sample across engines
 
-Choose `primary` or `second` and specify the sample explicitly. The `historical` ledgers contain the original study runs. The `validation` ledgers use an independent generator and evaluator. The `registered` sample belongs to the subsequent public protocol. Run its full verification after the corresponding draw and evidence have been committed.
+Choose `primary` or `second` and specify the sample explicitly. The `historical` ledgers contain the original study runs. The `validation` ledgers use a fresh label draw over the shared study model implementation and evaluator. The `registered` sample belongs to the subsequent public protocol. Run its full verification after the corresponding draw and evidence have been committed; `sh run.sh round ancestry --all` additionally requires a full-history checkout.
 
 ```sh
 PYTHON=python3.15 sh run.sh round verify --all
