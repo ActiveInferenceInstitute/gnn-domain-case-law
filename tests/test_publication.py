@@ -144,6 +144,18 @@ class PublicationTests(previous.PublicationTests):
         ):
             self.assertNotIn(phrase, text)
 
+    def test_paper_receipt_and_pdf_consistency(self):
+        pdf = ROOT / "paper/gnn-domain-case-law.pdf"
+        receipt = json.loads((ROOT / "paper/receipt.json").read_bytes())
+        self.assertEqual(
+            receipt["pdf_sha256"], hashlib.sha256(pdf.read_bytes()).hexdigest()
+        )
+        self.assertEqual(pdf.read_bytes()[:5], b"%PDF-")
+        publication = json.loads((ROOT / "publication.json").read_bytes())
+        self.assertEqual(receipt["doi_status"], publication["doi"])
+        self.assertEqual(receipt["manuscript_doi"], publication["doi"])
+        self.assertEqual(receipt["contact"], "daniel@activeinference.institute")
+
     def test_component_bindings(self):
         for p, h in json.loads((ROOT / "publication.json").read_bytes())[
             "components"
