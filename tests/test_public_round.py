@@ -102,7 +102,12 @@ class PublicRound(unittest.TestCase):
 
     def test_ancestry_rejects_nonancestor_commit(self):
         git_env = {
-            **os.environ,
+            **{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.excludesFile",
+            "GIT_CONFIG_VALUE_0": os.devnull,
             "GIT_AUTHOR_NAME": "Test",
             "GIT_AUTHOR_EMAIL": "test@example.com",
             "GIT_COMMITTER_NAME": "Test",
@@ -146,7 +151,7 @@ class PublicRound(unittest.TestCase):
             draw_path = root / "studies/primary/public-draw.json"
             draw = json.loads(draw_path.read_bytes())
             draw_path.unlink()
-            git("init", "-q")
+            git("init", "--object-format=sha1", "-q")
             git("add", "-A")
             git("commit", "-q", "-m", "preregister")
             draw["commit"] = git("rev-parse", "HEAD")
@@ -154,7 +159,7 @@ class PublicRound(unittest.TestCase):
             git("add", "studies/primary/public-draw.json")
             git("commit", "-q", "-m", "draw")
             env = {
-                **os.environ,
+                **git_env,
                 "PYTHONPATH": os.pathsep.join(
                     [str(ROOT / "public_core"), str(ROOT / "vendor")]
                 ),
@@ -173,6 +178,9 @@ class PublicRound(unittest.TestCase):
             ok = ancestry()
             self.assertEqual(ok.returncode, 0, ok.stderr[-550:])
             self.assertEqual(json.loads(ok.stdout), {"labels": 512})
-            draw["commit"] = git("commit-tree", "HEAD^{tree}", "-m", "unrelated")
+            tree = git("rev-parse", draw["commit"] + "^{tree}")
+            draw["commit"] = git("commit-tree", tree, "-m", "unrelated")
             draw_path.write_text(json.dumps(draw, sort_keys=True) + "\n")
-            self.assertNotEqual(ancestry().returncode, 0)
+            rejected = ancestry()
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("merge-base", rejected.stderr)
