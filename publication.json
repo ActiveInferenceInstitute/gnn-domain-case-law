@@ -11,7 +11,7 @@
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
     "scripts/illustrate.py": "f7735f7c0709dd1773ecbbf04ccf124a8de6a86497d906d17fbcee095bd932ea",
     "scripts/offline.py": "a4aa9b73cdba7bace6cb3686c74e5ea6dec397b3be4f427ed359254d737fcbeb",
-    "tests/test_publication.py": "07d01c8360bd54b2c68d76ac54585e901f5edff0794b8be15d3a925a5e884c92"
+    "tests/test_publication.py": "5fe1054451cfd625ea965f96e4e490a7fa8aa8f7f6798eca70980b7632668183"
   },
   "concept_doi": "10.5281/zenodo.25247935",
   "conceptrecid": "25247935",

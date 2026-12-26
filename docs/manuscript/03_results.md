@@ -140,7 +140,7 @@ Under stress the mean favours the proposed rule in Study II: it improves the sco
 
 ## Independent validation contrasts
 
-The independent validation uses a separate generator and evaluator from the preregistered public protocol. Its paired gains over 512 fresh worlds per setting are reported in [@tbl:validation-gains]; a positive gain favours the proposed policy. Study I measures net citation credits and Study II measures penalized retrieval error avoided. SE is the Monte Carlo standard error. The original 128-world development and held-out estimates and the independent replication are compared in [@fig:paired].
+The independent validation uses the same study model implementation and evaluator (`studies/{key}/validation.py`) as the preregistered public protocol, with a fresh label draw and its own two-setting protocol; the public protocol additionally runs the restored setting. Its paired gains over 512 fresh worlds per setting are reported in [@tbl:validation-gains]; a positive gain favours the proposed policy. Study I measures net citation credits and Study II measures penalized retrieval error avoided. SE is the Monte Carlo standard error. The original 128-world development and held-out estimates and the independent replication are compared in [@fig:paired].
 
 | Study and setting | Gain | SE | Wins | Ties | Losses |
 |:---|---:|---:|---:|---:|---:|

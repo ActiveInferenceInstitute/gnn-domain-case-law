@@ -129,6 +129,33 @@ class PublicationTests(previous.PublicationTests):
         self.assertIn("image: docs/manuscript/figures/cover.png", config)
         self.assertIn(publication["alt"], config)
 
+    def test_validation_provenance_claim(self):
+        paths = [
+            ROOT / "docs/claims.md",
+            ROOT / "docs/manuscript/03_results.md",
+            ROOT / "docs/manuscript/05_reproducibility.md",
+            ROOT / "paper/gnn-domain-case-law.html",
+        ]
+        text = " ".join(" ".join(p.read_text().split()) for p in paths).lower()
+        for phrase in (
+            "uses a separate generator and evaluator",
+            "own generator and evaluator",
+            "separate generator and evaluator from the public protocol",
+        ):
+            self.assertNotIn(phrase, text)
+
+    def test_paper_receipt_and_pdf_consistency(self):
+        pdf = ROOT / "paper/gnn-domain-case-law.pdf"
+        receipt = json.loads((ROOT / "paper/receipt.json").read_bytes())
+        self.assertEqual(
+            receipt["pdf_sha256"], hashlib.sha256(pdf.read_bytes()).hexdigest()
+        )
+        self.assertEqual(pdf.read_bytes()[:5], b"%PDF-")
+        publication = json.loads((ROOT / "publication.json").read_bytes())
+        self.assertEqual(receipt["doi_status"], publication["doi"])
+        self.assertEqual(receipt["manuscript_doi"], publication["doi"])
+        self.assertEqual(receipt["contact"], "daniel@activeinference.institute")
+
     def test_component_bindings(self):
         for p, h in json.loads((ROOT / "publication.json").read_bytes())[
             "components"

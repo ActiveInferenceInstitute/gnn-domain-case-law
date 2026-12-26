@@ -2409,14 +2409,17 @@ statements.</p>
 <h2 data-number="8.11" id="independent-validation-contrasts"><span
 class="header-section-number">8.11</span> Independent validation
 contrasts</h2>
-<p>The independent validation uses a separate generator and evaluator
-from the preregistered public protocol. Its paired gains over 512 fresh
-worlds per setting are reported in tbl. <a
+<p>The independent validation uses the same study model implementation
+and evaluator (<code>studies/{key}/validation.py</code>) as the
+preregistered public protocol, with a fresh label draw and its own
+two-setting protocol; the public protocol additionally runs the restored
+setting. Its paired gains over 512 fresh worlds per setting are reported
+in tbl. <a
 href="#tbl:validation-gains">10</a>; a positive gain favours the
 proposed policy. Study I measures net citation credits and Study II
 measures penalized retrieval error avoided. SE is the Monte Carlo
 standard error. The original 128-world development and held-out
-estimates and the independent replication are compared in fig. <a
+estimates and the independent replication are compared in fig. <a
 href="#fig:paired">8</a>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 10: Independent validation of the two paired studies: oriented paired gain over 512 fresh worlds per setting, M…"><table id="tbl:validation-gains" data-responsive-table="true">
 <caption>Table 10: Independent validation of the two paired studies:
@@ -3475,14 +3478,19 @@ style="text-align: left;"><code>evidence/validation-primary.json</code>,
 <code>evidence/validation-summary.json</code></td>
 <td style="text-align: left;"><code>sh run.sh validate --all</code>;
 <code>studies/primary/</code>, <code>studies/second/</code></td>
-<td style="text-align: left;">Independent validation with its own
-generator and evaluator</td>
+<td style="text-align: left;">Fresh label draw using the same study
+model implementation and evaluator
+(<code>studies/{key}/validation.py</code>) as the public protocol</td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>evidence/public-summary.json</code></td>
-<td style="text-align: left;"><code>sh run.sh round verify --all</code>
-using <code>public_core/</code></td>
+<td style="text-align: left;"><code>evidence/public-summary.json</code></td>
+<td style="text-align: left;">Derived from
+<code>evidence/public-primary.json</code> and
+<code>evidence/public-second.json</code>;
+<code>sh run.sh round verify --all</code> replays the public paired
+ledgers and checks their evidence files, and
+<code>scripts/register.py</code> refreshes
+<code>data/measurements.json</code></td>
 <td style="text-align: left;">Preregistered public protocol, restoration
 diagnostics and paired inference</td>
 </tr>
@@ -3620,16 +3628,27 @@ controls, independent validation and prospective replication have
 different draw records and must be analysed separately. Results include
 ties and adverse comparisons. The DOI on the cover identifies this
 preprint; the public repository retains a dated copy of the original
-reservation.</p>
+reservation. The frozen v2 primary observation returns clue values for
+unopened catalogue opinions in its recorded observation and input
+digest; the current policies read only the selected opinion's clue, so
+the released numbers are unchanged, but correcting this boundary changes
+the recorded inputs and therefore requires a new dated protocol rather
+than an in-place edit to the v2 evidence (<a
+href="https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/blob/main/docs/HANDOFF.md">handoff policy</a>).</p>
 <p>The <a
-href="https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/tree/e013ac63b98aeb8aa76fc8a6d3d2bbcd95bf9acd">registration
-commit</a> fixes both protocols. Run
-<code>sh run.sh round verify --all</code> to regenerate the public
-paired ledgers. Select <code>--sample registered</code> for posterior
-inference. A separate JAX replay checks actions against the reference
-policy; RxInfer fits the decisive and conditional rates for each
-setting, and a conditional rate with no decisive outcomes retains its
-prior.</p>
+href="https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/tree/e013ac63b98aeb8aa76fc8a6d3d2bbcd95bf9acd">registration commit</a> fixes both protocols. From a
+full-history checkout, run <code>sh run.sh round ancestry --all</code>
+to check that each registered draw commit is an ancestor of
+<code>HEAD</code> and that the registered sources match, and
+<code>sh run.sh round verify --all</code> to replay and verify the
+public paired ledgers. <code>evidence/public-summary.json</code>
+summarizes those ledgers, and
+<code>python3.15 scripts/register.py</code> refreshes
+<code>data/measurements.json</code>. Select
+<code>--sample registered</code> for posterior inference. A separate
+JAX replay checks actions against the reference policy; RxInfer fits the
+decisive and conditional rates for each setting, and a conditional
+rate with no decisive outcomes retains its prior.</p>
 <h2 data-number="10.8" id="sensitivity-analysis-and-source-access"><span
 class="header-section-number">10.8</span> Sensitivity analysis and
 source access</h2>
