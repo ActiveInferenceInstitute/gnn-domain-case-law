@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from independent_score import score
 from gnn_precedent.domain import ROOT, check_model, policy_trace, simulate
 from gnn_precedent.evaluate import Truth, outcome
-from gnn_precedent.ranking import POLICIES, View, choose, posterior, rank
+from gnn_precedent.ranking import POLICIES, Decision, View, choose, posterior, rank
 from gnn_precedent.snapshot import (
     Candidate,
     Edge,
@@ -53,6 +53,54 @@ class TestHistoricalRetrieval(unittest.TestCase):
                 "recall": 0.5, "reciprocal_rank": 0.5, "rare_recall": 1.0,
             },
         )
+
+    def test_policy_validation_occurs_only_when_scoring(self) -> None:
+        item = Candidate("A", "A", "Mica", "2001-01-01", "2001-01-02", 0.0, 0)
+        view = View((), "Lark", "2001-08-01", (item,), (), 1)
+        zero = replace(view, reads_left=0)
+        consumed = replace(view, reads=(Reading("A", "moorings", "", ()),))
+        for name in ("unsupported", "Graph"):
+            with self.subTest(policy=name):
+                for active in (view, zero):
+                    with self.assertRaisesRegex(ValueError, f"^Unknown policy {name}$"):
+                        rank(name, active)
+                with self.assertRaisesRegex(ValueError, f"^Unknown policy {name}$"):
+                    choose(name, view)
+                self.assertEqual(choose(name, zero), Decision("stop"))
+                for exhausted in (consumed, replace(view, candidates=())):
+                    self.assertEqual(rank(name, exhausted), ())
+                    self.assertEqual(choose(name, exhausted), Decision("stop"))
+
+    def test_score_ties_use_newer_publication_then_descending_id(self) -> None:
+        old = Candidate("Z", "Z", "Mica", "2001-01-01", "2001-01-02", 0.0, 0)
+        a = replace(old, id="A", published="2001-01-03")
+        b = replace(a, id="B")
+        view = View((), "Lark", "2001-08-01", (old, a, b), (), 1)
+        for policy in POLICIES:
+            with self.subTest(policy=policy):
+                self.assertEqual(rank(policy, view), ("B", "A", "Z"))
+                self.assertEqual(choose(policy, view), Decision("read", "B"))
+
+    def test_mooring_example_stops_with_unread_candidates(self) -> None:
+        config = json.loads(SMALL.read_bytes())
+        query = next(q for q in config["queries"] if q["id"] == "Q-mooring")
+        cutoff = query["cutoff"]
+        snapshot = self.cache.build(self.opinions, self.edges, cutoff)
+        terms = strip_citations(query["text"], tuple(query["aliases"]))
+        court = self.opinions[query["source"]].court
+        self.assertEqual(self.opinions["FC-06"].published, cutoff)
+        self.assertNotIn("FC-06", snapshot.opinions)
+        reads = tuple(snapshot.read(key) for key in ("FC-01", "FC-04", "FC-05"))
+        trace = policy_trace("lexical", snapshot, terms, court, cutoff, config["read_budget"])
+        self.assertEqual([e["cost"] for e in trace["events"]], [1, 1, 1, 0])
+        self.assertEqual(
+            [e["decision"]["candidate"] for e in trace["events"]],
+            [r.id for r in reads] + [None],
+        )
+        self.assertEqual(trace["terminal"], "budget_exhausted")
+        view = View(terms, court, cutoff, snapshot.candidates(terms), reads, 0)
+        self.assertEqual(rank("lexical", view), ("FC-03", "FC-02"))
+        self.assertEqual(choose("lexical", view), Decision("stop"))
 
     def test_future_landmark_cannot_change_historical_rankings(self) -> None:
         cutoff = "2001-08-01"
