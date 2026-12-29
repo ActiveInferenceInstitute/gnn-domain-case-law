@@ -12,6 +12,8 @@ The query cleaner removes the supported fictional reporter forms and full aliase
 
 ## Policies and event order
 
+The [registered implementation](../src/gnn_precedent/ranking.py) supports `chronological`, `lexical`, `graph` and `sequential`. Names are case-sensitive. At zero budget, `choose` stops even if `rank` can still order unread opinions. An unknown name raises `ValueError` only when the policy scores an unread candidate. See the [Python API](api/index.md) for the behavior at stop.
+
 For a nonempty set of query terms $Q$, lexical overlap is $L_i=|Q\cap T_i|/|Q|$, where $T_i$ is the eligible opinion's term set. The empty query has zero lexical overlap. Chronological order is publication day descending. Lexical and graph rank by descending $L_i$ and historical in-degree $g_i$, respectively. All score ties use newer publication day first, then descending opinion identifier.
 
 The sequential policy starts each candidate at prior odds of $0.2/0.8$. Define $m_i=1$ for a matching court, otherwise $0$, and count distinct previous reads citing $i$ as $w_i$. Then
