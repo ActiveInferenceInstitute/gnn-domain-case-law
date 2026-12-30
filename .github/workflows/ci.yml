@@ -93,3 +93,8 @@ jobs:
           sudo apt-get install -y elan
           (cd research/formal/decision-check/upstream/lean && lake exe cache get)
           sh formal/check-matched.sh research
+      - name: Compare Study II outputs against Lean with the packet toolchain
+        run: |
+          export ELAN_TOOLCHAIN="$(cat research/formal/decision-check/upstream/lean/lean-toolchain)"
+          lean --version
+          python3 -m unittest discover -s tests -p test_proposition5.py -v

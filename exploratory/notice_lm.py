@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import math
 import sys
 from itertools import product
 
@@ -92,6 +93,9 @@ def run(path, reuse=False, item=None):
             continue
         if prompt not in cache:
             cache[prompt] = margin(llm, prompt, reuse)
+            delta = cache[prompt][1]
+            if not math.isfinite(delta) or delta == 0:
+                raise ValueError("Invalid or tied readout. Preserve the partial run for review.")
         writer.writerow([i, swap, first, arm, digest(prompt), *cache[prompt]])
 
 

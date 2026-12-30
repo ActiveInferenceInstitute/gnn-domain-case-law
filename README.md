@@ -29,6 +29,7 @@ Follow only released and effective successor edges in the query's fictional scop
 [Design](studies/second/discussion.md) · [GNN model](studies/second/model.gnn.md) · [Operators](studies/second/operators.py) · [Settings](settings/second.json) · [Earlier results](evidence/second.json) · [Validation results](evidence/validation-second.json)
 
 [Proposition 5 matched experiment](exploratory/proposition5.md) compares the policies when a successor is pending, effective but undisclosed, or effective and disclosed. It uses separate synthetic fixtures.
+
 [Local language-model pilot](exploratory/notice-pilot.md) compares relevant notices with date-matched distractors and missing evidence under counterbalanced answer labels.
 
 Both studies use paired synthetic worlds. Keep their units separate. The evaluator can use hidden states when scoring choices. A tied score can arise even when the actions differ.

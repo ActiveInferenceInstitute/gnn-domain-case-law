@@ -92,3 +92,33 @@ class PilotTests(unittest.TestCase):
         )
         self.assertEqual(margin(fake, "test", False), (4, -1.5))
         self.assertEqual(fake.n_tokens, 0)
+
+    def test_reported_outcomes(self):
+        """Pin both raw receipts and the decision counts behind the paper trail."""
+        import hashlib
+
+        root = Path(__file__).resolve().parents[1] / "exploratory"
+        for mode, checksum, count in [
+            ("fresh", "6517f4a87c879da5ff5c1f6f4cc5f441ddcccc3d72f7019b5cec3e7cad2b9a41", 153),
+            ("reuse", "1634c014f5720036473670222001708ba177106553f90911d71077b9491b1a22", 152),
+        ]:
+            path = root / f"notice-{mode}.csv"
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), checksum)
+            with path.open(encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            labels = {r["prompt_sha256"]: float(r["delta_A_B"]) > 0 for r in rows}
+            self.assertEqual((len(labels), sum(labels.values())), (156, count))
+            groups = read(path)
+            for arm in ("effective", "cutoff", "pending"):
+                self.assertEqual(sum(g[arm][0] for g in groups.values()), 12)
+                for (_, swap, _), group in groups.items():
+                    self.assertEqual(group[arm][0], swap)
+
+    def test_trailing_and_reordered_rows(self):
+        self.rows.append(self.rows[-1])
+        with self.assertRaises(ValueError):
+            self.replay()
+        self.rows.pop()
+        self.rows[0], self.rows[1] = self.rows[1], self.rows[0]
+        with self.assertRaises(ValueError):
+            self.replay()
