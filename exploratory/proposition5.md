@@ -71,6 +71,8 @@ two worlds. The other visible fields are fixed by design. This standalone
 Std proof specializes the real-valued loss in Integrated.lean. It does not
 verify Python, model distractor processing, or recompile the Mathlib packet.
 
+See the [Mathlib bridge](../formal/README.md#proposition-5-bridge) for the real-valued proof and the [local language-model pilot](notice-pilot.md) for the separate empirical test.
+
 ## Transfer to a retrieval benchmark
 
 The [visa-rules benchmark](https://doi.org/10.5281/zenodo.25461716) motivates
