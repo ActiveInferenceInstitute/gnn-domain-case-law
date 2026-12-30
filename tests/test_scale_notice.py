@@ -61,10 +61,38 @@ class ScaleTests(unittest.TestCase):
             self.assertEqual(row["visible"]["correct"], visible)
             self.assertEqual(row["missing"].get("correct", 0), missing)
             self.assertEqual(row["sequences"], sequences)
+        layout = report["layouts"]["qwen-1500"]
         self.assertEqual(
-            report["layouts"]["qwen-1500"]["omitted to unrelated"],
-            {"both": 5, "lost": 11, "gained": 0},
+            layout["omitted to unrelated"]["transitions"],
+            {
+                "correct to correct": 5,
+                "correct to unsupported": 11,
+                "unsupported to unsupported": 2,
+            },
         )
-        self.assertEqual(
-            report["layouts"]["qwen-1500"]["first to last"], {"both": 7, "lost": 0, "gained": 8}
-        )
+        self.assertEqual(layout["first to last"]["gained"], 8)
+        for comparisons in report["layouts"].values():
+            for matrix in comparisons.values():
+                self.assertEqual(sum(matrix["transitions"].values()), 18)
+                self.assertEqual(sum(matrix[k] for k in ("both", "neither", "gained", "lost")), 18)
+
+    def test_resume_guards(self):
+        import tempfile
+        from pathlib import Path
+
+        model = "qwen-1500"
+        rows = (compare.ROOT / f"{model}.jsonl").read_text().splitlines(keepends=True)
+        inventory = list(design.cases())[:28]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "part"
+            path.write_text(rows[0])
+            self.assertEqual(scale.validate_prefix(path, model, inventory), 1)
+            for invalid in (
+                rows[0].rstrip(),
+                rows[28],
+                "".join(rows[:29]),
+                rows[0].replace('"stop"', '"failed"'),
+            ):
+                path.write_text(invalid)
+                with self.assertRaises(ValueError):
+                    scale.validate_prefix(path, model, inventory)

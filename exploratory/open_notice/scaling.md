@@ -106,3 +106,19 @@ generator, prompt and protocol checksums remain unchanged. Model weight
 hashes are in scale.py. Output hashes are in scale.sha256. The scale wrapper
 added partition selection during the run. It leaves prompt construction,
 generation settings and grading unchanged.
+
+### Audit of paired outcomes
+
+The comparison reports every outcome transition and both-failed pairs,
+so a shift from correct abstention to an unsupported answer can be checked
+separately from invalid or truncated output. For Qwen 1.5B the omission
+to distractor transitions were 5 correct to correct, 11 correct to
+unsupported and 2 unsupported to unsupported. This describes 18 paired
+layouts from six items. It does not establish an effect of irrelevance
+alone because length also changes.
+
+The reviewed wrapper rejects partial JSON lines, unexpected extra rows,
+wrong partitions and malformed output metadata before appending. Its
+model and partition overrides are scoped to a generation call. These
+post-run safeguards changed the wrapper digest only. The raw model
+receipts and original frozen generator remain unchanged.

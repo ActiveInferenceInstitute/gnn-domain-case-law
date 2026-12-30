@@ -1,6 +1,7 @@
 """Paired comparisons by family with equal prompt weighting and no independence assumption."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 from exploratory.open_notice.score import score, summary
@@ -43,6 +44,8 @@ def layouts(rows):
             "gained": sum(x != "correct" and y == "correct" for x, y in pairs),
             "lost": sum(x == "correct" and y != "correct" for x, y in pairs),
             "both": pairs.count(("correct", "correct")),
+            "neither": sum(x != "correct" and y != "correct" for x, y in pairs),
+            "transitions": dict(Counter(f"{x} to {y}" for x, y in pairs)),
         }
     return comparisons
 
