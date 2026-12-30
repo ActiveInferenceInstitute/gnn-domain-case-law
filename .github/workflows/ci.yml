@@ -73,3 +73,23 @@ jobs:
           PYTHON="$(uv python find '${{ matrix.python-version }}')"
           export PYTHON
           PYTHONPATH=public_core:vendor:. "$PYTHON" -m unittest gnn_round.test_round -v
+  matched-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ActiveInferenceInstitute/gnn-research
+          ref: fd07acdf4940eaa3377fb0627d3b8ea41589a24b
+          path: research
+          sparse-checkout: formal/decision-check
+          persist-credentials: false
+      - name: Replay pinned case-law proofs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          (cd research/formal/decision-check/upstream/lean && lake exe cache get)
+          sh formal/check-matched.sh research
