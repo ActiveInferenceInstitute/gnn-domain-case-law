@@ -32,3 +32,25 @@ python3.15 -I -B ../gnn-research/formal/decision-check/controls.py .
 ~~~
 
 Follow the packet instructions to compile the decision bridge and all domain modules. The statements are conditional reductions. The numerical cases test particular boundaries of the executable models.
+
+## Proposition 5 bridge
+
+[MatchedBridge.lean](MatchedBridge.lean) imports the original Integrated module
+and [MatchedNotice.lean](MatchedNotice.lean). It identifies both error bits
+with the decisions in Integrated.Archive, recovers both costs for arbitrary
+real penalties, uses second_latest and second_withheld for the strict reversal,
+and proves joint zero loss on timely disclosure. Only the reversal requires
+a strictly positive penalty. This does not verify the model pilot.
+
+With elan installed, use gnn-research at
+`fd07acdf4940eaa3377fb0627d3b8ea41589a24b` as a sibling and run:
+
+```sh
+(cd ../gnn-research/formal/decision-check/upstream/lean && lake exe cache get)
+sh formal/check-matched.sh ../gnn-research
+```
+
+This checks the case-law slice with Lean 4.37.0. The runner compares the
+export of Integrated.lean with the pinned packet before compilation.
+The [original CI log](https://github.com/ActiveInferenceInstitute/gnn-domain-case-law/actions/runs/52678650266/job/163027089810)
+records the axiom checks. The standalone Std tests remain usable without Lake.
