@@ -140,3 +140,19 @@ A next test should cross lexical pairs with every date, distinguish
 UNKNOWN from an omitted response and evaluate a longer completion budget
 on new held-out items. Keep human adjudication separate from these
 automatically checked results.
+
+### Review integrity and dispute handling
+
+Review independently before discussing the cases. Do not give reviewers
+repository links, model outputs or the key. Keep each original submission
+private. Preserve each reason in the reviewer's own words. Record reviewer
+identity, conflicts, prior exposure and completion time outside the public
+repository. The parser ignores case and one trailing period in answers.
+Identical normalized sets of votes and reasons require a provenance check.
+Never edit reasons to bypass that check.
+
+Record pairwise agreement before comparing with the generated key.
+Separate reviewer disagreements from cases where both reviewers challenge
+the key. Keep all disputed cases open until a third independent decision
+documents a reason. A challenge may identify a defect in the key itself.
+Retain the original key and report any revised scores separately.

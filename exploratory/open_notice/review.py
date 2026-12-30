@@ -30,7 +30,7 @@ def worksheet(out):
 def parse(path):
     expected = inventory()
     votes = {}
-    with path.open(encoding="utf8", newline="") as f:
+    with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.reader(f)
         if next(reader, []) != HEADER:
             raise ValueError("Header mismatch")
@@ -39,22 +39,34 @@ def parse(path):
                 raise ValueError("Changed or duplicate evidence")
             if not answer.strip() or not reason.strip():
                 raise ValueError("Incomplete review")
-            votes[token] = answer.strip().lower()
+            votes[token] = (
+                answer.strip().lower().removesuffix("."),
+                " ".join(reason.casefold().split()),
+            )
     if set(votes) != set(expected):
         raise ValueError("Missing cases")
     return votes
 
 
-def reconcile(a, b):
+def audit(a, b):
     if a.samefile(b):
         raise ValueError("Two separate reviews required")
     left, right = parse(a), parse(b)
+    if left == right:
+        raise ValueError("Identical answers and rationales require a provenance check")
     oracle = {k: truth for k, _, truth, _, _ in keybook()}
-    return [
-        token
-        for token, (key, _) in inventory().items()
-        if not left[token] == right[token] == oracle[key]
-    ]
+    differences, shared_errors = [], []
+    for token, (key, _) in inventory().items():
+        if left[token][0] != right[token][0]:
+            differences.append(token)
+        elif left[token][0] != oracle[key]:
+            shared_errors.append(token)
+    return differences, shared_errors
+
+
+def reconcile(a, b):
+    differences, shared = audit(a, b)
+    return differences + shared
 
 
 if __name__ == "__main__":
@@ -64,8 +76,10 @@ if __name__ == "__main__":
     if not files:
         worksheet(sys.stdout)
     elif len(files) == 2:
-        conflicts = reconcile(*files)
-        print("Disputed cases:", conflicts)
-        sys.exit(bool(conflicts))
+        differences, shared = audit(*files)
+        print("Reviewer agreement", len(inventory()) - len(differences), "/", len(inventory()))
+        print("Reviewers disagree", differences)
+        print("Both challenge the key", shared)
+        sys.exit(bool(differences or shared))
     else:
         p.error("Supply zero or two files")

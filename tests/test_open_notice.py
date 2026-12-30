@@ -87,7 +87,19 @@ class OpenNoticeTests(unittest.TestCase):
 
             save(a)
             save(b)
+            with self.assertRaisesRegex(ValueError, "provenance"):
+                review.reconcile(a, b)
+            rows[1][3] = "Independent test fixture"
+            save(b)
             self.assertEqual(review.reconcile(a, b), [])
+            original = rows[1][2]
+            rows[1][2] = "challenge"
+            save(b)
+            rows[1][3] = "Another test reason"
+            save(a)
+            self.assertEqual(review.audit(a, b), ([], [rows[1][0]]))
+            rows[1][2] = original
+            save(a)
             rows[1][2] = "disputed"
             save(b)
             self.assertEqual(review.reconcile(a, b), [rows[1][0]])
@@ -114,3 +126,18 @@ class OpenNoticeTests(unittest.TestCase):
                 self.assertEqual(
                     hashlib.sha256((ROOT / Path(path).name).read_bytes()).hexdigest(), expected
                 )
+
+    def test_published_counts(self):
+        # Preserve the primary analysis separately from the sentence sensitivity.
+        for model, strict, expanded, sequences in [
+            ("qwen-500", 29, 29, 5),
+            ("smol-360", 0, 24, 0),
+            ("smol-135", 0, 2, 0),
+        ]:
+            for sentence, expected in [(False, strict), (True, expanded)]:
+                result = score.summary(
+                    score.score(ROOT / (model + ".jsonl"), model, sentence=sentence)
+                )
+                self.assertEqual(result["visible"].get("correct", 0), expected)
+                self.assertEqual(result["missing"].get("correct", 0), 0)
+                self.assertEqual(result["sequences"], sequences)
