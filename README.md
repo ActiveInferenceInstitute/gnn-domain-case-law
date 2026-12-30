@@ -30,7 +30,9 @@ Follow only released and effective successor edges in the query's fictional scop
 
 [Proposition 5 matched experiment](exploratory/proposition5.md) compares the policies when a successor is pending, effective but undisclosed, or effective and disclosed. It uses separate synthetic fixtures.
 
+
 [Local language-model pilot](exploratory/notice-pilot.md) compares relevant notices with date-matched distractors and missing evidence under counterbalanced answer labels.
+See also the [option-free replication](exploratory/open_notice/README.md) for three local models, missing evidence and abstention.
 
 Both studies use paired synthetic worlds. Keep their units separate. The evaluator can use hidden states when scoring choices. A tied score can arise even when the actions differ.
 
