@@ -1,5 +1,6 @@
 # When should a reader abstain?
 
+See the [larger-model replication](scaling.md) for the two additional models and paired comparisons.
 This exploratory follow-up to the [binary pilot](../notice-pilot.md)
 asks for the operative word without giving a menu of answers. The
 [protocol](protocol.md), [inventory](design.py) and [generation code](generate.py)
