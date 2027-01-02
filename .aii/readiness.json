@@ -1,4 +1,8 @@
 {
+  "baseline": {
+    "commit": "e5b9ff1a4db159d071b2de491f900c8e351d2c64",
+    "measured_at": "2027-01-01"
+  },
   "default_branch": "main",
   "repo": "ActiveInferenceInstitute/gnn-domain-case-law",
   "schema": "aii-readiness/v1",
